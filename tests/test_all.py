@@ -527,6 +527,8 @@ def test_spread_3d_physical_sanity(small_spread):
     assert res.packing_map.mean() == pytest.approx(res.packing_fraction, rel=1e-9)
     assert res.solid_height == pytest.approx(res.packing_fraction * res.gap)
     assert res.height_map.max() <= 1.10 * res.gap
+    assert res.mean_surface_height == pytest.approx(res.coverage * res.mean_height)
+    assert res.packing_by_height == pytest.approx(res.solid_height / res.mean_surface_height)
 
 
 def test_spread_3d_inputs():

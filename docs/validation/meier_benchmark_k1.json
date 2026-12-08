@@ -1,0 +1,120 @@
+{
+  "runs": [
+    {
+      "speed": 0.01,
+      "seed": 1,
+      "stiffness": 1.0,
+      "completed": true,
+      "mean_height_over_t0": 0.707,
+      "packing_by_height": 0.626,
+      "packing_by_height_std_bins": 0.047,
+      "packing_by_t0": 0.443,
+      "coverage": 0.996,
+      "particles_in_window": 323,
+      "seconds": 811
+    },
+    {
+      "speed": 0.01,
+      "seed": 2,
+      "stiffness": 1.0,
+      "completed": true,
+      "mean_height_over_t0": 0.711,
+      "packing_by_height": 0.626,
+      "packing_by_height_std_bins": 0.064,
+      "packing_by_t0": 0.445,
+      "coverage": 0.997,
+      "particles_in_window": 323,
+      "seconds": 789
+    },
+    {
+      "speed": 0.01,
+      "seed": 3,
+      "stiffness": 1.0,
+      "completed": true,
+      "mean_height_over_t0": 0.724,
+      "packing_by_height": 0.623,
+      "packing_by_height_std_bins": 0.076,
+      "packing_by_t0": 0.451,
+      "coverage": 0.996,
+      "particles_in_window": 315,
+      "seconds": 819
+    },
+    {
+      "speed": 0.1,
+      "seed": 1,
+      "stiffness": 1.0,
+      "completed": true,
+      "mean_height_over_t0": 0.338,
+      "packing_by_height": 0.589,
+      "packing_by_height_std_bins": 0.109,
+      "packing_by_t0": 0.199,
+      "coverage": 0.844,
+      "particles_in_window": 146,
+      "seconds": 88
+    },
+    {
+      "speed": 0.1,
+      "seed": 2,
+      "stiffness": 1.0,
+      "completed": true,
+      "mean_height_over_t0": 0.329,
+      "packing_by_height": 0.588,
+      "packing_by_height_std_bins": 0.127,
+      "packing_by_t0": 0.194,
+      "coverage": 0.837,
+      "particles_in_window": 124,
+      "seconds": 85
+    },
+    {
+      "speed": 0.1,
+      "seed": 3,
+      "stiffness": 1.0,
+      "completed": true,
+      "mean_height_over_t0": 0.328,
+      "packing_by_height": 0.58,
+      "packing_by_height_std_bins": 0.069,
+      "packing_by_t0": 0.191,
+      "coverage": 0.827,
+      "particles_in_window": 130,
+      "seconds": 95
+    }
+  ],
+  "summary": {
+    "10 mm/s": {
+      "mean_height_over_t0": {
+        "mean": 0.714,
+        "seed_std": 0.009
+      },
+      "packing_by_height": {
+        "mean": 0.625,
+        "seed_std": 0.002
+      },
+      "packing_by_t0": {
+        "mean": 0.446,
+        "seed_std": 0.004
+      },
+      "coverage": {
+        "mean": 0.996,
+        "seed_std": 0.001
+      }
+    },
+    "100 mm/s": {
+      "mean_height_over_t0": {
+        "mean": 0.332,
+        "seed_std": 0.006
+      },
+      "packing_by_height": {
+        "mean": 0.586,
+        "seed_std": 0.005
+      },
+      "packing_by_t0": {
+        "mean": 0.195,
+        "seed_std": 0.004
+      },
+      "coverage": {
+        "mean": 0.836,
+        "seed_std": 0.009
+      }
+    }
+  }
+}

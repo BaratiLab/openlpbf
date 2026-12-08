@@ -50,6 +50,17 @@ class SpreadResult3D:
     floor_radius: float = 0.0
     tier: str = TIER
 
+    @property
+    def mean_surface_height(self) -> float:
+        """Mean top-surface height over the whole window, bare plate counted as zero, m."""
+        return float(self.height_map.mean())
+
+    @property
+    def packing_by_height(self) -> float:
+        """Solid volume divided by (window area x mean surface height), as in Meier et al. 2019."""
+        h = self.mean_surface_height
+        return self.solid_height / h if h > 0.0 else 0.0
+
 
 def _accumulate(n, idx, vec):
     return np.stack([np.bincount(idx, weights=vec[:, c], minlength=n) for c in range(3)], axis=1)

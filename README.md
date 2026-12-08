@@ -293,13 +293,28 @@ Published values for comparison: about 0.25 to 0.45 for 60 to 180 um layers,
 0.44 to 0.56 measured on a machine (Wischeropp et al. 2019), and packing that
 rises with layer thickness (Meier et al. 2019).
 
-- **Trend right, level only partly.** Packing rises with the gap as published.
-  At 30 mm/s the values fall in the lower published range; at 100 mm/s they are
-  about half of it. Whether the strong speed effect is real for this powder or
-  a model artefact is not established.
+**Benchmark against Meier et al. (2019)**, their non-cohesive Ti-6Al-4V case
+(D10/D50/D90 = 20/34/44 um, 150 um nominal layer), three seeds per speed
+(`scripts/benchmark_meier.py`, results in `docs/validation/meier_benchmark_k1.json`):
+
+| Quantity | Meier et al. (stated in text) | This model, mean of 3 seeds (seed std) |
+| --- | --- | --- |
+| Packing fraction by actual layer height, 10 mm/s | almost 0.60 | 0.63 (0.00) |
+| Mean layer height / nominal, 10 mm/s | about 0.9 | 0.71 (0.00) |
+| Mean layer height / nominal, 100 mm/s | less than 0.5 | 0.33 (0.01) |
+
+- **Packing inside the layer agrees; the layer is thinner than theirs.** At
+  10 mm/s the mean height is 0.71 of nominal against their 0.9. Their set-up
+  differs (smooth plate discretized with finite elements, sizes cut at 20-44 um,
+  3 x 1 mm window, softer contacts), and which difference causes the gap is not known.
+- **The strong blade-speed effect is confirmed by the reference**: both models
+  lose more than half the layer at 100 mm/s. So the low packing in the 100 mm/s
+  sweep above is expected for a cohesionless powder over a bare plate, not an artefact.
+- Only numbers stated in the paper's text were used; its curves were not digitized.
+- Quadrupling the stiffness (1 to 4 N/m) at 100 mm/s changed the height ratio from 0.338 to 0.330.
 - Tripling the contact stiffness changed packing from 0.136 to 0.133 at a 90 um gap.
-- One seed per point, 40 to 400 particles in the measured window, so each point
-  carries scatter that has not been quantified. The 30 mm/s runs used a smaller patch.
+- The sweep table is one seed per point; in the benchmark the seed-to-seed spread was
+  below 0.01. The 30 mm/s runs used a smaller patch.
 - Spheres only, a flat-bottomed blade, a fixed rough plate, no gas or
   electrostatic forces. The heap is dropped under ten times gravity to shorten runs.
 - `sample_layer` has no plate-scale trends (short feed, blade wear, part edges).
@@ -309,7 +324,7 @@ rises with layer thickness (Meier et al. 2019).
 
 1. Calibrate the inherent strain and validate distortion and temperature against published benchmarks.
 2. Single-source melt-pool validation (measured spot size); IN718 property table.
-3. Spreading: repeat seeds, resolve the blade-speed sensitivity against a single published data set, then couple the layer to the melt pool.
+3. Spreading: find why the layer is thinner than the Meier et al. reference, add cohesion cases, then couple the layer to the melt pool.
 4. Chamber gas flow and spatter, with layer-to-layer feedback.
 5. Detailed tiers: free-surface melt pool, ray-traced laser.
 6. Website, tutorials and a demonstration build.
