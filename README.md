@@ -127,6 +127,12 @@ work-plane height, chamber size, dispenser and collector sizes and sides, the
 recoating direction, gas inlet and outlet positions and flow direction, and
 scanner height. It is not a vendor drawing.
 
+`scripts/render/render.py` renders a 29 s product-style animation of the model
+(`docs/media/openlpbf_machine_3d.mp4`) with three.js in headless Chrome: exterior,
+cut-away, one recoating and laser pass, and a time-lapse of the part growing.
+The machine in it is a generic design at the published envelope; no vendor
+branding or styling is reproduced.
+
 ## Powder and recoater
 
 - `PowderSpec`: log-normal size distribution from d10, d50, d90, plus friction,
