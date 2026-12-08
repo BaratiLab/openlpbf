@@ -72,10 +72,44 @@ class Build:
         self.meltpool_model = meltpool_model
         self.thresholds = thresholds
         self.layers: list[Layer] = []
+        self.mesh = None
 
     def from_mesh(self, mesh, mesh_units: str = "mm") -> "Build":
         self.layers = slice_mesh(mesh, self.params, self.machine.beam_diameter, mesh_units)
+        self.mesh, self.mesh_units = mesh, mesh_units
         return self
+
+    def _voxels(self, pitch: float):
+        from .preprocess.orient import voxelize
+        if getattr(self, "mesh", None) is None:
+            raise ValueError("part-scale models need a mesh: call from_mesh() first")
+        return voxelize(self.mesh, pitch, self.mesh_units)
+
+    def thermal(self, pitch: float = 1e-3, plate_temperature: float = 353.0, h_top: float = 20.0, **kwargs):
+        """Layer-lumped thermal history on a voxel grid of size ``pitch`` (see ``openlpbf.part.thermal``).
+
+        Scan and dwell times per voxel layer come from the sliced layers and the
+        machine's recoat time. Properties are taken midway between the plate
+        temperature and the melting point.
+        """
+        import numpy as np
+        from .part.thermal import simulate_thermal
+        grid, _ = self._voxels(pitch)
+        per = max(int(round(pitch / self.params.layer_thickness)), 1)
+        scan, dwell = np.zeros(grid.shape[2]), np.zeros(grid.shape[2])
+        for layer in self.layers:
+            k = min(layer.index // per, grid.shape[2] - 1)
+            scan[k] += sum(v.length / v.speed for v in layer.vectors)
+            dwell[k] += layer.jump_length / self.machine.jump_speed + self.machine.recoat_time
+        material = self.material.at(0.5 * (plate_temperature + self.material.melting_point))
+        return simulate_thermal(grid, pitch, material, scan, dwell, self.absorptivity * self.params.power,
+                                plate_temperature=plate_temperature, h_top=h_top, **kwargs)
+
+    def distortion(self, pitch: float = 1e-3, inherent_strain=None, release: str | None = "all", keep_fixed=None):
+        """Inherent-strain distortion on a voxel grid of size ``pitch`` (see ``openlpbf.part.mechanics``)."""
+        from .part.mechanics import InherentStrain, simulate_distortion
+        grid, _ = self._voxels(pitch)
+        return simulate_distortion(grid, pitch, self.material, inherent_strain or InherentStrain(), release, keep_fixed)
 
     def from_layers(self, layers: list[Layer]) -> "Build":
         self.layers = list(layers)

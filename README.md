@@ -3,10 +3,12 @@
 Open-source simulation of laser powder bed fusion, from part file to build record.
 A sibling of OpenWAAM from the Barati Farimani Lab at Carnegie Mellon University.
 
-**Status: early development (0.1.0.dev0).** Pre-processing, the fast melt-pool
-tier, defect criteria, a machine layout, a powder layer model and a 2D powder
-spreading patch model work, with the limits listed below. Chamber gas flow,
-spatter, part-level thermal history and the detailed tiers are not implemented.
+**Status: early development (0.1.0.dev0).** Milestones 1 and 2 of the design are
+in place: pre-processing (slicing, three scan strategies, orientation and
+support estimates) and part-scale models (layer-lumped thermal history and
+inherent-strain distortion). The fast melt-pool tier, defect criteria, a machine
+model and powder models also work. Every model's limits are listed below.
+Chamber gas flow, spatter and the detailed tiers are not implemented.
 
 A 30 s animated tour of the machine model is in `docs/media/openlpbf_machine.mp4`
 (made by `scripts/animate_machine.py`).
@@ -43,7 +45,9 @@ produced it.
 | `machine` | EOS M290-class preset (nominal specifications) and a schematic chamber layout (assumed dimensions) | fast |
 | `machine3d` | 3D solids at EOS M 290 size; GLB/STL/OBJ/JSON export; interactive viewer | - |
 | `powder` | Size distribution, uniform powder layer, dosing check, blade recoater, 2D discrete-element spreading patch | fast / patch |
-| `preprocess` | Mesh slicing (even-odd fill, holes), contours, meander hatching with 67 degree rotation, G-code reader | build scale |
+| `preprocess` | Mesh slicing (even-odd fill, holes), contours, meander, stripe and island hatching with layer rotation, G-code reader, orientation search, overhang and support estimate, voxelizer | build scale |
+| `part.thermal` | Layer-lumped conduction on a voxel grid: interlayer temperature, overheating map, probes | fast |
+| `part.mechanics` | Inherent-strain distortion on a voxel grid, with release from the plate and a recoater-clearance check | fast |
 | `meltpool.analytical` | Steady-state Eagar-Tsai melt-pool depth, width, length | fast |
 | `meltpool.keyhole` | Keyhole number, keyhole-depth scaling, default combined model | fast |
 | `meltpool.transient` | Transient Eagar-Tsai along arbitrary scan directions (from `amdt`) | fast |
@@ -111,6 +115,63 @@ single-source data with a measured spot size.
 The MeltpoolNet tables are not shipped with OpenLPBF. Get them from
 https://github.com/BaratiLab/MeltpoolNet and pass the `Data` folder to the script.
 
+## Part-scale models
+
+```python
+build = ol.Build("eos_m290", "316L", params).from_mesh(mesh)
+thermal = build.thermal(pitch=1e-3)            # ThermalResult
+hot = thermal.overheated(threshold=600.0)      # boolean voxel map
+dist = build.distortion(pitch=1e-3, inherent_strain=ol.InherentStrain(-0.003, -0.003, 0.0),
+                        release="all")         # DistortionResult
+```
+
+**Thermal.** Each voxel layer stands for several real layers. The energy
+absorbed while scanning them is released in the new voxel layer over the real
+scan time, then the part cools for the real recoating time. Checked against
+exact solutions in the tests: energy is conserved to 1e-9 with insulated
+boundaries, the steady 1D profile is reproduced to 1e-6, and lumped cooling to
+1 %.
+
+**Distortion.** Linear-elastic hexahedra, one per voxel; each new layer gets an
+inherent strain and the structure built so far is re-equilibrated on the plate;
+cutting from the plate releases the constraint. Checked in the tests: uniform
+inherent strain gives exact free expansion, and a two-layer strip reproduces
+Timoshenko's curvature within 5 % (Poisson's ratio 0) and 10 % (0.3).
+
+Demonstration (`examples/part_scale.py`, figure in `docs/validation/`):
+
+| Case | 1.0 mm voxels | 0.5 mm voxels |
+| --- | --- | --- |
+| Interlayer temperature at the top of a 4 x 4 x 25 mm pin on a base, 353 K plate | 389 K | 374 K |
+| Free-end rise of a 60 x 6 x 6 mm cantilever after release (assumed inherent strain) | 0.229 mm | 0.259 mm |
+
+Limits:
+
+- **Not validated against experiment.** No published cantilever or thermocouple
+  data has been compared yet.
+- **The inherent strain is an input**, and the default (-0.003 in plane) is an
+  assumed order of magnitude. Distortions are illustrative until it is
+  calibrated for the alloy, parameters and scan strategy.
+- **Voxel size matters.** In the demonstration the temperature rise above the
+  plate changed by about 40 % and the cantilever deflection by 13 % between
+  1.0 and 0.5 mm voxels.
+- The thermal model gives layer-scale heat accumulation only. The layer
+  temperature at the end of a scan depends strongly on voxel size and is not a
+  melt-pool or peak temperature.
+- Constant properties, no latent heat, no plasticity, no supports, powder
+  treated as an insulator, and elastic constants at room temperature.
+
+## Pre-processing extras
+
+- `strategy="stripes"` or `"islands"` in `ProcessParams` (with `stripe_width`,
+  `island_size`) in addition to the default meander.
+- `ol.overhang_report(mesh)` gives overhang area, a support-volume estimate and
+  build height; `ol.best_orientation(mesh)` searches rotations for the least
+  support. The support volume is the vertical prism under each overhanging
+  facet down to the plate, so it over-estimates for internal overhangs.
+- `ol.voxelize(mesh, pitch)` returns the occupancy grid used by the part-scale
+  models.
+
 ## 3D machine model
 
 `openlpbf.machine3d` describes the machine as a list of solids at EOS M 290
@@ -173,7 +234,7 @@ Limits of the patch model:
 
 ## Roadmap
 
-1. Part-level thermal history and distortion.
+1. Calibrate the inherent strain and validate distortion and temperature against published benchmarks.
 2. Single-source melt-pool validation (measured spot size); IN718 property table.
 3. 3D powder spreading with rotation, validated against published spreading data; coupling of the layer to the melt pool.
 4. Chamber gas flow and spatter, with layer-to-layer feedback.

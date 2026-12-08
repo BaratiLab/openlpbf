@@ -299,3 +299,164 @@ def test_machine_3d_model_dimensions(tmp_path):
     assert (tmp_path / "m290.glb").stat().st_size > 1000 and out.endswith(".glb")
     data = json.loads(open(machine3d.export(str(tmp_path / "m290.json"))).read())
     assert data["outer"] == [2.5, 1.3, 2.19] and len(data["solids"]) == len(solids)
+
+
+# --- M1: scan strategies, orientation, supports, voxels --------------------
+def test_stripe_and_island_strategies_cover_the_area():
+    square = box(0, 0, 0.02, 0.02)
+    meander = sum(l.length for l in ol.hatch_polygon(square, 100e-6, 30.0))
+    stripes = ol.hatch_stripes(square, 100e-6, 30.0, stripe_width=5e-3)
+    islands = ol.hatch_islands(square, 100e-6, 30.0, island_size=5e-3)
+    assert sum(l.length for l in stripes) == pytest.approx(meander, rel=0.03)
+    assert sum(l.length for l in islands) == pytest.approx(meander, rel=0.03)
+    assert max(l.length for l in stripes) <= 5e-3 * 1.001
+    assert max(l.length for l in islands) <= 5e-3 * 1.001
+    a = [math.degrees(math.atan2(l.coords[-1][1] - l.coords[0][1], l.coords[-1][0] - l.coords[0][0])) % 180 for l in islands]
+    assert {int(round(v)) % 180 for v in a} == {30, 120}                    # two directions, 90 degrees apart
+    p = ol.ProcessParams(200.0, 0.8, 100e-6, 50e-6, strategy="stripes")
+    layer = layer_from_polygon(0, 0.0, square, p)
+    assert max(v.length for v in layer.vectors if v.kind == "hatch") <= 5e-3 * 1.001
+    with pytest.raises(ValueError, match="strategy"):
+        ol.ProcessParams(200.0, 0.8, 100e-6, 50e-6, strategy="spiral")
+
+
+def test_overhang_and_support_estimates():
+    cube = trimesh.creation.box(extents=(10, 10, 10))
+    rep = ol.overhang_report(cube)
+    assert rep.overhang_area == pytest.approx(0.0, abs=1e-12) and rep.base_area == pytest.approx(1e-4)
+    assert rep.height == pytest.approx(0.01) and rep.support_volume == 0.0
+    # a T: 30 x 10 x 5 mm flange on a 10 x 10 x 20 mm stem -> two 10 x 10 mm overhangs 20 mm up
+    stem = trimesh.creation.box(extents=(10, 10, 20)); stem.apply_translation((0, 0, 10))
+    flange = trimesh.creation.box(extents=(30, 10, 5)); flange.apply_translation((0, 0, 22.5))
+    tee = trimesh.util.concatenate([stem, flange])
+    rep = ol.overhang_report(tee)
+    assert rep.overhang_area == pytest.approx(3e-4, rel=1e-6)                # flange underside; the stem top overlaps 1 cm^2 of it
+    assert rep.support_volume == pytest.approx(3e-4 * 0.02, rel=1e-6)
+    rx, ry, best = ol.best_orientation(tee, step_deg=90.0)
+    assert best.support_volume < rep.support_volume                          # flipped or on its side needs less
+    flipped = ol.rotate_mesh(tee, 180.0)
+    assert flipped.bounds[0][2] == pytest.approx(0.0, abs=1e-9)
+    with pytest.raises(ValueError):
+        ol.overhang_report(cube, critical_angle_deg=120.0)
+
+
+def test_voxelize_volume():
+    cyl = trimesh.creation.cylinder(radius=5.0, height=10.0, sections=96)
+    grid, origin = ol.voxelize(cyl, 0.5e-3)
+    assert grid.shape == (20, 20, 20)
+    assert grid.sum() * (0.5e-3) ** 3 == pytest.approx(math.pi * 0.005 ** 2 * 0.01, rel=0.03)
+    assert np.allclose(origin, [-0.005, -0.005, -0.005])
+    with pytest.raises(ValueError, match="pitch"):
+        ol.voxelize(cyl, 0.0)
+
+
+# --- M2: part-scale thermal ------------------------------------------------
+def test_thermal_conserves_energy_when_insulated():
+    from openlpbf.part import simulate_thermal
+    grid = np.ones((4, 4, 5), dtype=bool)
+    res = simulate_thermal(grid, 1e-3, SS, scan_times=[2.0] * 5, dwell_times=[5.0] * 5, absorbed_power=3.0,
+                           plate_temperature=None, ambient=300.0, h_top=0.0)
+    stored = SS.density * SS.specific_heat * (1e-3) ** 3 * (res.final - 300.0).sum()
+    assert res.energy_in == pytest.approx(3.0 * 2.0 * 5)
+    assert stored == pytest.approx(res.energy_in, rel=1e-9)
+
+
+def test_conduct_matches_steady_1d_solution_and_lumped_cooling():
+    from openlpbf.part import conduct
+    active = np.ones((1, 1, 8), dtype=bool)
+    src = np.zeros((1, 1, 8)); src[0, 0, 7] = 0.02
+    T = conduct(np.full((1, 1, 8), 353.0), active, 1e-3, SS, dt=50.0, steps=40, source=src, plate_temperature=353.0)
+    expected = 353.0 + 0.02 * (np.arange(8) + 0.5) / (SS.conductivity * 1e-3)
+    expected[7] = expected[6] + 0.02 / (SS.conductivity * 1e-3)
+    assert np.allclose(T[0, 0], expected, rtol=1e-6)
+    one = np.ones((1, 1, 1), dtype=bool)
+    T = conduct(np.full((1, 1, 1), 800.0), one, 1e-3, SS, dt=0.05, steps=400, plate_temperature=None, ambient=300.0, h_top=200.0)
+    tau = SS.density * SS.specific_heat * 1e-3 / 200.0
+    assert T[0, 0, 0] == pytest.approx(300.0 + 500.0 * math.exp(-20.0 / tau), rel=0.01)
+
+
+def test_thermal_heat_accumulates_with_height_and_short_dwell():
+    from openlpbf.part import simulate_thermal
+    pin = np.ones((2, 2, 20), dtype=bool)
+    slow = simulate_thermal(pin, 1e-3, SS, [1.0] * 20, [20.0] * 20, absorbed_power=4.0)
+    fast = simulate_thermal(pin, 1e-3, SS, [1.0] * 20, [4.0] * 20, absorbed_power=4.0)
+    assert np.all(np.diff(slow.interlayer_temperature[3:]) > 0)             # further from the plate, hotter
+    assert slow.interlayer_temperature[-1] > slow.interlayer_temperature[0] + 20.0
+    assert fast.interlayer_temperature[-1] > slow.interlayer_temperature[-1]
+    assert slow.peak_layer_temperature[-1] > slow.interlayer_temperature[-1]
+    assert slow.overheated(slow.interlayer_temperature[10] + 1e-6).sum() == 4 * 9   # layers 11..19 of a 2 x 2 pin
+    assert slow.tier.startswith("fast/")
+    with pytest.raises(ValueError, match="one entry per voxel layer"):
+        simulate_thermal(pin, 1e-3, SS, [1.0], [1.0], 4.0)
+
+
+# --- M2: inherent-strain distortion ----------------------------------------
+def _node(shape, i, j, k):
+    return (i * (shape[1] + 1) + j) * (shape[2] + 1) + k
+
+
+def test_uniform_eigenstrain_gives_free_expansion():
+    from openlpbf.part import solve_eigenstrain
+    shape, h = (3, 2, 2), 1e-3
+    eps = np.array([1e-3, 2e-3, -1e-3, 0.0, 0.0, 0.0])
+    a, b, c = _node(shape, 0, 0, 0), _node(shape, 3, 0, 0), _node(shape, 0, 2, 0)
+    u = solve_eigenstrain(np.ones(shape, dtype=bool), h, 190e9, 0.3, eps, [3 * a, 3 * a + 1, 3 * a + 2, 3 * b + 1, 3 * b + 2, 3 * c + 2])
+    assert np.allclose(u[_node(shape, 3, 2, 2)], eps[:3] * np.array([3, 2, 2]) * h, rtol=1e-8, atol=1e-15)
+
+
+@pytest.mark.parametrize("nu, tol", [(0.0, 0.05), (0.3, 0.10)])
+def test_two_layer_strip_matches_timoshenko_curvature(nu, tol):
+    from openlpbf.part import solve_eigenstrain
+    shape, h = (60, 2, 6), 1e-3
+    strain = np.zeros(shape + (6,)); strain[:, :, 3:, 0] = -1e-3                 # upper half shrinks along the beam
+    clamp = [3 * _node(shape, 0, j, k) + c for j in range(3) for k in range(7) for c in range(3)]
+    u = solve_eigenstrain(np.ones(shape, dtype=bool), h, 190e9, nu, strain, clamp)
+    tip = u[_node(shape, 60, 1, 3), 2]
+    expected = (1.5 * 1e-3 / 6e-3) * 0.060 ** 2 / 2.0                           # kappa = 3 eps / (2 h), deflection = kappa L^2 / 2
+    assert tip == pytest.approx(expected, rel=tol)
+
+
+def test_layerwise_build_and_release():
+    from openlpbf.part import InherentStrain, simulate_distortion
+    block = np.ones((8, 4, 4), dtype=bool)
+    res = simulate_distortion(block, 1e-3, SS, InherentStrain(-0.003, -0.003, 0.0), release="all")
+    nodes = res.nodes()
+    top_right = res.displacement[_node(block.shape, 8, 2, 4)]
+    top_left = res.displacement[_node(block.shape, 0, 2, 4)]
+    assert top_right[0] < 0 < top_left[0] and top_right[0] == pytest.approx(-top_left[0], rel=1e-6)   # shrinks towards the centre
+    assert np.allclose(res.displacement[nodes[:, 2] == 0], 0.0)                 # clamped to the plate while building
+    ends = 0.5 * (res.released[_node(block.shape, 0, 2, 0), 2] + res.released[_node(block.shape, 8, 2, 0), 2])
+    assert ends > res.released[_node(block.shape, 4, 2, 0), 2]                  # cut free, the ends curl up
+    assert res.max_displacement(released=True) > res.max_displacement()
+    assert res.top_rise.shape == (4,) and len(res.recoater_risk(1.0)) == 0
+    assert res.inherent_strain.source.startswith("assumed")
+
+
+def test_cantilever_partial_release_lifts_the_arm():
+    from openlpbf.part import simulate_distortion
+    beam = np.ones((30, 2, 3), dtype=bool)
+    keep = np.zeros((31, 3), dtype=bool); keep[:6] = True
+    res = simulate_distortion(beam, 1e-3, SS, release="partial", keep_fixed=keep)
+    assert res.released[_node(beam.shape, 30, 1, 0), 2] > 5e-5                  # free end rises
+    assert np.allclose(res.released[_node(beam.shape, 2, 1, 0)], 0.0)           # foot stays put
+    floating = np.zeros((3, 3, 3), dtype=bool); floating[:, :, 1:] = True
+    with pytest.raises(ValueError, match="build plate"):
+        simulate_distortion(floating, 1e-3, SS)
+    with pytest.raises(ValueError, match="keep_fixed"):
+        simulate_distortion(beam, 1e-3, SS, release="partial")
+
+
+def test_build_part_scale_methods():
+    block = trimesh.creation.box(extents=(6, 4, 4))
+    params = ol.ProcessParams(power=200.0, speed=0.8, hatch_spacing=100e-6, layer_thickness=50e-6)
+    build = ol.Build("eos_m290", "316L", params).from_mesh(block)
+    th = build.thermal(pitch=1e-3)
+    assert th.interlayer_temperature.shape == (4,)
+    assert np.all((th.interlayer_temperature > 300.0) & (th.interlayer_temperature < SS.melting_point))
+    assert np.all(th.peak_layer_temperature > th.interlayer_temperature)
+    assert th.energy_in == pytest.approx(build.absorptivity * 200.0 * sum(v.length / v.speed for l in build.layers for v in l.vectors), rel=1e-9)
+    assert th.times[-1] == pytest.approx(sum(l.scan_time(7.0) for l in build.layers) + 80 * 10.0, rel=1e-9)
+    d = build.distortion(pitch=1e-3)
+    assert d.released is not None and d.max_displacement(released=True) > 0
+    with pytest.raises(ValueError, match="from_mesh"):
+        ol.Build("eos_m290", "316L", params).thermal()

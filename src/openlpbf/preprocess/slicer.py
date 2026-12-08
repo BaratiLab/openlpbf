@@ -5,7 +5,7 @@ import numpy as np
 from shapely.geometry import MultiLineString, Polygon
 from shapely.ops import polygonize, unary_union
 
-from .hatch import hatch_polygon
+from .hatch import hatch_islands, hatch_polygon, hatch_stripes
 from .scanpath import Layer, ProcessParams, ScanVector
 
 _UNITS = {"m": 1.0, "mm": 1e-3, "um": 1e-6, "in": 0.0254}
@@ -72,7 +72,13 @@ def layer_from_polygon(index: int, z: float, polygon, params: ProcessParams,
             for hole in part.interiors:
                 layer.vectors += _ring_vectors(hole, params.power, params.speed)
     region = polygon.buffer(-comp) if params.contours == 0 else inner
-    for line in hatch_polygon(region, params.hatch_spacing, angle):
+    if params.strategy == "stripes":
+        lines = hatch_stripes(region, params.hatch_spacing, angle, params.stripe_width)
+    elif params.strategy == "islands":
+        lines = hatch_islands(region, params.hatch_spacing, angle, params.island_size)
+    else:
+        lines = hatch_polygon(region, params.hatch_spacing, angle)
+    for line in lines:
         layer.vectors.append(ScanVector(tuple(line.coords[0]), tuple(line.coords[-1]),
                                         params.power, params.speed, "hatch"))
     return layer

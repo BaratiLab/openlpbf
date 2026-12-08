@@ -52,9 +52,15 @@ class ProcessParams:
     rotation_deg: float = 67.0         # hatch rotation between layers
     contours: int = 1
     beam_compensation: float | None = None   # m; None = half the machine beam diameter
+    strategy: str = "meander"          # "meander", "stripes" or "islands"
+    stripe_width: float = 5e-3         # m, for "stripes"
+    island_size: float = 5e-3          # m, for "islands"
 
     def __post_init__(self):
         _positive(power=self.power, speed=self.speed, hatch_spacing=self.hatch_spacing,
                   layer_thickness=self.layer_thickness)
         if self.contours < 0:
             raise ValueError(f"contours must be >= 0, got {self.contours!r}")
+        if self.strategy not in ("meander", "stripes", "islands"):
+            raise ValueError(f"strategy must be 'meander', 'stripes' or 'islands', got {self.strategy!r}")
+        _positive(stripe_width=self.stripe_width, island_size=self.island_size)
