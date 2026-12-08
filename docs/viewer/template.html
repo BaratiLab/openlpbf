@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenLPBF Machine Viewer</title>
+<meta name="claude:search" content="Interactive 3D model of a laser powder bed fusion machine at EOS M 290 size, from the OpenLPBF package. Four linked views (perspective, top, front, side or bottom) show the housing, process chamber, dispenser, build platform, collector, recoater, scanner and gas nozzles while a time-lapse build cycle plays. A dark CAD-style viewport with play, speed, housing and zoom controls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* One visual world: a dark CAD viewport. Layout: full-height canvas split into four views, a header strip and a control strip. */
+:root{color-scheme:dark;--bg:#12171d;--panel:#1a212a;--line:#2e3945;--ink:#e6ebf0;--muted:#93a0ad;--laser:#ff7a3d;--gas:#58a6e0;--powder:#c9b48f;
+--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);display:flex;flex-direction:column;overflow:hidden}
+button,select{font:inherit}
+:focus-visible{outline:2px solid var(--gas);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:17px;font-weight:600;margin:0;text-wrap:balance}
+header p{margin:0;color:var(--muted);font-size:13px}
+</style>
+<header>
+  <h1>OpenLPBF machine model</h1>
+  <p>EOS M 290 envelope, 2500 × 1300 × 2190 mm. Outer size, build volume and laser data are published; the internal layout is estimated.</p>
+</header>
+<style>
+#stage{position:relative;flex:1 1 auto;min-height:0}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vp{position:absolute;border:1px solid var(--line);box-sizing:border-box;pointer-events:none}
+.vp span{position:absolute;left:8px;top:6px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:rgba(18,23,29,.72);padding:1px 6px;border-radius:3px}
+#orbit{position:absolute;pointer-events:auto;touch-action:none;cursor:grab}
+#info{position:absolute;left:12px;bottom:12px;max-width:min(330px,60%);background:rgba(26,33,42,.9);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:12.5px}
+#info b{font-weight:600}
+#info .row{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
+#info .row span:first-child{color:var(--muted)}
+#phase{color:var(--laser);font-weight:600;margin:0 0 6px}
+#info details{margin-top:8px;color:var(--muted)}
+#info summary{cursor:pointer;color:var(--ink)}
+#info ul{margin:4px 0 0;padding-left:16px}
+</style>
+<div id="stage">
+  <canvas id="gl"></canvas>
+  <div id="orbit" aria-label="Perspective view. Drag to orbit, scroll to zoom."></div>
+  <div class="vp" id="vp0"><span>Perspective · drag to orbit</span></div>
+  <div class="vp" id="vp1"><span>Top · optics hidden</span></div>
+  <div class="vp" id="vp2"><span>Front</span></div>
+  <div class="vp" id="vp3"><span id="vp3label">Side</span></div>
+  <div id="info">
+    <p id="phase">Loading the model</p>
+    <div class="row"><span>build height</span><span id="rHeight">0 mm</span></div>
+    <div class="row"><span>layers at 40 µm</span><span id="rLayers">0</span></div>
+    <div class="row"><span>platform drop per cycle</span><span>5 mm (125 layers)</span></div>
+    <div class="row"><span>scan lines drawn</span><span>1 in 20</span></div>
+    <details>
+      <summary>Which dimensions are real</summary>
+      <b>Published by the vendor</b><ul id="pub"></ul>
+      <b>Estimated here</b><ul id="est"></ul>
+    </details>
+  </div>
+</div>
+<style>
+#bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);background:var(--panel)}
+#bar button,#bar select{background:#232c37;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:5px 11px;cursor:pointer}
+#bar button:hover,#bar select:hover{border-color:var(--gas)}
+#bar button[aria-pressed="true"]{background:#2d4257;border-color:var(--gas)}
+#bar label{color:var(--muted);font-size:13px;display:flex;gap:6px;align-items:center}
+#err{color:var(--laser);font-size:13px}
+</style>
+<div id="bar">
+  <button id="play" type="button" aria-pressed="true">Pause</button>
+  <label for="speed">Speed <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+  <button id="housing" type="button" aria-pressed="true">Housing shown</button>
+  <button id="fit" type="button" aria-pressed="false">Zoom flat views to chamber</button>
+  <button id="third" type="button" aria-pressed="false">Show bottom view</button>
+  <button id="reset" type="button">Reset perspective</button>
+  <span id="err" role="status"></span>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const MODEL = /*MODEL*/null;
+const DEMO = /*DEMO*/null;
+(function(){
+if(!window.THREE){document.getElementById('err').textContent='The 3D library did not load. Check the network connection and reload.';return;}
+const $=id=>document.getElementById(id);
+MODEL.published.forEach(t=>{const li=document.createElement('li');li.textContent=t;$('pub').appendChild(li);});
+MODEL.estimated.forEach(t=>{const li=document.createElement('li');li.textContent=t;$('est').appendChild(li);});
+const canvas=$('gl'),stage=$('stage');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.setClearColor(0x12171d);
+const scene=new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xdde8f5,0x202830,0.95));
+const sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(-2.5,-3.5,5);scene.add(sun);
+const grid=new THREE.GridHelper(6,24,0x2e3945,0x212a34);grid.rotation.x=Math.PI/2;scene.add(grid);
+
+const ZP=MODEL.work_plane,[BX,BY]=MODEL.build_centre,[DX]=MODEL.dispenser_centre,[CX]=MODEL.collector_centre;
+const [bx,by,bz]=MODEL.build_volume;
+const tags={},housingParts=[];
+MODEL.solids.forEach(p=>{
+  let g;
+  if(p.shape==='box'){g=new THREE.BoxGeometry(p.size[0],p.size[1],p.size[2]);}
+  else{g=new THREE.CylinderGeometry(p.size[0],p.size[0],p.size[2],36);g.rotateX(Math.PI/2);}
+  const mat=new THREE.MeshStandardMaterial({color:p.colour,transparent:p.opacity<1,opacity:p.opacity,depthWrite:p.opacity>=0.5,roughness:.7,metalness:.15});
+  const m=new THREE.Mesh(g,mat);m.position.set(p.centre[0],p.centre[1],p.centre[2]);
+  if(p.shape==='box'){const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:p.opacity<0.5?0x6f7d8c:0x0c1014,transparent:true,opacity:p.opacity<0.5?0.55:0.5}));m.add(e);}
+  m.userData=p;scene.add(m);(tags[p.tag]=tags[p.tag]||[]).push(m);
+  if(['housing','cabinet','door','filter','laser_source','screen','frame','fibre'].includes(p.tag))housingParts.push(m);
+});
+const overhead=[].concat(tags.scanner||[],tags.lens||[],tags.fibre||[],tags.laser_source||[]),underside=[].concat(tags.frame||[]);
+const base={};Object.keys(tags).forEach(k=>base[k]=tags[k].map(m=>m.position.clone()));
+function unitBox(colour,opacity){const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:colour,roughness:.9,transparent:opacity<1,opacity:opacity}));scene.add(m);return m;}
+function setBox(m,x0,x1,y0,y1,z0,z1){const sx=x1-x0,sy=y1-y0,sz=z1-z0;m.visible=sx>1e-6&&sy>1e-6&&sz>1e-6;if(!m.visible)return;m.scale.set(sx,sy,sz);m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);}
+const bedPowder=unitBox(0xc9b48f,1),freshLayer=unitBox(0xd6c3a0,1),heap=unitBox(0xc9b48f,1),proud=unitBox(0xc9b48f,1);
+// demo part: extruded outline, 1 m tall, scaled in z
+const shape=new THREE.Shape(DEMO.outline.map(p=>new THREE.Vector2(p[0],p[1])));
+DEMO.holes.forEach(h=>shape.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(p[0],p[1])))));
+const part=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:1,bevelEnabled:false}),new THREE.MeshStandardMaterial({color:0x56616d,roughness:.5,metalness:.6}));
+part.position.set(BX,BY,ZP);scene.add(part);
+// scan lines per layer
+const scanLines=DEMO.layers.map(vecs=>{const pos=new Float32Array(vecs.length*6);vecs.forEach((v,i)=>{pos.set([BX+v[0],BY+v[1],ZP+0.0006,BX+v[2],BY+v[3],ZP+0.0006],i*6);});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));const l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xffb27a}));l.visible=false;scene.add(l);
+  const len=vecs.map(v=>Math.hypot(v[2]-v[0],v[3]-v[1]));const cum=[0];len.forEach(x=>cum.push(cum[cum.length-1]+x));return {l,vecs,len,cum};});
+const beamGeo=new THREE.BufferGeometry();beamGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));
+const beam=new THREE.Line(beamGeo,new THREE.LineBasicMaterial({color:0xff7a3d}));scene.add(beam);
+const spot=new THREE.Mesh(new THREE.SphereGeometry(0.006,16,12),new THREE.MeshBasicMaterial({color:0xffe2a8}));scene.add(spot);
+// shielding gas markers drifting from the inlet (back) to the outlet (front)
+const gas=[];const gy0=MODEL.chamber.y[1]-0.04,gy1=MODEL.chamber.y[0]+0.04;
+for(let i=0;i<18;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(0.007,0.03,8),new THREE.MeshBasicMaterial({color:0x58a6e0,transparent:true,opacity:.75}));c.rotation.x=Math.PI;c.userData={x:BX-0.14+0.056*(i%6),z:ZP+0.03+0.03*Math.floor(i/6),o:(i*0.37)%1};scene.add(c);gas.push(c);}
+
+// cameras
+const persp=new THREE.PerspectiveCamera(38,1,0.05,60);persp.up.set(0,0,1);
+const HOME=new THREE.Vector3(-2.6,-3.6,2.6),TARGET=new THREE.Vector3(-0.15,0,1.0);
+persp.position.copy(HOME);
+const controls=new THREE.OrbitControls(persp,$('orbit'));controls.target.copy(TARGET);controls.enableDamping=true;controls.dampingFactor=.08;controls.minDistance=.5;controls.maxDistance=12;controls.update();
+function ortho(pos,up){const c=new THREE.OrthographicCamera(-1,1,1,-1,0.01,40);c.up.set(up[0],up[1],up[2]);c.userData.pos=pos;return c;}
+const camTop=ortho([0,0,1],[0,1,0]),camFront=ortho([0,-1,0],[0,0,1]),camSide=ortho([1,0,0],[0,0,1]),camBottom=ortho([0,0,-1],[0,1,0]);
+let fitChamber=false,showBottom=false,rects=[];
+function fitOrtho(cam,w,h){
+  const full={c:[0,0,MODEL.outer[2]/2],s:[MODEL.outer[0],MODEL.outer[1],MODEL.outer[2]]};
+  const ch={c:[(MODEL.chamber.x[0]+MODEL.chamber.x[1])/2,(MODEL.chamber.y[0]+MODEL.chamber.y[1])/2,ZP-0.02],s:[MODEL.chamber.x[1]-MODEL.chamber.x[0]+0.1,MODEL.chamber.y[1]-MODEL.chamber.y[0]+0.1,1.25]};
+  const b=fitChamber?ch:full,d=cam.userData.pos;
+  let ew,eh;if(d[2]!==0){ew=b.s[0];eh=b.s[1];}else if(d[1]!==0){ew=b.s[0];eh=b.s[2];}else{ew=b.s[1];eh=b.s[2];}
+  const pad=1.12,asp=w/h;let hw=ew*pad/2,hh=eh*pad/2;if(hw/hh<asp)hw=hh*asp;else hh=hw/asp;
+  cam.left=-hw;cam.right=hw;cam.top=hh;cam.bottom=-hh;
+  cam.position.set(b.c[0]+d[0]*10,b.c[1]+d[1]*10,b.c[2]+d[2]*10);cam.lookAt(b.c[0],b.c[1],b.c[2]);cam.updateProjectionMatrix();
+}
+function layout(){
+  const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;
+  renderer.setSize(W,H,false);
+  const narrow=W<720;
+  if(narrow){const h0=Math.round(H*0.56),w3=Math.floor(W/3);rects=[[0,0,W,h0],[0,h0,w3,H-h0],[w3,h0,w3,H-h0],[2*w3,h0,W-2*w3,H-h0]];}
+  else{const w0=Math.round(W*0.62),h3=Math.floor(H/3);rects=[[0,0,w0,H],[w0,0,W-w0,h3],[w0,h3,W-w0,h3],[w0,2*h3,W-w0,H-2*h3]];}
+  rects.forEach((r,i)=>{const el=$('vp'+i);el.style.left=r[0]+'px';el.style.top=r[1]+'px';el.style.width=r[2]+'px';el.style.height=r[3]+'px';});
+  const o=$('orbit');o.style.left=rects[0][0]+'px';o.style.top=rects[0][1]+'px';o.style.width=rects[0][2]+'px';o.style.height=rects[0][3]+'px';
+  persp.aspect=rects[0][2]/rects[0][3];persp.updateProjectionMatrix();
+  fitOrtho(camTop,rects[1][2],rects[1][3]);fitOrtho(camFront,rects[2][2],rects[2][3]);fitOrtho(camSide,rects[3][2],rects[3][3]);fitOrtho(camBottom,rects[3][2],rects[3][3]);
+}
+new ResizeObserver(layout).observe(stage);layout();
+
+// build cycle (time-lapse): drop, sweep, return, scan
+const T=[0.8,2.4,1.0,3.2],TC=T[0]+T[1]+T[2]+T[3],STEP=0.005,NC=11;
+const ease=u=>{u=Math.min(Math.max(u,0),1);return u*u*(3-2*u);};
+const PX=MODEL.recoater_park_x,EX=MODEL.recoater_end_x;
+const names=['Platform drops, dispenser rises','Recoater spreads powder','Recoater returns','Laser melts the layer'];
+function update(t){
+  const cyc=Math.floor(t/TC)%NC,tl=t%TC;
+  const ph=tl<T[0]?0:tl<T[0]+T[1]?1:tl<T[0]+T[1]+T[2]?2:3;
+  const uD=ease(tl/T[0]),uS=ease((tl-T[0])/T[1]),uB=ease((tl-T[0]-T[1])/T[2]),uL=Math.min(Math.max((tl-T[0]-T[1]-T[2])/T[3],0),1);
+  const drop=STEP*(cyc+uD),rise=1.5*STEP*(cyc+uD);
+  tags.build_piston[0].position.z=base.build_piston[0].z-drop;tags.build_rod[0].position.z=base.build_rod[0].z-drop;
+  tags.dispenser_piston[0].position.z=base.dispenser_piston[0].z+rise;tags.dispenser_rod[0].position.z=base.dispenser_rod[0].z+rise;
+  const rx=PX+(EX-PX)*(uS-uB);tags.recoater.forEach((m,i)=>m.position.x=base.recoater[i].x+(rx-PX));
+  const x0=BX-bx/2,x1=BX+bx/2,y0=BY-by/2,y1=BY+by/2,top=ZP-drop;
+  const laid=ph>=2?1:ph===1?Math.min(Math.max((x1-rx)/bx,0),1):0;      // blade moves towards -x
+  setBox(bedPowder,x0,x1,y0,y1,top,ZP-STEP*(ph===0?uD:1)+1e-5);
+  setBox(freshLayer,x1-bx*laid,x1,y0,y1,ZP-STEP,ZP);
+  const pTop=tags.dispenser_piston[0].position.z+0.015;
+  const dp=tags.dispenser_powder[0];dp.scale.z=(ZP-pTop)/0.405;dp.position.z=(ZP+pTop)/2;
+  const dx0=DX-bx/2,dx1=DX+bx/2,pr=1.5*STEP*(ph===0?uD:1);
+  setBox(proud,dx0,ph===1?Math.min(Math.max(rx,dx0),dx1):(ph===0?dx1:dx0),y0,y1,ZP,ZP+pr);
+  const hs=ph===1&&rx<dx1&&rx>CX?0.012*Math.sqrt(Math.max(Math.min((dx1-rx)/bx,1)-0.6*laid,0.04)):0;
+  setBox(heap,rx-0.003-2.2*hs,rx-0.003,y0,y1,ZP,ZP+hs);
+  const cp=tags.collector_powder[0];const ch=0.02+0.012*(cyc+(ph>=1?uS:0));cp.scale.z=ch/0.02;cp.position.z=base.collector_powder[0].z-0.01+ch/2;
+  const hgt=STEP*(cyc+(ph===3?uL:0));part.position.z=top+ (ph===0? STEP*uD*0 : 0);part.position.z=ZP-drop;part.scale.z=Math.max(STEP*cyc+(ph===3?STEP*uL:0),1e-5);
+  scanLines.forEach(s=>s.l.visible=false);
+  const sl=scanLines[cyc%scanLines.length];
+  if(ph===3){
+    const s=uL*sl.cum[sl.cum.length-1];let i=0;while(i<sl.len.length-1&&sl.cum[i+1]<s)i++;
+    const f=(s-sl.cum[i])/Math.max(sl.len[i],1e-9),v=sl.vecs[i];
+    const sx=BX+v[0]+f*(v[2]-v[0]),sy=BY+v[1]+f*(v[3]-v[1]);
+    sl.l.visible=true;sl.l.geometry.setDrawRange(0,2*i);
+    const a=beamGeo.attributes.position.array;a[0]=BX;a[1]=BY;a[2]=MODEL.scanner_z;a[3]=sx;a[4]=sy;a[5]=ZP;beamGeo.attributes.position.needsUpdate=true;
+    beam.visible=spot.visible=true;spot.position.set(sx,sy,ZP+0.002);
+  }else{beam.visible=spot.visible=false;}
+  gas.forEach(c=>{const u=(c.userData.o+t*0.35)%1;c.position.set(c.userData.x,gy0+(gy1-gy0)*u,c.userData.z);c.material.opacity=0.75*Math.sin(Math.PI*u);});
+  $('phase').textContent=names[ph];$('rHeight').textContent=(hgt*1000).toFixed(1)+' mm';$('rLayers').textContent=Math.round(hgt/40e-6);
+}
+let playing=!window.matchMedia('(prefers-reduced-motion: reduce)').matches,speed=1,clock=5.2,last=performance.now();
+function setPlay(p){playing=p;$('play').textContent=p?'Pause':'Play';$('play').setAttribute('aria-pressed',p);}
+setPlay(playing);
+$('play').onclick=()=>setPlay(!playing);
+$('speed').onchange=e=>speed=parseFloat(e.target.value);
+$('housing').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Housing shown':'Housing hidden';housingParts.forEach(m=>m.visible=on);};
+$('fit').onclick=e=>{fitChamber=!fitChamber;e.target.setAttribute('aria-pressed',fitChamber);e.target.textContent=fitChamber?'Zoom flat views to machine':'Zoom flat views to chamber';layout();};
+$('third').onclick=e=>{showBottom=!showBottom;e.target.setAttribute('aria-pressed',showBottom);e.target.textContent=showBottom?'Show side view':'Show bottom view';$('vp3label').textContent=showBottom?'Bottom':'Side';};
+$('reset').onclick=()=>{persp.position.copy(HOME);controls.target.copy(TARGET);controls.update();};
+function frame(now){
+  const dt=Math.min((now-last)/1000,0.1);last=now;if(playing)clock+=dt*speed;
+  update(clock);controls.update();
+  const H=stage.clientHeight;renderer.setScissorTest(true);
+  [persp,camTop,camFront,showBottom?camBottom:camSide].forEach((cam,i)=>{const r=rects[i];if(!r)return;renderer.setViewport(r[0],H-r[1]-r[3],r[2],r[3]);renderer.setScissor(r[0],H-r[1]-r[3],r[2],r[3]);grid.visible=i===0;
+    // the optics would hide the build plate from above, and the base frame would hide everything from below
+    const hide=cam===camTop?overhead:cam===camBottom?underside:[];const was=hide.map(m=>m.visible);hide.forEach(m=>m.visible=false);
+    renderer.render(scene,cam);hide.forEach((m,j)=>m.visible=was[j]);});
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

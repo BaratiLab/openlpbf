@@ -272,3 +272,30 @@ def test_spread_patch_physical_sanity():
     assert result.window[1] - result.window[0] == pytest.approx(0.4e-3, rel=0.05)
     again = ol.spread_patch(gap=90e-6, length=0.4e-3, heap_particles=140, seed=3)
     assert again.area_fraction == result.area_fraction                         # deterministic for a seed
+
+
+# --- 3D machine model ------------------------------------------------------
+def test_machine_3d_model_dimensions(tmp_path):
+    from openlpbf import machine3d
+    solids = machine3d.machine_solids("eos_m290")
+    by_tag = {}
+    for part in solids:
+        by_tag.setdefault(part.tag, []).append(part)
+    housing = by_tag["housing"][0]
+    assert housing.size == (2.5, 1.3, 2.19) and housing.basis == "published"
+    well = by_tag["build_well"][0]
+    assert well.size[2] == pytest.approx(0.325) and well.basis == "published"
+    assert by_tag["build_piston"][0].size[:2] == (0.25, 0.25)
+    lo = np.array([np.array(p.centre) - np.array(p.size if p.shape == "box" else (p.size[0], p.size[0], p.size[2])) / 2 for p in solids])
+    hi = np.array([np.array(p.centre) + np.array(p.size if p.shape == "box" else (p.size[0], p.size[0], p.size[2])) / 2 for p in solids])
+    inside = [p.tag not in ("screen",) for p in solids]                      # the screen sits on the front face
+    assert np.all(lo[inside].min(axis=0) >= np.array([-1.25, -0.65, 0.0]) - 1e-9)
+    assert np.all(hi[inside].max(axis=0) <= np.array([1.25, 0.65, 2.19]) + 1e-9)
+    assert {p.basis for p in solids} == {"published", "estimated"}
+    scene = machine3d.to_trimesh_scene()
+    assert len(scene.geometry) == len(solids)
+    assert np.allclose(scene.extents, [2.5, 1.3 + 0.02, 2.19], atol=0.03)
+    out = machine3d.export(str(tmp_path / "m290.glb"))
+    assert (tmp_path / "m290.glb").stat().st_size > 1000 and out.endswith(".glb")
+    data = json.loads(open(machine3d.export(str(tmp_path / "m290.json"))).read())
+    assert data["outer"] == [2.5, 1.3, 2.19] and len(data["solids"]) == len(solids)

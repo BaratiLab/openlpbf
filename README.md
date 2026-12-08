@@ -41,6 +41,7 @@ produced it.
 | --- | --- | --- |
 | `materials` | 316L, Ti-6Al-4V, IN718; two-point temperature tables for 316L and Ti-6Al-4V | fast |
 | `machine` | EOS M290-class preset (nominal specifications) and a schematic chamber layout (assumed dimensions) | fast |
+| `machine3d` | 3D solids at EOS M 290 size; GLB/STL/OBJ/JSON export; interactive viewer | - |
 | `powder` | Size distribution, uniform powder layer, dosing check, blade recoater, 2D discrete-element spreading patch | fast / patch |
 | `preprocess` | Mesh slicing (even-odd fill, holes), contours, meander hatching with 67 degree rotation, G-code reader | build scale |
 | `meltpool.analytical` | Steady-state Eagar-Tsai melt-pool depth, width, length | fast |
@@ -109,6 +110,22 @@ single-source data with a measured spot size.
 
 The MeltpoolNet tables are not shipped with OpenLPBF. Get them from
 https://github.com/BaratiLab/MeltpoolNet and pass the `Data` folder to the script.
+
+## 3D machine model
+
+`openlpbf.machine3d` describes the machine as a list of solids at EOS M 290
+size. `machine3d.export("m290.glb")` writes a GLB (also STL, OBJ or JSON), and
+`scripts/build_viewer.py` builds `docs/viewer/index.html`, an interactive page
+with perspective, top, front and side or bottom views and a time-lapse build
+cycle.
+
+Published by the vendor and used as given: outer dimensions 2500 x 1300 x
+2190 mm, build volume 250 x 250 x 325 mm (height includes the build plate),
+400 W Yb fibre laser, F-theta lens, 100 um focus diameter, scan speed up to
+7 m/s. Everything inside the housing is estimated to fit that envelope:
+work-plane height, chamber size, dispenser and collector sizes and sides, the
+recoating direction, gas inlet and outlet positions and flow direction, and
+scanner height. It is not a vendor drawing.
 
 ## Powder and recoater
 
