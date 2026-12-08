@@ -2,9 +2,10 @@
 
 - Lack of fusion: (h / W)^2 + (t / D)^2 > 1 with hatch h, layer thickness t,
   pool width W and depth D (Tang, Pistorius and Beuth, Addit. Manuf. 14, 2017).
-- Keyhole: normalized enthalpy A P / (pi rho cp T_m sqrt(a v r^3)) above a
-  threshold, r the beam radius (after King et al., J. Mater. Process. Technol.
-  214, 2014). The threshold is a calibrated number; see ``Thresholds``.
+- Keyhole: Keyhole number above 6, the unstable-keyhole boundary of Gan et al.
+  (Nat. Commun. 12, 2379, 2021). This label is NOT validated: it did not
+  separate keyhole from desirable rows in MeltpoolNet (balanced accuracy about
+  0.55). The normalized enthalpy of King et al. (2014) is also reported.
 - Balling: pool length / width above a threshold (capillary instability).
 """
 from __future__ import annotations
@@ -13,6 +14,7 @@ import math
 
 from .materials import Material
 from .meltpool.analytical import MeltPool
+from .meltpool.keyhole import keyhole_number
 from .preprocess.scanpath import _positive
 
 TIER = "fast/criteria"
@@ -21,10 +23,10 @@ TIER = "fast/criteria"
 @dataclass(frozen=True)
 class Thresholds:
     lack_of_fusion: float = 1.0
-    keyhole_enthalpy: float = 30.0   # literature-order default; calibrate before relying on it
+    keyhole_number: float = 6.0      # Gan et al. 2021 unstable-keyhole boundary; not validated here
     balling_length_to_width: float = 2.3   # NOT applied by default; see ``use_balling``
     use_balling: bool = False
-    source: str = "defaults (uncalibrated)"
+    source: str = "literature defaults (Tang 2017; Gan 2021); keyhole label not validated"
 
 
 @dataclass(frozen=True)
@@ -33,6 +35,7 @@ class DefectReport:
     lof_index: float
     normalized_enthalpy: float
     length_to_width: float
+    keyhole_number: float = 0.0
     tier: str = TIER
 
 
@@ -58,12 +61,13 @@ def classify(material: Material, pool: MeltPool, power: float, speed: float, bea
     lof = lack_of_fusion_index(pool, hatch_spacing, layer_thickness)
     enthalpy = normalized_enthalpy(material, power, speed, beam_diameter, absorptivity)
     ratio = pool.length / pool.width if pool.width > 0 else 0.0
+    ke = pool.keyhole_number or keyhole_number(material, power, speed, beam_diameter, absorptivity)
     if lof > thresholds.lack_of_fusion:
         regime = "lack_of_fusion"
-    elif enthalpy >= thresholds.keyhole_enthalpy:
+    elif ke > thresholds.keyhole_number:
         regime = "keyhole"
     elif thresholds.use_balling and ratio > thresholds.balling_length_to_width:
         regime = "balling"
     else:
         regime = "desirable"
-    return DefectReport(regime, lof, enthalpy, ratio)
+    return DefectReport(regime, lof, enthalpy, ratio, ke)

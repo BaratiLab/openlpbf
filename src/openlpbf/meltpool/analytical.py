@@ -33,6 +33,8 @@ class MeltPool:
     length: float            # m
     peak_temperature: float  # K (conduction estimate; not capped at boiling)
     tier: str = TIER
+    keyhole_number: float = 0.0
+    mode: str = "conduction"   # "conduction", "stable_keyhole" or "unstable_keyhole"
 
     @property
     def melted(self) -> bool:

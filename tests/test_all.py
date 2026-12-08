@@ -141,6 +141,45 @@ def test_transient_approaches_steady_state():
     assert width == pytest.approx(steady.width, abs=40e-6)
 
 
+def test_property_table_interpolation():
+    assert SS.at(298.0).conductivity == pytest.approx(13.4)
+    assert SS.at(1923.0).specific_heat == pytest.approx(726.0)
+    assert SS.at(5000.0).density == pytest.approx(7249.0)            # clamped
+    mid = SS.at(0.5 * (298.0 + 1923.0))
+    assert mid.conductivity == pytest.approx(0.5 * (13.4 + 29.0))
+    hot = SS.near_melting()
+    assert hot.temperature == SS.melting_point and hot.absorptivity == 0.44
+    assert "MeltpoolNet" in hot.hot_absorptivity_source
+    inconel = ol.get_material("IN718")
+    assert inconel.near_melting() is inconel                         # no table: unchanged
+
+
+def test_keyhole_number_and_depth_law():
+    from openlpbf.meltpool import keyhole_depth
+    hot = SS.near_melting()
+    ke = ol.keyhole_number(hot, 200.0, 0.8, 100e-6)
+    r0 = 50e-6
+    expected = 0.44 * 200.0 / ((1688.0 - 293.0) * math.pi * hot.density * hot.specific_heat
+                               * math.sqrt(hot.diffusivity * 0.8 * r0 ** 3))
+    assert ke == pytest.approx(expected)
+    assert keyhole_depth(1.0, 100e-6) == 0.0
+    assert keyhole_depth(6.4, 100e-6) == pytest.approx(0.4 * 5.0 * r0)
+
+
+def test_melt_pool_default_model():
+    deep = ol.melt_pool(SS, 350.0, 0.6, 100e-6)
+    cond = ol.melt_pool(SS, 350.0, 0.6, 100e-6, model="conduction")
+    assert deep.depth > cond.depth and deep.width == cond.width
+    assert deep.mode == "unstable_keyhole" and deep.keyhole_number > 6.0
+    assert deep.tier == "fast/eagar-tsai+keyhole-scaling" and cond.tier == "fast/eagar-tsai-steady"
+    gentle = ol.melt_pool(SS, 60.0, 1.5, 200e-6)
+    assert gentle.mode == "conduction" and gentle.keyhole_number < 1.4
+    cold = ol.melt_pool(SS, 5.0, 2.0, 100e-6)
+    assert not cold.melted and cold.depth == 0.0
+    with pytest.raises(ValueError, match="model"):
+        ol.melt_pool(SS, 200.0, 0.8, 100e-6, model="magic")
+
+
 # --- defects ---------------------------------------------------------------
 def test_lof_index_formula_and_unmelted():
     pool = MeltPool(depth=100e-6, width=200e-6, length=500e-6, peak_temperature=3000.0)
@@ -154,8 +193,9 @@ def test_classify_regimes():
     assert ol.classify(SS, good, *args, 100e-6, 50e-6).regime == "desirable"
     assert ol.classify(SS, good, *args, 300e-6, 50e-6).regime == "lack_of_fusion"
     assert ol.classify(SS, MeltPool(0, 0, 0, 500.0), *args, 100e-6, 50e-6).regime == "lack_of_fusion"
-    low = ol.Thresholds(keyhole_enthalpy=0.5 * normalized_enthalpy(SS, *args))
+    low = ol.Thresholds(keyhole_number=0.5 * ol.keyhole_number(SS, *args))
     assert ol.classify(SS, good, *args, 100e-6, 50e-6, low).regime == "keyhole"
+    assert normalized_enthalpy(SS, *args) > 0
 
 
 # --- build -----------------------------------------------------------------

@@ -1,6 +1,6 @@
 """Material database (constant effective properties, fast tier)."""
 from __future__ import annotations
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 _MPN = "MeltpoolNet (Akbari et al., Addit. Manuf. 55, 102817, 2022)"
 
@@ -15,16 +15,54 @@ class Material:
     boiling_point: float    # K (approximate handbook value)
     absorptivity: float     # effective, dimensionless; default until calibrated
     source: str
+    # Optional two-point table: ((T_cold, rho, cp, k), (T_hot, rho, cp, k)).
+    table: tuple | None = None
+    table_source: str = ""
+    temperature: float | None = None   # K at which rho, cp, k were evaluated; None = tabulated constants
+    # Effective absorptivity calibrated with near-melting properties, and where it came from.
+    hot_absorptivity: float | None = None
+    hot_absorptivity_source: str = ""
 
     @property
     def diffusivity(self) -> float:
         """Thermal diffusivity k / (rho cp), m^2/s."""
         return self.conductivity / (self.density * self.specific_heat)
 
+    def at(self, temperature: float) -> "Material":
+        """Copy with density, specific heat and conductivity at ``temperature`` (K).
+
+        Linear interpolation in the two-point table, clamped to its ends.
+        A material without a table is returned unchanged.
+        """
+        if self.table is None:
+            return self
+        (t0, r0, c0, k0), (t1, r1, c1, k1) = self.table
+        w = min(max((temperature - t0) / (t1 - t0), 0.0), 1.0)
+        return replace(self, density=r0 + w * (r1 - r0), specific_heat=c0 + w * (c1 - c0),
+                       conductivity=k0 + w * (k1 - k0), temperature=float(temperature))
+
+    def near_melting(self) -> "Material":
+        """Properties at the melting point, with the absorptivity calibrated for them.
+
+        A material without a property table is returned unchanged.
+        """
+        hot = self.at(self.melting_point)
+        if self.table is not None and self.hot_absorptivity is not None:
+            hot = replace(hot, absorptivity=self.hot_absorptivity)
+        return hot
+
+
+_CAL = ("fit of steady Eagar-Tsai depth and width to {} conduction-mode MeltpoolNet rows, "
+        "2026-12-07 (scripts/validate_meltpoolnet.py)")
+_HEM = "Hemmasian et al., Addit. Manuf. Lett. 5, 2023 (arXiv:2207.12259), Tables A.3 and A.4"
 
 _MATERIALS = {
-    "316L": Material("316L", 8000.0, 500.0, 16.3, 1688.0, 3090.0, 0.33, _MPN),
-    "Ti-6Al-4V": Material("Ti-6Al-4V", 4470.5, 561.5, 7.2, 1922.0, 3560.0, 0.26, _MPN),
+    "316L": Material("316L", 8000.0, 500.0, 16.3, 1688.0, 3090.0, 0.33, _MPN,
+                     table=((298.0, 7950.0, 470.0, 13.4), (1923.0, 7249.0, 726.0, 29.0)),
+                     table_source=_HEM, hot_absorptivity=0.44, hot_absorptivity_source=_CAL.format(66)),
+    "Ti-6Al-4V": Material("Ti-6Al-4V", 4470.5, 561.5, 7.2, 1922.0, 3560.0, 0.26, _MPN,
+                          table=((298.0, 4420.0, 546.0, 7.0), (1923.0, 3920.0, 831.0, 33.4)),
+                          table_source=_HEM, hot_absorptivity=0.38, hot_absorptivity_source=_CAL.format(63)),
     "IN718": Material("IN718", 8190.0, 435.0, 11.2, 1673.0, 3190.0, 0.178, _MPN),
 }
 _ALIASES = {"ss316l": "316L", "316l": "316L", "ti64": "Ti-6Al-4V", "ti-6al-4v": "Ti-6Al-4V",

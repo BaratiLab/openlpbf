@@ -1,100 +1,186 @@
 {
   "316L": {
-    "absorptivity": 0.34,
-    "default_absorptivity": 0.33,
-    "groups": {
-      "conduction (fit set)": {
+    "conductivity": 26.7,
+    "property_temperature": 1688.0,
+    "n_rows": 382,
+    "n_conduction_rows": 66,
+    "fitted_absorptivity": 0.44,
+    "absorptivity_used": 0.44,
+    "conduction_rows": {
+      "depth_eagar_tsai": {
         "n": 66,
-        "depth_median_abs_pct": 11.6,
-        "depth_median_signed_pct": 5.2,
-        "no_melt_predicted": 0,
-        "width_n": 66,
-        "width_median_abs_pct": 6.5
+        "median_abs_pct": 12.4,
+        "median_signed_pct": 2.3
       },
-      "all rows": {
-        "n": 382,
-        "depth_median_abs_pct": 52.5,
-        "depth_median_signed_pct": -40.9,
-        "no_melt_predicted": 0,
-        "width_n": 228,
-        "width_median_abs_pct": 16.8
+      "depth_default_model": {
+        "n": 66,
+        "median_abs_pct": 183.2,
+        "median_signed_pct": 183.2
       },
-      "other rows (keyhole, deep, or width not measured)": {
-        "n": 316,
-        "depth_median_abs_pct": 56.2,
-        "depth_median_signed_pct": -49.4,
-        "no_melt_predicted": 0,
-        "width_n": 162,
-        "width_median_abs_pct": 22.3
+      "width": {
+        "n": 66,
+        "median_abs_pct": 6.3,
+        "median_signed_pct": 1.4
       }
+    },
+    "other_rows": {
+      "depth_eagar_tsai": {
+        "n": 316,
+        "median_abs_pct": 56.1,
+        "median_signed_pct": -49.9
+      },
+      "depth_default_model": {
+        "n": 316,
+        "median_abs_pct": 32.8,
+        "median_signed_pct": 2.9
+      },
+      "width": {
+        "n": 162,
+        "median_abs_pct": 22.2,
+        "median_signed_pct": 13.1
+      }
+    },
+    "all_rows": {
+      "depth_eagar_tsai": {
+        "n": 382,
+        "median_abs_pct": 52.4,
+        "median_signed_pct": -41.3
+      },
+      "depth_default_model": {
+        "n": 382,
+        "median_abs_pct": 37.8,
+        "median_signed_pct": 23.6
+      }
+    },
+    "keyhole_label": {
+      "n_keyhole": 49,
+      "n_desirable": 39,
+      "best_balanced_accuracy": 0.54,
+      "best_threshold": 3.6,
+      "balanced_accuracy_at_6": 0.43
     }
   },
   "IN718": {
-    "absorptivity": 1.0,
-    "default_absorptivity": 0.178,
-    "groups": {
-      "conduction (fit set)": {
+    "conductivity": 11.2,
+    "property_temperature": null,
+    "n_rows": 97,
+    "n_conduction_rows": 4,
+    "fitted_absorptivity": null,
+    "note": "too few conduction rows to fit; default absorptivity 0.178 used",
+    "absorptivity_used": 0.18,
+    "conduction_rows": {
+      "depth_eagar_tsai": {
         "n": 4,
-        "depth_median_abs_pct": 37.5,
-        "depth_median_signed_pct": 33.5,
-        "no_melt_predicted": 0,
-        "width_n": 4,
-        "width_median_abs_pct": 93.7
+        "median_abs_pct": 68.3,
+        "median_signed_pct": -68.3
       },
-      "all rows": {
-        "n": 97,
-        "depth_median_abs_pct": 35.7,
-        "depth_median_signed_pct": 7.7,
-        "no_melt_predicted": 0,
-        "width_n": 23,
-        "width_median_abs_pct": 45.1
+      "depth_default_model": {
+        "n": 4,
+        "median_abs_pct": 68.5,
+        "median_signed_pct": -36.3
       },
-      "other rows (keyhole, deep, or width not measured)": {
-        "n": 93,
-        "depth_median_abs_pct": 35.7,
-        "depth_median_signed_pct": 7.7,
-        "no_melt_predicted": 0,
-        "width_n": 19,
-        "width_median_abs_pct": 44.1
+      "width": {
+        "n": 4,
+        "median_abs_pct": 70.3,
+        "median_signed_pct": -70.3
       }
+    },
+    "other_rows": {
+      "depth_eagar_tsai": {
+        "n": 93,
+        "median_abs_pct": 58.6,
+        "median_signed_pct": -58.3
+      },
+      "depth_default_model": {
+        "n": 93,
+        "median_abs_pct": 48.2,
+        "median_signed_pct": -23.5
+      },
+      "width": {
+        "n": 19,
+        "median_abs_pct": 39.4,
+        "median_signed_pct": -39.0
+      }
+    },
+    "all_rows": {
+      "depth_eagar_tsai": {
+        "n": 97,
+        "median_abs_pct": 58.6,
+        "median_signed_pct": -58.3
+      },
+      "depth_default_model": {
+        "n": 97,
+        "median_abs_pct": 48.2,
+        "median_signed_pct": -23.5
+      }
+    },
+    "keyhole_label": {
+      "n_keyhole": 65,
+      "n_desirable": 6,
+      "best_balanced_accuracy": 0.79,
+      "best_threshold": 6.1,
+      "balanced_accuracy_at_6": 0.71
     }
   },
   "Ti-6Al-4V": {
-    "absorptivity": 0.12,
-    "default_absorptivity": 0.26,
-    "groups": {
-      "conduction (fit set)": {
+    "conductivity": 33.4,
+    "property_temperature": 1922.0,
+    "n_rows": 287,
+    "n_conduction_rows": 63,
+    "fitted_absorptivity": 0.38,
+    "absorptivity_used": 0.38,
+    "conduction_rows": {
+      "depth_eagar_tsai": {
         "n": 63,
-        "depth_median_abs_pct": 13.6,
-        "depth_median_signed_pct": -5.7,
-        "no_melt_predicted": 0,
-        "width_n": 63,
-        "width_median_abs_pct": 22.3
+        "median_abs_pct": 20.2,
+        "median_signed_pct": 17.9
       },
-      "all rows": {
-        "n": 287,
-        "depth_median_abs_pct": 58.8,
-        "depth_median_signed_pct": -57.5,
-        "no_melt_predicted": 0,
-        "width_n": 74,
-        "width_median_abs_pct": 23.3
+      "depth_default_model": {
+        "n": 63,
+        "median_abs_pct": 109.5,
+        "median_signed_pct": 109.5
       },
-      "other rows (keyhole, deep, or width not measured)": {
-        "n": 224,
-        "depth_median_abs_pct": 67.1,
-        "depth_median_signed_pct": -66.2,
-        "no_melt_predicted": 0,
-        "width_n": 11,
-        "width_median_abs_pct": 38.3
+      "width": {
+        "n": 63,
+        "median_abs_pct": 4.6,
+        "median_signed_pct": -4.2
       }
+    },
+    "other_rows": {
+      "depth_eagar_tsai": {
+        "n": 224,
+        "median_abs_pct": 56.8,
+        "median_signed_pct": -47.8
+      },
+      "depth_default_model": {
+        "n": 224,
+        "median_abs_pct": 37.8,
+        "median_signed_pct": -29.9
+      },
+      "width": {
+        "n": 11,
+        "median_abs_pct": 17.4,
+        "median_signed_pct": -12.8
+      }
+    },
+    "all_rows": {
+      "depth_eagar_tsai": {
+        "n": 287,
+        "median_abs_pct": 44.6,
+        "median_signed_pct": -33.9
+      },
+      "depth_default_model": {
+        "n": 287,
+        "median_abs_pct": 42.9,
+        "median_signed_pct": -13.5
+      }
+    },
+    "keyhole_label": {
+      "n_keyhole": 127,
+      "n_desirable": 36,
+      "best_balanced_accuracy": 0.55,
+      "best_threshold": 5.2,
+      "balanced_accuracy_at_6": 0.54
     }
-  },
-  "keyhole_threshold": {
-    "normalized_enthalpy": 28.09,
-    "balanced_accuracy": 0.587,
-    "n_keyhole": 285,
-    "n_desirable": 186,
-    "median_keyhole": 11.82,
-    "median_desirable": 13.38
   }
 }

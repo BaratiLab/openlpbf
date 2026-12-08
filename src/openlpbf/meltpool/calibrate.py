@@ -48,7 +48,7 @@ def depth_width_curves(material: str, power: float, speed: float, beam_diameter:
     The temperature field is linear in absorbed power, so one field evaluation
     serves the whole grid.
     """
-    m = get_material(material)
+    m = get_material(material) if isinstance(material, str) else material
     d_t = m.melting_point - preheat
     scale = 1.0
     for _ in range(5):

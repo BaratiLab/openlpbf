@@ -7,7 +7,8 @@ import math
 from .defects import DefectReport, Thresholds, classify
 from .machine import Machine, get_machine
 from .materials import Material, get_material
-from .meltpool.analytical import MeltPool, eagar_tsai
+from .meltpool.analytical import MeltPool
+from .meltpool.keyhole import melt_pool
 from .preprocess.scanpath import Layer, ProcessParams
 from .preprocess.slicer import slice_mesh
 
@@ -52,7 +53,7 @@ class Build:
 
     def __init__(self, machine: Machine | str, material: Material | str, params: ProcessParams,
                  absorptivity: float | None = None, calibration_source: str | None = None,
-                 thresholds: Thresholds = Thresholds()):
+                 thresholds: Thresholds = Thresholds(), meltpool_model: str = "keyhole"):
         self.machine = get_machine(machine) if isinstance(machine, str) else machine
         self.material = get_material(material) if isinstance(material, str) else material
         self.params = params
@@ -62,9 +63,13 @@ class Build:
         if params.speed > self.machine.max_scan_speed:
             raise ValueError(f"speed {params.speed} m/s exceeds {self.machine.name} maximum "
                              f"{self.machine.max_scan_speed} m/s")
-        self.absorptivity = self.material.absorptivity if absorptivity is None else absorptivity
+        hot = self.material.near_melting()
+        self.absorptivity = hot.absorptivity if absorptivity is None else absorptivity
+        default_source = (hot.hot_absorptivity_source if hot.hot_absorptivity is not None and hot.table
+                          else f"uncalibrated material default ({self.material.source})")
         self.calibration_source = calibration_source or (
-            f"material default ({self.material.source})" if absorptivity is None else "user-supplied")
+            default_source if absorptivity is None else "user-supplied")
+        self.meltpool_model = meltpool_model
         self.thresholds = thresholds
         self.layers: list[Layer] = []
 
@@ -78,11 +83,12 @@ class Build:
 
     def melt_pool(self) -> MeltPool:
         p = self.params
-        return eagar_tsai(self.material, p.power, p.speed, self.machine.beam_diameter, self.absorptivity)
+        return melt_pool(self.material, p.power, p.speed, self.machine.beam_diameter,
+                         self.absorptivity, model=self.meltpool_model)
 
     def defect_report(self) -> DefectReport:
         p = self.params
-        return classify(self.material, self.melt_pool(), p.power, p.speed, self.machine.beam_diameter,
+        return classify(self.material.near_melting(), self.melt_pool(), p.power, p.speed, self.machine.beam_diameter,
                         p.hatch_spacing, p.layer_thickness, self.thresholds, self.absorptivity)
 
     def run(self) -> BuildRecord:

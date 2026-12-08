@@ -1,5 +1,6 @@
 from .analytical import MeltPool, eagar_tsai, pool_dimensions, rosenthal_width, unit_fields
+from .keyhole import keyhole_depth, keyhole_number, melt_pool
 from .transient import EagarTsaiTransient
 
 __all__ = ["MeltPool", "eagar_tsai", "pool_dimensions", "rosenthal_width", "unit_fields",
-           "EagarTsaiTransient"]
+           "keyhole_depth", "keyhole_number", "melt_pool", "EagarTsaiTransient"]
