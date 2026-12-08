@@ -3,9 +3,13 @@
 Open-source simulation of laser powder bed fusion, from part file to build record.
 A sibling of OpenWAAM from the Barati Farimani Lab at Carnegie Mellon University.
 
-**Status: early development (0.1.0.dev0).** The fast tiers of pre-processing,
-melt pool and defect criteria work, with the limits listed under Validation. Powder spreading, chamber gas flow, spatter,
-part-level thermal history and the detailed tiers are not implemented yet.
+**Status: early development (0.1.0.dev0).** Pre-processing, the fast melt-pool
+tier, defect criteria, a machine layout, a powder layer model and a 2D powder
+spreading patch model work, with the limits listed below. Chamber gas flow,
+spatter, part-level thermal history and the detailed tiers are not implemented.
+
+A 30 s animated tour of the machine model is in `docs/media/openlpbf_machine.mp4`
+(made by `scripts/animate_machine.py`).
 
 ## Install
 
@@ -36,7 +40,8 @@ produced it.
 | Module | Contents | Tier |
 | --- | --- | --- |
 | `materials` | 316L, Ti-6Al-4V, IN718; two-point temperature tables for 316L and Ti-6Al-4V | fast |
-| `machine` | EOS M290-class preset (nominal specifications) | fast |
+| `machine` | EOS M290-class preset (nominal specifications) and a schematic chamber layout (assumed dimensions) | fast |
+| `powder` | Size distribution, uniform powder layer, dosing check, blade recoater, 2D discrete-element spreading patch | fast / patch |
 | `preprocess` | Mesh slicing (even-odd fill, holes), contours, meander hatching with 67 degree rotation, G-code reader | build scale |
 | `meltpool.analytical` | Steady-state Eagar-Tsai melt-pool depth, width, length | fast |
 | `meltpool.keyhole` | Keyhole number, keyhole-depth scaling, default combined model | fast |
@@ -105,11 +110,42 @@ single-source data with a measured spot size.
 The MeltpoolNet tables are not shipped with OpenLPBF. Get them from
 https://github.com/BaratiLab/MeltpoolNet and pass the `Data` folder to the script.
 
+## Powder and recoater
+
+- `PowderSpec`: log-normal size distribution from d10, d50, d90, plus friction,
+  restitution and a cohesion (Bond) number. The defaults describe a typical
+  15-45 um gas-atomized powder and are assumed values.
+- `PowderLayer`: fast tier. A uniform layer with a stated packing density
+  (default 0.5, assumed); the powder actually spread is `t / packing` thick.
+- `dose_check`: compares the powder the dispenser pushes up with what a layer needs.
+- `spread_patch`: a 2D (x-z) soft-sphere discrete-element run of a blade
+  spreading a heap over a rough surface. Returns the laid layer's area
+  fraction, coverage, height and roughness, and optional animation frames.
+
+Results of `spread_patch` with the default powder, three seeds each
+(2026-12-07):
+
+| Blade gap | Area fraction (2D) | Surface covered |
+| --- | --- | --- |
+| 60 um | 0.18 to 0.19 | 41 to 45 % |
+| 90 um | 0.19 to 0.33 | 55 to 94 % |
+
+Limits of the patch model:
+
+- It is two-dimensional. Particles cannot pass around each other, so jamming
+  under the blade is exaggerated and area fractions are not 3D packing densities.
+- It is not validated against spreading experiments.
+- Thin-layer results depend on the softened contact stiffness: at a 60 um gap
+  the area fraction fell from 0.18 to 0.08 when the stiffness was tripled,
+  while at 90 um it was unchanged (0.24). Treat gaps below about twice the
+  median particle size as qualitative.
+- No rolling resistance, no particle rotation, no gas or electrostatic forces.
+
 ## Roadmap
 
 1. Part-level thermal history and distortion.
 2. Single-source melt-pool validation (measured spot size); IN718 property table.
-3. Powder spreading (DEM patch) and the statistical build-scale layer.
+3. 3D powder spreading with rotation, validated against published spreading data; coupling of the layer to the melt pool.
 4. Chamber gas flow and spatter, with layer-to-layer feedback.
 5. Detailed tiers: free-surface melt pool, ray-traced laser.
 6. Website, tutorials and a demonstration build.

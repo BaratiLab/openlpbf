@@ -4,6 +4,25 @@ from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
+class ChamberLayout:
+    """Schematic chamber layout for visualization and the dosing check.
+
+    Lengths in m. Only the build volume comes from the machine's published
+    specification; the other values are assumed, plausible dimensions.
+    """
+    chamber_width: float = 0.80
+    chamber_height: float = 0.45
+    dispenser_width: float = 0.22       # along the recoating direction
+    dispenser_depth: float = 0.30
+    overflow_width: float = 0.08
+    blade_height: float = 0.03
+    optics_height: float = 0.40         # scanner above the build plane
+    gas_speed: float = 2.0              # m/s, nominal shielding-gas speed over the plate
+    gas_direction: int = -1             # -1: flows against +x (against the recoat direction)
+    source: str = "assumed schematic dimensions, not a vendor drawing"
+
+
+@dataclass(frozen=True)
 class Machine:
     name: str
     max_power: float                          # W
@@ -16,6 +35,7 @@ class Machine:
     gas: str
     exposure: str                             # "continuous" or "modulated"
     source: str
+    layout: ChamberLayout = ChamberLayout()
 
 
 _MACHINES = {

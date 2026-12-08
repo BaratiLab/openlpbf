@@ -234,3 +234,41 @@ def test_fit_absorptivity_recovers_known_value():
     result = fit_absorptivity(pd.DataFrame(rows), "316L", source="synthetic")
     assert abs(result.absorptivity - 0.40) <= 0.02
     assert result.n == 6 and result.source == "synthetic"
+
+
+# --- powder and recoater ---------------------------------------------------
+def test_powder_size_distribution():
+    spec = ol.PowderSpec()
+    d = spec.sample_diameters(20000, rng=1)
+    assert d.min() >= spec.d10 / 1.15 and d.max() <= 1.15 * spec.d90
+    assert np.median(d) == pytest.approx(spec.d50, rel=0.05)
+    assert np.array_equal(d[:50], spec.sample_diameters(20000, rng=1)[:50])     # reproducible
+    with pytest.raises(ValueError, match="d10 < d50 < d90"):
+        ol.PowderSpec(d10=40e-6, d50=30e-6, d90=50e-6)
+
+
+def test_powder_layer_and_dose():
+    layer = ol.PowderLayer(40e-6, packing_density=0.5)
+    assert layer.effective_thickness == pytest.approx(80e-6)
+    with pytest.raises(ValueError, match="packing_density"):
+        ol.PowderLayer(40e-6, packing_density=0.9)
+    ok = ol.dose_check(0.25 * 0.25, layer, dispenser_area=0.22 * 0.25, dispenser_step=80e-6)
+    assert not ok["short_feed"] and ok["ratio"] == pytest.approx(0.22 * 0.25 * 80e-6 / (0.0625 * 40e-6 * 1.5))
+    assert ol.dose_check(0.0625, layer, 0.055, 20e-6)["short_feed"]
+    assert ol.Recoater(speed=0.1).sweep_time(0.25) == pytest.approx(2.5)
+
+
+def test_spread_patch_physical_sanity():
+    result = ol.spread_patch(gap=90e-6, length=0.4e-3, heap_particles=140, seed=3)
+    assert result.tier == "patch/dem-2d" and result.n_total == 140 and result.completed
+    stopped = ol.spread_patch(gap=90e-6, length=0.4e-3, heap_particles=140, seed=3, max_steps=2000)
+    assert not stopped.completed
+    assert len(result.x) == 140 and np.all(np.isfinite(result.x)) and np.all(np.isfinite(result.z))
+    assert np.all(result.z - result.radius > -0.05 * result.radius)            # nothing sinks through the plate
+    behind = (result.x > result.window[0]) & (result.x < result.window[1])
+    assert behind.sum() == result.n_deposited > 0
+    assert np.all((result.z + result.radius)[behind] <= result.gap * 1.05)     # the blade levels the layer
+    assert 0.0 < result.area_fraction < 0.91 and 0.0 < result.coverage <= 1.0
+    assert result.window[1] - result.window[0] == pytest.approx(0.4e-3, rel=0.05)
+    again = ol.spread_patch(gap=90e-6, length=0.4e-3, heap_particles=140, seed=3)
+    assert again.area_fraction == result.area_fraction                         # deterministic for a seed
