@@ -40,13 +40,21 @@ def melt_pool(material: Material, power: float, speed: float, beam_diameter: flo
     Properties are evaluated near melting (``Material.near_melting``). Width and
     length come from the steady Eagar-Tsai solution. With ``model="keyhole"``
     the depth is the larger of the Eagar-Tsai depth and the Gan et al.
-    vapour-depression depth; ``model="conduction"`` returns Eagar-Tsai alone.
+    vapour-depression depth; ``model="conduction"`` returns Eagar-Tsai alone;
+    ``model="enthalpy"`` returns the numerical conduction model with latent
+    heat and temperature-dependent properties (seconds per call, not milliseconds).
     """
     from dataclasses import replace
     from .analytical import eagar_tsai
-    if model not in ("keyhole", "conduction"):
-        raise ValueError(f"model must be 'keyhole' or 'conduction', got {model!r}")
+    if model not in ("keyhole", "conduction", "enthalpy"):
+        raise ValueError(f"model must be 'keyhole', 'conduction' or 'enthalpy', got {model!r}")
     hot = material.near_melting()
+    if model == "enthalpy":
+        from .numerical import conduction_track
+        pool = conduction_track(material, power, speed, beam_diameter, absorptivity, preheat)
+        ke = keyhole_number(hot, power, speed, beam_diameter, absorptivity, preheat)
+        mode = "conduction" if ke < GAN_ONSET else ("stable_keyhole" if ke <= GAN_UNSTABLE else "unstable_keyhole")
+        return replace(pool, keyhole_number=ke, mode=mode if pool.melted else "conduction")
     pool = eagar_tsai(hot, power, speed, beam_diameter, absorptivity, preheat)
     ke = keyhole_number(hot, power, speed, beam_diameter, absorptivity, preheat)
     mode = "conduction" if ke < GAN_ONSET else ("stable_keyhole" if ke <= GAN_UNSTABLE else "unstable_keyhole")

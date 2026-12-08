@@ -3,12 +3,12 @@
 Open-source simulation of laser powder bed fusion, from part file to build record.
 A sibling of OpenWAAM from the Barati Farimani Lab at Carnegie Mellon University.
 
-**Status: early development (0.1.0.dev0).** Milestones 1 and 2 of the design are
-in place: pre-processing (slicing, three scan strategies, orientation and
-support estimates) and part-scale models (layer-lumped thermal history and
-inherent-strain distortion). The fast melt-pool tier, defect criteria, a machine
-model and powder models also work. Every model's limits are listed below.
-Chamber gas flow, spatter and the detailed tiers are not implemented.
+**Status: early development (0.1.0.dev0).** Milestones 1 to 4 of the design are
+in place: pre-processing, part-scale thermal history and distortion, the
+melt-pool fast tiers with a process map, and powder spreading with a
+statistical build-scale layer. Every model's limits are listed below, and
+several are not yet validated. Chamber gas flow, spatter and the detailed tiers
+are not implemented.
 
 A 30 s animated tour of the machine model is in `docs/media/openlpbf_machine.mp4`
 (made by `scripts/animate_machine.py`).
@@ -44,6 +44,8 @@ produced it.
 | `materials` | 316L, Ti-6Al-4V, IN718; two-point temperature tables for 316L and Ti-6Al-4V | fast |
 | `machine` | EOS M290-class preset (nominal specifications) and a schematic chamber layout (assumed dimensions) | fast |
 | `machine3d` | 3D solids at EOS M 290 size; GLB/STL/OBJ/JSON export; interactive viewer | - |
+| `powder3d` | 3D DEM blade spreading with rotation; statistical layer map over the plate | patch / fast |
+| `meltpool.numerical`, `processmap` | Conduction with latent heat on a moving grid; power-speed process map | mid / fast |
 | `powder` | Size distribution, uniform powder layer, dosing check, blade recoater, 2D discrete-element spreading patch | fast / patch |
 | `preprocess` | Mesh slicing (even-odd fill, holes), contours, meander, stripe and island hatching with layer rotation, G-code reader, orientation search, overhang and support estimate, voxelizer | build scale |
 | `part.thermal` | Layer-lumped conduction on a voxel grid: interlayer temperature, overheating map, probes | fast |
@@ -114,6 +116,39 @@ single-source data with a measured spot size.
 
 The MeltpoolNet tables are not shipped with OpenLPBF. Get them from
 https://github.com/BaratiLab/MeltpoolNet and pass the `Data` folder to the script.
+
+## Numerical melt pool and process map
+
+```python
+pool = ol.conduction_track(ol.get_material("316L"), 200, 0.8, 100e-6, absorptivity=0.40)   # about 10 s
+pm = ol.process_map("316L", powers, speeds, beam_diameter=100e-6, hatch_spacing=100e-6, layer_thickness=40e-6)
+pm.plot(); pm.fastest_desirable()
+```
+
+`conduction_track` (tier `mid/enthalpy-conduction`) solves conduction with
+latent heat and temperature-dependent properties on a grid that travels with
+the beam. With constant properties and no latent heat it reproduces the
+Eagar-Tsai depth and width within 5 % (a test). `process_map` evaluates the
+fast model and the defect criteria on a power-speed grid
+(`examples/process_map.py`, figure in `docs/validation/process_map.png`).
+
+On the MeltpoolNet conduction-mode rows, each model at its own fitted
+absorptivity (`scripts/validate_enthalpy.py`):
+
+| Alloy (rows) | Model | Fitted absorptivity | Depth error (median) | Width error (median) |
+| --- | --- | --- | --- | --- |
+| 316L (66) | Eagar-Tsai | 0.44 | 12.4 % | 6.3 % |
+| 316L (66) | Enthalpy model | 0.40 | 11.6 % | 6.3 % |
+| Ti-6Al-4V (63) | Eagar-Tsai | 0.38 | 20.2 % | 4.6 % |
+| Ti-6Al-4V (63) | Enthalpy model | 0.32 | 29.5 % | 4.5 % |
+
+- **The numerical model is not more accurate than Eagar-Tsai on this data**: equal
+  for 316L and worse in depth for Ti-6Al-4V. It adds latent heat, variable
+  properties and a temperature field, not accuracy.
+- These are fits on the same rows, not held-out tests, and the data mix many
+  machines and beam sizes.
+- Conduction only: no flow, no vapour depression. Its peak temperature is not physical.
+- The process map inherits the unvalidated keyhole boundary.
 
 ## Part-scale models
 
@@ -232,11 +267,49 @@ Limits of the patch model:
   median particle size as qualitative.
 - No rolling resistance, no particle rotation, no gas or electrostatic forces.
 
+## 3D powder spreading and the build-scale layer
+
+```python
+patch = ol.spread_patch_3d(gap=90e-6, length=0.8e-3, width=0.3e-3, recoater=ol.Recoater(speed=0.1))   # minutes
+patch.packing_fraction, patch.coverage, patch.roughness, patch.packing_map, patch.height_map
+bed = ol.sample_layer(patch, extent=(0.25, 0.25))      # PowderBedMap over the plate
+```
+
+`spread_patch_3d` is a 3D soft-sphere DEM with particle rotation, tangential
+contact springs, rolling resistance and optional cohesion, periodic across the
+blade. `sample_layer` tiles the plate with shuffled copies of the patch's
+packing map. Blade-gap sweep for the default 15-45 um powder
+(`scripts/spreading_study.py`, figure `docs/validation/spreading_gap_sweep.png`):
+
+| Blade gap / d90 | Packing at 100 mm/s | Coverage at 100 mm/s | Packing at 30 mm/s | Coverage at 30 mm/s |
+| --- | --- | --- | --- | --- |
+| 1 | 0.07 | 0.13 | 0.14 | 0.30 |
+| 1.5 | 0.09 | 0.24 | | |
+| 2 | 0.15 | 0.48 | 0.30 | 0.89 |
+| 3 | 0.20 | 0.77 | | |
+| 4 | 0.23 | 0.96 | 0.40 | 1.00 |
+
+Published values for comparison: about 0.25 to 0.45 for 60 to 180 um layers,
+0.44 to 0.56 measured on a machine (Wischeropp et al. 2019), and packing that
+rises with layer thickness (Meier et al. 2019).
+
+- **Trend right, level only partly.** Packing rises with the gap as published.
+  At 30 mm/s the values fall in the lower published range; at 100 mm/s they are
+  about half of it. Whether the strong speed effect is real for this powder or
+  a model artefact is not established.
+- Tripling the contact stiffness changed packing from 0.136 to 0.133 at a 90 um gap.
+- One seed per point, 40 to 400 particles in the measured window, so each point
+  carries scatter that has not been quantified. The 30 mm/s runs used a smaller patch.
+- Spheres only, a flat-bottomed blade, a fixed rough plate, no gas or
+  electrostatic forces. The heap is dropped under ten times gravity to shorten runs.
+- `sample_layer` has no plate-scale trends (short feed, blade wear, part edges).
+- A run takes 3 to 12 minutes on one core.
+
 ## Roadmap
 
 1. Calibrate the inherent strain and validate distortion and temperature against published benchmarks.
 2. Single-source melt-pool validation (measured spot size); IN718 property table.
-3. 3D powder spreading with rotation, validated against published spreading data; coupling of the layer to the melt pool.
+3. Spreading: repeat seeds, resolve the blade-speed sensitivity against a single published data set, then couple the layer to the melt pool.
 4. Chamber gas flow and spatter, with layer-to-layer feedback.
 5. Detailed tiers: free-surface melt pool, ray-traced laser.
 6. Website, tutorials and a demonstration build.

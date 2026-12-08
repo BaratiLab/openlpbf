@@ -7,9 +7,11 @@ fidelity that produced it.
 from .materials import Material, get_material, list_materials
 from .machine import ChamberLayout, Machine, get_machine, list_machines
 from .powder import PowderLayer, PowderSpec, Recoater, dose_check, spread_patch
+from .powder3d import PowderBedMap, SpreadResult3D, sample_layer, spread_patch_3d
 from .preprocess import (ProcessParams, ScanVector, Layer, slice_mesh, hatch_polygon, hatch_stripes, hatch_islands,
                          read_gcode, overhang_report, best_orientation, rotate_mesh, voxelize)
-from .meltpool import MeltPool, eagar_tsai, melt_pool, keyhole_number
+from .meltpool import MeltPool, eagar_tsai, melt_pool, keyhole_number, conduction_track
+from .processmap import ProcessMap, process_map
 from .defects import DefectReport, Thresholds, classify
 from .build import Build, BuildRecord
 from .part import InherentStrain, simulate_distortion, simulate_thermal
@@ -18,7 +20,8 @@ __version__ = "0.1.0.dev0"
 __all__ = [
     "Material", "get_material", "list_materials", "Machine", "ChamberLayout", "get_machine", "list_machines",
     "PowderSpec", "PowderLayer", "Recoater", "dose_check", "spread_patch",
+    "spread_patch_3d", "SpreadResult3D", "sample_layer", "PowderBedMap",
     "ProcessParams", "ScanVector", "Layer", "slice_mesh", "hatch_polygon", "hatch_stripes", "hatch_islands", "read_gcode",
     "overhang_report", "best_orientation", "rotate_mesh", "voxelize",
-    "MeltPool", "eagar_tsai", "melt_pool", "keyhole_number", "DefectReport", "Thresholds", "classify", "Build", "BuildRecord", "InherentStrain", "simulate_thermal", "simulate_distortion",
+    "MeltPool", "eagar_tsai", "melt_pool", "keyhole_number", "conduction_track", "ProcessMap", "process_map", "DefectReport", "Thresholds", "classify", "Build", "BuildRecord", "InherentStrain", "simulate_thermal", "simulate_distortion",
 ]

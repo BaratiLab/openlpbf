@@ -460,3 +460,95 @@ def test_build_part_scale_methods():
     assert d.released is not None and d.max_displacement(released=True) > 0
     with pytest.raises(ValueError, match="from_mesh"):
         ol.Build("eos_m290", "316L", params).thermal()
+
+
+# --- numerical melt pool and process map ------------------------------------
+def test_enthalpy_model_matches_eagar_tsai_without_latent_heat():
+    """With constant properties and no latent heat the two models solve the same problem."""
+    m = ol.get_material("316L")
+    exact = ol.eagar_tsai(m, 200.0, 0.8, 100e-6, 0.4)
+    num = ol.conduction_track(m, 200.0, 0.8, 100e-6, 0.4, latent_heat=False, variable_properties=False,
+                              max_cells=40_000)
+    assert num.tier == "mid/enthalpy-conduction"
+    assert num.depth == pytest.approx(exact.depth, rel=0.05)
+    assert num.width == pytest.approx(exact.width, rel=0.05)
+    assert num.length == pytest.approx(exact.length, rel=0.08)
+
+
+def test_latent_heat_makes_the_pool_shallower_and_longer():
+    m = ol.get_material("316L")
+    kw = dict(variable_properties=False, max_cells=40_000)
+    without = ol.conduction_track(m, 200.0, 0.8, 100e-6, 0.4, latent_heat=False, **kw)
+    with_ = ol.conduction_track(m, 200.0, 0.8, 100e-6, 0.4, latent_heat=True, **kw)
+    assert with_.depth < without.depth and with_.length > without.length
+
+
+def test_enthalpy_model_inputs_and_no_melting():
+    m = ol.get_material("316L")
+    cold = ol.conduction_track(m, 5.0, 2.0, 100e-6, 0.4, max_cells=20_000)
+    assert not cold.melted and cold.depth == 0.0
+    with pytest.raises(ValueError):
+        ol.conduction_track(m, 200.0, 0.8, 100e-6, absorptivity=1.5)
+    with pytest.raises(ValueError):
+        ol.conduction_track(m, 200.0, 0.8, 100e-6, preheat=5000.0)
+
+
+def test_process_map_regimes_and_window():
+    pm = ol.process_map("316L", [80.0, 200.0, 380.0], [0.3, 1.0, 2.5], 100e-6, 100e-6, 40e-6)
+    assert pm.depth.shape == pm.regime.shape == (3, 3)
+    assert pm.regime[0, 2] == "lack_of_fusion"          # low power, high speed
+    assert pm.regime[2, 0] == "keyhole"                 # high power, low speed
+    assert (np.diff(pm.depth, axis=0) > 0).all() and (np.diff(pm.depth, axis=1) < 0).all()
+    assert pm.window().sum() >= 1
+    p, v = pm.fastest_desirable()
+    assert pm.regime[list(pm.powers).index(p), list(pm.speeds).index(v)] == "desirable"
+    assert pm.build_rate()[0, 1] == pytest.approx(1.0 * 100e-6 * 40e-6)
+    assert "criteria" in pm.tier
+
+
+# --- 3D spreading and the statistical layer ----------------------------------
+@pytest.fixture(scope="module")
+def small_spread():
+    return ol.spread_patch_3d(gap=90e-6, length=0.15e-3, width=0.16e-3, heap_factor=1.5, seed=2,
+                              recoater=ol.Recoater(speed=0.3))
+
+
+def test_spread_3d_physical_sanity(small_spread):
+    res = small_spread
+    assert res.completed and res.tier == "patch/dem-3d-soft-sphere"
+    p, r = res.positions, res.radius
+    assert np.isfinite(p).all()
+    assert ((p[:, 2] - r) > -0.05 * r).all()                       # nothing sunk into the plate
+    assert (p[:, 1] >= 0).all() and (p[:, 1] < res.width).all()
+    in_window = (p[:, 0] >= res.window[0]) & (p[:, 0] < res.window[1])
+    assert in_window.sum() == res.n_deposited > 0
+    assert ((p[:, 2] + r)[in_window] <= 1.10 * res.gap).all()      # the blade levelled the layer
+    assert 0.0 < res.packing_fraction < 0.74 and 0.0 < res.coverage <= 1.0
+    assert res.packing_map.mean() == pytest.approx(res.packing_fraction, rel=1e-9)
+    assert res.solid_height == pytest.approx(res.packing_fraction * res.gap)
+    assert res.height_map.max() <= 1.10 * res.gap
+
+
+def test_spread_3d_inputs():
+    with pytest.raises(ValueError):
+        ol.spread_patch_3d(width=50e-6)
+    with pytest.raises(ValueError):
+        ol.spread_patch_3d(gap=-1e-6)
+    with pytest.raises(ValueError):
+        ol.spread_patch_3d(rolling_friction=-0.1)
+
+
+def test_sample_layer_keeps_patch_statistics(small_spread):
+    import dataclasses
+    rng = np.random.default_rng(0)
+    patch = dataclasses.replace(small_spread, packing_map=rng.uniform(0.2, 0.5, (6, 3)), cell=1e-4)
+    bed = ol.sample_layer(patch, (5e-3, 3.1e-3), seed=1)
+    assert bed.packing.shape == (50, 31) and bed.tier == "fast/statistical-layer"
+    assert bed.mean == pytest.approx(patch.packing_map.mean(), abs=0.02)
+    assert bed.std == pytest.approx(patch.packing_map.std(), abs=0.02)
+    assert set(np.round(bed.packing.ravel(), 12)) <= set(np.round(patch.packing_map.ravel(), 12))
+    assert np.allclose(bed.solid_height, bed.packing * patch.gap)
+    assert bed.sparse_fraction(0.2) == 0.0 and bed.sparse_fraction(0.6) == 1.0
+    assert not np.array_equal(bed.packing, ol.sample_layer(patch, (5e-3, 3.1e-3), seed=2).packing)
+    with pytest.raises(ValueError):
+        ol.sample_layer(dataclasses.replace(patch, completed=False), (1e-3, 1e-3))

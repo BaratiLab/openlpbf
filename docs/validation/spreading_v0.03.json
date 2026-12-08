@@ -1,0 +1,47 @@
+[
+  {
+    "speed": 0.03,
+    "gap_um": 45.0,
+    "gap_over_d90": 1.0,
+    "packing_fraction": 0.14,
+    "packing_std_cells": 0.09,
+    "coverage": 0.303,
+    "mean_height_um": 28.1,
+    "roughness_um": 6.6,
+    "particles_in_window": 42,
+    "particles": 429,
+    "completed": true,
+    "steps": 375405,
+    "floor_roughness_um": 8.0
+  },
+  {
+    "speed": 0.03,
+    "gap_um": 90.0,
+    "gap_over_d90": 2.0,
+    "packing_fraction": 0.3,
+    "packing_std_cells": 0.034,
+    "coverage": 0.886,
+    "mean_height_um": 47.0,
+    "roughness_um": 13.6,
+    "particles_in_window": 135,
+    "particles": 857,
+    "completed": true,
+    "steps": 435671,
+    "floor_roughness_um": 8.0
+  },
+  {
+    "speed": 0.03,
+    "gap_um": 180.0,
+    "gap_over_d90": 4.0,
+    "packing_fraction": 0.396,
+    "packing_std_cells": 0.028,
+    "coverage": 0.997,
+    "mean_height_um": 115.7,
+    "roughness_um": 20.3,
+    "particles_in_window": 316,
+    "particles": 1713,
+    "completed": true,
+    "steps": 528455,
+    "floor_roughness_um": 8.0
+  }
+]

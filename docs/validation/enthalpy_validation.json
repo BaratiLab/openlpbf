@@ -1,0 +1,52 @@
+{
+  "316L": {
+    "n_rows": 66,
+    "eagar_tsai": {
+      "absorptivity": 0.44,
+      "depth": {
+        "median_abs_pct": 12.4,
+        "median_signed_pct": 2.3
+      },
+      "width": {
+        "median_abs_pct": 6.3,
+        "median_signed_pct": 1.4
+      }
+    },
+    "enthalpy": {
+      "absorptivity": 0.4,
+      "depth": {
+        "median_abs_pct": 11.6,
+        "median_signed_pct": 3.2
+      },
+      "width": {
+        "median_abs_pct": 6.3,
+        "median_signed_pct": 0.3
+      }
+    }
+  },
+  "Ti-6Al-4V": {
+    "n_rows": 63,
+    "eagar_tsai": {
+      "absorptivity": 0.38,
+      "depth": {
+        "median_abs_pct": 20.2,
+        "median_signed_pct": 17.9
+      },
+      "width": {
+        "median_abs_pct": 4.6,
+        "median_signed_pct": -4.2
+      }
+    },
+    "enthalpy": {
+      "absorptivity": 0.32,
+      "depth": {
+        "median_abs_pct": 29.5,
+        "median_signed_pct": 29.2
+      },
+      "width": {
+        "median_abs_pct": 4.5,
+        "median_signed_pct": 1.4
+      }
+    }
+  }
+}
