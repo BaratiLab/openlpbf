@@ -300,7 +300,8 @@ rises with layer thickness (Meier et al. 2019).
 | Quantity | Meier et al. (stated in text) | This model, mean of 3 seeds (seed std) |
 | --- | --- | --- |
 | Packing fraction by actual layer height, 10 mm/s | almost 0.60 | 0.63 (0.00) |
-| Mean layer height / nominal, 10 mm/s | about 0.9 | 0.71 (0.00) |
+| Mean layer height / nominal, 10 mm/s | about 0.9 | 0.71 (0.01) |
+| Spread of packing across 100 um bins, 10 mm/s | 0.025 | 0.05 to 0.08 |
 | Mean layer height / nominal, 100 mm/s | less than 0.5 | 0.33 (0.01) |
 
 - **Packing inside the layer agrees; the layer is thinner than theirs.** At
