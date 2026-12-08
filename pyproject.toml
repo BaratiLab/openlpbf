@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openlpbf"
+version = "0.1.0.dev0"
+description = "Open-source simulation of laser powder bed fusion, from part file to build record"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Barati Farimani Lab, Carnegie Mellon University" }]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "trimesh>=4.0", "shapely>=2.0"]
+
+[project.optional-dependencies]
+calibration = ["pandas>=2.0"]
+plot = ["matplotlib>=3.7"]
+dev = ["pytest>=7", "pandas>=2.0", "matplotlib>=3.7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

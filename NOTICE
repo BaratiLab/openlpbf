@@ -1,0 +1,12 @@
+OpenLPBF includes code adapted from the Barati Farimani Lab's `amdt` package
+(Eagar-Tsai-GCode-Simulator; authors Peter Pak and Francis Ogoke; MIT licence):
+
+  - src/openlpbf/meltpool/transient.py  (EagarTsai transient solver)
+  - src/openlpbf/preprocess/gcode.py    (G-code segmentation logic)
+
+Reuse in this public repository was approved by Amir Barati Farimani on
+2026-12-07.
+
+Material property values for 316L, Ti-6Al-4V and IN718 follow those tabulated
+in MeltpoolNet (Akbari et al., Additive Manufacturing 55, 102817, 2022).
+The MeltpoolNet data itself is not redistributed here.
