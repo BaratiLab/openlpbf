@@ -133,6 +133,13 @@ cut-away, one recoating and laser pass, and a time-lapse of the part growing.
 The machine in it is a generic design at the published envelope; no vendor
 branding or styling is reproduced.
 
+`scripts/render/blender_film.py` builds a more detailed version of the same
+machine in Blender (`pip install bpy`) and path-traces a 13 s film with Cycles
+(`docs/media/openlpbf_machine_pathtraced.mp4`; about 70 minutes on two CPU cores at
+8 samples per pixel with denoising). Known flaw in the current film: the
+scanner housing and recoater carriage share a material with the outer panels,
+so they fade out with the housing in the cut-away shots.
+
 ## Powder and recoater
 
 - `PowderSpec`: log-normal size distribution from d10, d50, d90, plus friction,
