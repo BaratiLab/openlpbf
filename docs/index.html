@@ -17,7 +17,7 @@ nav a{margin-right:18px}
 </style></head><body><main>
 <h1>OpenLPBF</h1>
 <p class="lede">An open-source Python package that simulates a laser powder bed fusion machine from the part file to a build record: slicing, powder spreading, melt pool, part-scale heat and distortion, gas flow and spatter.</p>
-<nav><a href="https://github.com/BaratiLab/openlpbf">GitHub</a><a href="viewer/index.html">3D machine viewer</a><a href="#tutorials">Tutorials</a><a href="#status">Validation status</a></nav>
+<nav><a href="https://github.com/BaratiLab/openlpbf">GitHub</a><a href="viewer/index.html">3D machine viewer</a><a href="models/index.html">3D results</a><a href="#tutorials">Tutorials</a><a href="#status">Validation status</a></nav>
 <div class="note"><strong>Development version 0.1.0.dev0.</strong> Every result names the model tier that produced it. Several models are not yet validated against measurements; the table below says which.</div>
 <h2>Overview film</h2>
 <video controls preload="metadata" src="media/openlpbf_overview.mp4"></video>
@@ -41,6 +41,8 @@ record = build.full_record()</pre>
 <tr><td>Gas and spatter</td><td>Prescribed or solved 2D gas flow; empirical ejection; drag flight; landing map</td><td>Exact trajectories; Poiseuille flow</td><td>Ejection statistics assumed; flow is laminar and 2D</td></tr>
 <tr><td>Laser</td><td>Ray tracing with multiple reflections in a cavity or a spread layer</td><td>Exact two-hit cone</td><td>Not compared with absorptivity measurements</td></tr>
 <tr><td>Melt-pool flow</td><td>Heat and Navier-Stokes flow with Marangoni shear and evaporation, flat surface</td><td>Conduction limit; known effect of the surface-tension coefficient</td><td>No surface depression or keyhole; not grid-converged; not compared with measurements</td></tr>
+<tr><td>Keyhole melt pool</td><td>Conduction with a boiling-front vapour cavity and ray-traced absorption</td><td>Held-out keyhole-mode depths: 20 % median error</td><td>Over-predicts below the keyhole threshold; no flow or force balance</td></tr>
+<tr><td>Pore map</td><td>Geometric lack-of-fusion model at local preheat, assumed keyhole term, spatter sites</td><td>Consistent with the Tang et al. criterion</td><td>Not compared with CT or density data</td></tr>
 <tr><td>Microstructure</td><td colspan="3">Not implemented; planned as a later module.</td></tr></table>
 <h2>Results</h2>
 <div class="grid">

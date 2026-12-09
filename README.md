@@ -50,7 +50,8 @@ produced it.
 | `materials` | 316L, Ti-6Al-4V, IN718; two-point temperature tables for 316L and Ti-6Al-4V | fast |
 | `machine` | EOS M290-class preset (nominal specifications) and a schematic chamber layout (assumed dimensions) | fast |
 | `machine3d` | 3D solids at EOS M 290 size; GLB/STL/OBJ/JSON export; interactive viewer | - |
-| `detailed` | Ray-traced absorption in a cavity and in spread powder; 2D solved gas flow | detailed |
+| `detailed` | Ray-traced absorption; 2D solved gas flow; melt-pool flow with Marangoni shear; melt pool with a vapour cavity | detailed |
+| `pores`, `viz3d` | Part-level pore map; 3D meshes of results for export and the web viewer | fast |
 | `chamber`, `spatter` | Prescribed gas profile; empirical ejection, drag flight, landing map, flaw sites on the next layer | fast |
 | `powder3d` | 3D DEM blade spreading with rotation; statistical layer map over the plate | patch / fast |
 | `meltpool.numerical`, `processmap` | Conduction with latent heat on a moving grid; power-speed process map | mid / fast |
@@ -191,7 +192,11 @@ Demonstration (`examples/part_scale.py`, figure in `docs/validation/`):
 Limits:
 
 - **Not validated against experiment.** No published cantilever or thermocouple
-  data has been compared yet.
+  data has been compared yet. One published identification (AlSi10Mg, arXiv:2008.06153)
+  reports inherent strains of -0.25 in plane and 0 in the build direction, which the
+  paper gives without units; if that is per cent it is close to the default here. The
+  specimen dimensions and deflections are only in that paper's figures, so no
+  benchmark could be run from it.
 - **The inherent strain is an input**, and the default (-0.003 in plane) is an
   assumed order of magnitude. Distortions are illustrative until it is
   calibrated for the alloy, parameters and scan strategy.
@@ -447,6 +452,67 @@ temperature 3880 K, 6.5 W of 48 W absorbed lost to evaporation.
   the latent heat of vaporization are approximate literature values; the
   coefficient depends strongly on sulphur and oxygen content.
 - No buoyancy, powder, multiple reflections or vapour plume.
+
+## Melt pool with a vapour cavity
+
+```python
+from openlpbf.detailed import keyhole_track
+r = keyhole_track(ol.get_material("316L"), 200, 0.8, 100e-6)        # seconds to a minute
+r.pool.depth, r.cavity_depth, r.cavity_width, r.absorptivity, r.mode, r.T, r.cavity
+```
+
+The conduction solver with a cavity: cells that reach boiling, from the surface
+down, form the vapour cavity; the beam lands on the cavity floor; enthalpy above
+boiling is handed downward; and the absorbed fraction is recomputed by ray
+tracing the cavity as it deepens. Two defaults (0.30 absorbed per hit, liquid
+conductivity times 3 to stand in for convection) were chosen on 24 MeltpoolNet
+rows. On the other 116 rows of the sample (`scripts/validate_keyhole.py`,
+figure `docs/validation/keyhole_parity.png`), median depth error:
+
+| Held-out rows | This model (bias) | Fast tier (bias) |
+| --- | --- | --- |
+| Labelled keyhole, 316L and Ti-6Al-4V (58) | 19.8 % (-8 %) | 34.1 % (-33 %) |
+| Not labelled keyhole (58) | 155 % (+155 %) | 92 % (+92 %) |
+
+- **Use it for keyhole-mode depth, not below the keyhole threshold.** On rows
+  the data set does not label keyhole it over-predicts depth by a factor of
+  about 2.5: it opens a cavity as soon as the surface boils, with no force
+  balance to resist it. No combination of the two defaults fitted both groups.
+- The sample is 140 labelled rows drawn at random from a literature compilation
+  that mixes machines, beam sizes and powders.
+- No fluid flow, recoil force balance or surface tension; the cavity is
+  single-valued in depth, so it cannot neck, collapse, trap pores or launch spatter.
+
+## Part-level pore map
+
+```python
+pm = build.pore_map(pitch=1e-3, spatter=build.spatter())      # PoreMap
+pm.relative_density, pm.lack_of_fusion, pm.keyhole, pm.pores, pm.summary()
+```
+
+Expected porosity per voxel, and one random draw of discrete pores (position,
+size, kind). Lack of fusion is the unmelted fraction of the geometric model
+behind the Tang et al. criterion (it is zero exactly where the criterion says
+no flaw; a test), evaluated with the melt pool at each voxel's interlayer
+temperature. Keyhole porosity uses an assumed slope above the unstable-keyhole
+number. Spatter flaw sites are added as individual pores. Example: the base
+with a pin at 200 W, 1.0 m/s and 110 um hatch (lack-of-fusion index 1.14)
+gives an expected relative density of 98.44 %.
+
+- **Not validated against CT or density measurements.** The lack-of-fusion part
+  rests on a published geometric model; its melt-pool variability (8 %), the
+  pore sizes and the whole keyhole part are assumed.
+- In that example the map is nearly uniform (1.57 % at the base, 1.30 % at the
+  top of the pin) because the thermal model gives only 27 K of extra preheat.
+- No porosity from gas entrapment, contour-hatch gaps, turnaround points or stripe overlaps.
+
+## 3D models
+
+`openlpbf.viz3d` turns results into meshes: `voxel_mesh` (a part coloured by any
+field, optionally displaced), `isosurface` (a melt pool or cavity) and
+`pore_spheres`. `scripts/build_models.py` writes five GLB files and a viewer
+page to `docs/models/` (melt pool with cavity, melt pool with flow, interlayer
+temperature, pore map, distortion); on the website at `models/index.html`.
 
 ## Full build record
 

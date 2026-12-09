@@ -15,6 +15,8 @@ from .processmap import ProcessMap, process_map
 from .defects import DefectReport, Thresholds, classify
 from .chamber import GASES, Gas, GasProfile, gas_profile
 from .spatter import Ejecta, Landing, SpatterBuildResult, SpatterModel, eject, transport
+from .pores import PoreMap, pore_map, unmelted_fraction
+from . import viz3d
 from .build import Build, BuildRecord
 from .part import InherentStrain, simulate_distortion, simulate_thermal
 
@@ -25,6 +27,6 @@ __all__ = [
     "spread_patch_3d", "SpreadResult3D", "sample_layer", "PowderBedMap",
     "ProcessParams", "ScanVector", "Layer", "slice_mesh", "hatch_polygon", "hatch_stripes", "hatch_islands", "read_gcode",
     "overhang_report", "best_orientation", "rotate_mesh", "voxelize",
-    "MeltPool", "eagar_tsai", "melt_pool", "keyhole_number", "conduction_track", "ProcessMap", "process_map", "DefectReport", "Thresholds", "classify", "Build", "BuildRecord", "Gas", "GASES", "GasProfile", "gas_profile", "SpatterModel", "Ejecta", "Landing",
+    "MeltPool", "eagar_tsai", "melt_pool", "keyhole_number", "conduction_track", "ProcessMap", "process_map", "DefectReport", "Thresholds", "classify", "Build", "BuildRecord", "PoreMap", "pore_map", "unmelted_fraction", "viz3d", "Gas", "GASES", "GasProfile", "gas_profile", "SpatterModel", "Ejecta", "Landing",
     "SpatterBuildResult", "eject", "transport", "InherentStrain", "simulate_thermal", "simulate_distortion",
 ]

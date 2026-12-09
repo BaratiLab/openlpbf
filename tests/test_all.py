@@ -710,3 +710,55 @@ def test_flow_solver_flags_where_a_flat_surface_is_wrong(flow_cases):
     from openlpbf.detailed import melt_pool_flow
     with pytest.raises(ValueError):
         melt_pool_flow(dataclasses.replace(ol.get_material("316L"), viscosity=None), 100.0, 1.0, 100e-6)
+
+
+# --- keyhole model, pore map, 3D models -----------------------------------------
+def test_keyhole_model_reduces_to_conduction_and_deepens_with_power():
+    from openlpbf.detailed import keyhole_track
+    m = ol.get_material("316L")
+    low = keyhole_track(m, 30.0, 1.0, 100e-6, 0.4, liquid_k_factor=1.0, max_cells=20_000)
+    ref = ol.conduction_track(m, 30.0, 1.0, 100e-6, 0.4, max_cells=20_000)
+    assert low.mode == "conduction" and low.cavity_depth == 0.0 and low.absorptivity == pytest.approx(0.4)
+    assert low.pool.depth == pytest.approx(ref.depth, rel=0.05, abs=2e-6)
+    mid = keyhole_track(m, 150.0, 0.8, 100e-6, 0.4, max_cells=20_000)
+    high = keyhole_track(m, 250.0, 0.8, 100e-6, 0.4, max_cells=20_000)
+    plain = keyhole_track(m, 250.0, 0.8, 100e-6, 0.4, multiple_reflections=False, max_cells=20_000)
+    assert high.mode == "keyhole" and high.tier == "detailed/boiling-front-keyhole"
+    assert 0 < mid.cavity_depth < high.cavity_depth < high.pool.depth
+    assert high.absorptivity > 0.4 and plain.absorptivity == pytest.approx(0.4)        # reflections raise absorption
+    assert plain.pool.depth < high.pool.depth
+    assert high.cavity.any() and high.T[high.cavity].min() >= m.boiling_point - 5.0     # the cavity is at boiling
+    costly = keyhole_track(m, 250.0, 0.8, 100e-6, 0.4, vapor_fraction=0.1, max_cells=20_000)
+    assert costly.evaporated_power > 0 and costly.cavity_depth < high.cavity_depth      # vaporization costs depth
+    assert high.evaporated_power == 0.0
+
+
+def test_unmelted_fraction_agrees_with_the_tang_criterion():
+    w, d, t = 120e-6, 60e-6, 40e-6
+    limit = w * math.sqrt(1 - (t / d) ** 2)                        # hatch at which (h/W)^2 + (t/D)^2 = 1
+    assert ol.unmelted_fraction(w, d, 0.97 * limit, t) == 0.0
+    assert ol.unmelted_fraction(w, d, 1.05 * limit, t) > 0.0
+    values = [ol.unmelted_fraction(w, d, h, t) for h in (100e-6, 130e-6, 160e-6, 240e-6)]
+    assert values == sorted(values) and values[-1] < 1.0
+    assert ol.unmelted_fraction(w, 30e-6, 60e-6, t) > 0.0          # pool shallower than the layer never joins up
+    assert ol.unmelted_fraction(0.0, 0.0, 1e-4, t) == 1.0
+
+
+def test_pore_map_and_3d_models():
+    box = trimesh.creation.box(extents=(6.0, 6.0, 3.0))
+    good = ol.Build("eos_m290", "316L", ol.ProcessParams(power=240.0, speed=1.0, hatch_spacing=90e-6, layer_thickness=40e-6)).from_mesh(box)
+    bad = ol.Build("eos_m290", "316L", ol.ProcessParams(power=200.0, speed=1.0, hatch_spacing=130e-6, layer_thickness=40e-6)).from_mesh(box)
+    pg, pb = good.pore_map(pitch=1e-3, seed=1), bad.pore_map(pitch=1e-3, seed=1, max_pores=3000)
+    assert pg.relative_density > 0.999 and pb.relative_density < 0.98
+    assert pb.grid.sum() == 108 and pb.porosity[~pb.grid].sum() == 0.0
+    s = pb.summary()
+    assert s["pores_drawn"]["lack_of_fusion"] == pytest.approx(3000, rel=0.1) and "assumed" in s["sources"]["keyhole"]
+    lo, hi = pb.origin, pb.origin + np.array(pb.grid.shape) * pb.pitch
+    assert ((pb.pores[:, :3] >= lo) & (pb.pores[:, :3] <= hi)).all() and (pb.pores[:, 3] > 0).all()
+    skin = ol.viz3d.voxel_mesh(pb.grid, pb.porosity, pb.pitch, pb.origin)
+    assert skin.is_watertight and skin.area == pytest.approx(2 * (36 + 18 + 18) * 1e-6, rel=1e-6)
+    ball = np.fromfunction(lambda i, j, k: 10.0 - np.sqrt((i - 10) ** 2 + (j - 10) ** 2 + (k - 10) ** 2), (21, 21, 21))
+    iso = ol.viz3d.isosurface(ball, 4.0, 1.0)                                          # sphere of radius 6
+    assert iso.volume == pytest.approx(4 / 3 * math.pi * 6 ** 3, rel=0.03)
+    assert ol.viz3d.isosurface(ball, 99.0, 1.0) is None
+    assert len(ol.viz3d.pore_spheres(pb.pores, max_count=50).faces) == 50 * 80

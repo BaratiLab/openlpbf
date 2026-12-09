@@ -1,0 +1,69 @@
+{
+  "held_out_rows": 116,
+  "316L / labelled keyhole": {
+    "n": 29,
+    "boiling_front_model": {
+      "median_abs_pct": 26.3,
+      "median_signed_pct": -2.9
+    },
+    "fast_tier": {
+      "median_abs_pct": 24.9,
+      "median_signed_pct": -17.0
+    }
+  },
+  "316L / labelled other": {
+    "n": 29,
+    "boiling_front_model": {
+      "median_abs_pct": 229.7,
+      "median_signed_pct": 229.7
+    },
+    "fast_tier": {
+      "median_abs_pct": 182.1,
+      "median_signed_pct": 182.1
+    }
+  },
+  "Ti-6Al-4V / labelled keyhole": {
+    "n": 29,
+    "boiling_front_model": {
+      "median_abs_pct": 17.6,
+      "median_signed_pct": -8.8
+    },
+    "fast_tier": {
+      "median_abs_pct": 39.1,
+      "median_signed_pct": -38.9
+    }
+  },
+  "Ti-6Al-4V / labelled other": {
+    "n": 29,
+    "boiling_front_model": {
+      "median_abs_pct": 96.3,
+      "median_signed_pct": 96.3
+    },
+    "fast_tier": {
+      "median_abs_pct": 48.6,
+      "median_signed_pct": 48.6
+    }
+  },
+  "both / labelled keyhole": {
+    "n": 58,
+    "boiling_front_model": {
+      "median_abs_pct": 19.8,
+      "median_signed_pct": -7.8
+    },
+    "fast_tier": {
+      "median_abs_pct": 34.1,
+      "median_signed_pct": -32.8
+    }
+  },
+  "both / labelled other": {
+    "n": 58,
+    "boiling_front_model": {
+      "median_abs_pct": 155.5,
+      "median_signed_pct": 155.5
+    },
+    "fast_tier": {
+      "median_abs_pct": 92.1,
+      "median_signed_pct": 92.1
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "relative_density": 0.9844185796316206,
+  "lack_of_fusion_porosity": 0.015581420368379402,
+  "keyhole_porosity": 0.0,
+  "worst_voxel_porosity": 0.015723848904440185,
+  "pores_drawn": {
+    "lack_of_fusion": 120701,
+    "keyhole": 0,
+    "spatter": 4332
+  },
+  "preheat_range_K": [
+    352.5956298118914,
+    379.7164258835298
+  ],
+  "tier": "fast/geometric-lof+assumed-keyhole",
+  "sources": {
+    "lack_of_fusion": "geometric model of Tang et al. (2017); pool variability assumed",
+    "keyhole": "assumed slope above an unvalidated keyhole boundary",
+    "spatter": "fast-tier spatter sites",
+    "preheat": "fast/layer-lumped-conduction"
+  }
+}

@@ -182,6 +182,17 @@ class Build:
             record["validation_status"]["melt_pool"] = "absorptivity not calibrated for this alloy (handbook default)"
         return record
 
+    def pore_map(self, pitch: float = 1e-3, thermal=None, spatter=None, **kwargs):
+        """Expected porosity per voxel and a random draw of pores (see ``openlpbf.pores.pore_map``).
+
+        Runs the thermal model at ``pitch`` unless a ``ThermalResult`` is given
+        (pass ``thermal=False`` to use the plate temperature everywhere).
+        """
+        from .pores import pore_map
+        if thermal is None:
+            thermal = self.thermal(pitch=pitch)
+        return pore_map(self, pitch, thermal or None, spatter, **kwargs)
+
     def from_layers(self, layers: list[Layer]) -> "Build":
         self.layers = list(layers)
         return self
