@@ -108,12 +108,13 @@ class Landing:
 
 
 def transport(ejecta: Ejecta, flow, particle_density: float, gas: Gas | None = None, plate_bounds=None,
-              dt: float = 1e-4, t_max: float = 3.0) -> Landing:
+              dt: float = 1e-4, t_max: float = 3.0, record: list | None = None, record_every: int = 10) -> Landing:
     """Fly particles until they meet the plate plane.
 
     ``flow`` is anything with ``velocity(points) -> (n, 3)`` (a ``GasProfile``
     or a solved flow field). Each step holds the drag relaxation time fixed
     and integrates the velocity exactly, so small particles stay stable.
+    Pass a list as ``record`` to collect (time, positions, airborne) snapshots.
     """
     gas = gas or getattr(flow, "gas", None)
     if gas is None:
@@ -126,8 +127,11 @@ def transport(ejecta: Ejecta, flow, particle_density: float, gas: Gas | None = N
     z_max = pos[:, 2].copy()
     alive = np.ones(n, bool)
     g = np.array([0.0, 0.0, -G])
-    t = 0.0
+    t, step = 0.0, 0
     while alive.any() and t < t_max:
+        if record is not None and step % record_every == 0:
+            record.append((t, pos.copy(), alive.copy()))
+        step += 1
         i = np.nonzero(alive)[0]
         rel = flow.velocity(pos[i]) - vel[i]
         rel_speed = np.linalg.norm(rel, axis=1)

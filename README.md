@@ -9,6 +9,7 @@ build, tutorials, a website page in `docs/`) exists. It is not a validated
 release: the melt-pool flow solver has no deforming surface, and several models have
 only been checked against exact solutions. Each section below lists its limits.
 
+- Overview film (1 min, rendered from solver output): `docs/media/openlpbf_overview.mp4`; made by `scripts/film/prepare.py` then `scripts/film/render.py`
 - Tutorials: [first build](docs/tutorials/01_first_build.md),
   [melt pool and process map](docs/tutorials/02_melt_pool_and_process_map.md),
   [powder, gas and spatter](docs/tutorials/03_powder_gas_spatter.md)
