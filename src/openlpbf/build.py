@@ -13,6 +13,15 @@ from .preprocess.scanpath import Layer, ProcessParams
 from .preprocess.slicer import slice_mesh
 
 
+VALIDATION_STATUS = {
+    "melt_pool": "absorptivity fitted on MeltpoolNet conduction-mode rows (median depth error 12-20 %); keyhole depth not validated",
+    "defects": "lack-of-fusion criterion from the literature; keyhole boundary not validated",
+    "thermal": "checked against exact solutions; not compared with measurements; voxel-size dependent",
+    "distortion": "checked against exact solutions; inherent strain is an assumed default, not calibrated",
+    "spatter": "flight checked against exact trajectories; ejection statistics assumed, not calibrated",
+}
+
+
 @dataclass
 class BuildRecord:
     machine: str
@@ -136,6 +145,42 @@ class Build:
         return simulate_build_spatter(self.layers, _Shifted(flow, cx, cy), self.material.density, pool.keyhole_number,
                                       oversize_diameter or pool.depth, bounds, model or SpatterModel(), cell, seed,
                                       max_layers)
+
+    def full_record(self, pitch: float = 1e-3, overheat_threshold: float = 600.0, recoater_clearance: float | None = None,
+                    seed: int = 0, spatter_layers: int | None = 20) -> dict:
+        """Run every fast tier on this build and return one record, with the validation status of each model.
+
+        Needs a build made with ``from_mesh``. ``recoater_clearance`` defaults
+        to the layer thickness. Spatter is simulated on the first
+        ``spatter_layers`` layers (None for all).
+        """
+        import numpy as np
+        record = asdict(self.run())
+        thermal = self.thermal(pitch=pitch)
+        dist = self.distortion(pitch=pitch)
+        clearance = recoater_clearance or self.params.layer_thickness
+        spat = self.spatter(seed=seed, max_layers=spatter_layers)
+        grid = self._voxels(pitch)[0]
+        record["part"] = {"voxel_pitch": pitch, "solid_volume": float(grid.sum() * pitch ** 3)}
+        record["thermal"] = {
+            "max_interlayer_temperature": float(np.nanmax(thermal.interlayer_temperature)),
+            "overheat_threshold": overheat_threshold,
+            "overheated_volume_fraction": float(thermal.overheated(overheat_threshold).sum() / max(grid.sum(), 1)),
+            "absorbed_energy": thermal.energy_in}
+        record["distortion"] = {
+            "max_on_plate": dist.max_displacement(), "max_after_release": dist.max_displacement(released=True),
+            "inherent_strain": asdict(dist.inherent_strain), "recoater_clearance": clearance,
+            "voxel_layers_at_recoater_risk": int(len(dist.recoater_risk(clearance)))}
+        record["spatter"] = {
+            "layers_simulated": len(spat.per_layer), "ejected_per_layer": spat.ejected / max(len(spat.per_layer), 1),
+            "fraction_on_plate": spat.fraction_on_plate, "fraction_on_part": spat.fraction_on_part,
+            "oversize_diameter": spat.oversize_diameter, "flaw_sites": int(len(spat.sites)),
+            "model": spat.model_source, "gas_flow": spat.flow_tier}
+        record["tiers"].update({"thermal": thermal.tier, "distortion": dist.tier, "spatter": spat.tier})
+        record["validation_status"] = dict(VALIDATION_STATUS)
+        if self.material.name == "IN718":
+            record["validation_status"]["melt_pool"] = "absorptivity not calibrated for this alloy (handbook default)"
+        return record
 
     def from_layers(self, layers: list[Layer]) -> "Build":
         self.layers = list(layers)

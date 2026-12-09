@@ -659,3 +659,16 @@ def test_solved_gas_flow_matches_poiseuille_and_conserves_mass():
     assert ol.transport(drop, flow, 8000.0).position[0, 0] < -0.01                  # carried downstream (-x)
     with pytest.raises(ValueError):
         solve_chamber(inlet=(0.1, 0.05))
+
+
+def test_full_record_covers_every_tier_and_is_json():
+    params = ol.ProcessParams(power=240.0, speed=1.0, hatch_spacing=100e-6, layer_thickness=40e-6)
+    build = ol.Build("eos_m290", "IN718", params).from_mesh(trimesh.creation.box(extents=(6.0, 6.0, 2.0)))
+    rec = build.full_record(pitch=1e-3, spatter_layers=3)
+    for key in ("melt_pool", "defects", "thermal", "distortion", "spatter", "validation_status", "part"):
+        assert key in rec
+    assert set(rec["tiers"]) >= {"melt_pool", "defects", "thermal", "distortion", "spatter"}
+    assert rec["part"]["solid_volume"] == pytest.approx(72e-9, rel=0.05)
+    assert rec["spatter"]["layers_simulated"] == 3 and "not calibrated" in rec["validation_status"]["melt_pool"]
+    assert 300.0 < rec["thermal"]["max_interlayer_temperature"] < 600.0
+    json.loads(json.dumps(rec, default=float))

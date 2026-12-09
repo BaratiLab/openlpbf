@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenLPBF</title>
+<style>
+:root{--ink:#16202b;--muted:#5b6b7a;--line:#dde3ea;--accent:#b5451b;--bg:#fbfaf7}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:44px;line-height:1.1;margin:0 0 8px;letter-spacing:-0.02em}h2{margin:56px 0 12px;font-size:24px}
+.lede{font-size:20px;color:var(--muted);max-width:720px}
+a{color:var(--accent)}code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+pre{background:#14202c;color:#e8eef4;padding:16px 18px;border-radius:8px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}img,video{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+.note{border-left:4px solid var(--accent);padding:8px 16px;background:#fff;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}figure{margin:0}figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+nav a{margin-right:18px}
+</style></head><body><main>
+<h1>OpenLPBF</h1>
+<p class="lede">An open-source Python package that simulates a laser powder bed fusion machine from the part file to a build record: slicing, powder spreading, melt pool, part-scale heat and distortion, gas flow and spatter.</p>
+<nav><a href="https://github.com/BaratiLab/openlpbf">GitHub</a><a href="viewer/index.html">3D machine viewer</a><a href="#tutorials">Tutorials</a><a href="#status">Validation status</a></nav>
+<div class="note"><strong>Development version 0.1.0.dev0.</strong> Every result names the model tier that produced it. Several models are not yet validated against measurements; the table below says which.</div>
+<h2>Quick start</h2>
+<pre>git clone https://github.com/BaratiLab/openlpbf && pip install -e openlpbf
+
+import trimesh, openlpbf as ol
+params = ol.ProcessParams(power=240, speed=1.0, hatch_spacing=100e-6, layer_thickness=40e-6)
+build = ol.Build("eos_m290", "316L", params).from_mesh(trimesh.creation.box(extents=(10, 10, 5)))
+record = build.full_record()</pre>
+<h2>The machine</h2>
+<video controls preload="metadata" src="media/openlpbf_machine_pathtraced.mp4"></video>
+<p>A generic machine at the published outer size and build volume of an EOS M290. The internal layout is estimated. <a href="viewer/index.html">Open the four-view 3D model.</a></p>
+<h2 id="status">What each module does, and how far it is validated</h2>
+<table><tr><th>Module</th><th>Model</th><th>Checked against</th><th>Open</th></tr>
+<tr><td>Pre-processing</td><td>Slicing, meander / stripe / island hatching, orientation and support estimate</td><td>Hand-computed cases</td><td>Support volume is an upper estimate</td></tr>
+<tr><td>Melt pool</td><td>Eagar-Tsai with keyhole scaling; numerical conduction with latent heat</td><td>129 measured single tracks: median depth error 12 % (316L), 20 % (Ti-6Al-4V)</td><td>Keyhole depth and boundary; IN718 not calibrated</td></tr>
+<tr><td>Part scale</td><td>Layer-lumped heat conduction; inherent-strain distortion</td><td>Exact solutions</td><td>No experimental benchmark; inherent strain assumed; voxel-size dependent</td></tr>
+<tr><td>Powder</td><td>3D discrete-element blade spreading; statistical layer over the plate</td><td>Meier et al. 2019: packing 0.63 against 0.60</td><td>Layer 0.71 of nominal height against their 0.9; no cohesive case</td></tr>
+<tr><td>Gas and spatter</td><td>Prescribed or solved 2D gas flow; empirical ejection; drag flight; landing map</td><td>Exact trajectories; Poiseuille flow</td><td>Ejection statistics assumed; flow is laminar and 2D</td></tr>
+<tr><td>Laser</td><td>Ray tracing with multiple reflections in a cavity or a spread layer</td><td>Exact two-hit cone</td><td>Not compared with absorptivity measurements</td></tr>
+<tr><td>Free-surface melt pool</td><td colspan="3">Not implemented. Microstructure is planned as a later module.</td></tr></table>
+<h2>Results</h2>
+<div class="grid">
+<figure><img src="validation/process_map.png" alt="Process maps"><figcaption>Process maps for 316L and Ti-6Al-4V (fast tier).</figcaption></figure>
+<figure><img src="validation/spreading_gap_sweep.png" alt="Spreading"><figcaption>Layer packing against blade gap at two blade speeds, with published ranges.</figcaption></figure>
+<figure><img src="validation/part_scale_demo.png" alt="Part scale"><figcaption>Heat accumulation in a thin pin; cantilever after release.</figcaption></figure>
+<figure><img src="validation/detailed_tiers.png" alt="Detailed tiers"><figcaption>Ray-traced absorption, solved gas flow, and where spatter lands.</figcaption></figure>
+</div>
+<h2>Demonstration build</h2>
+<p>One L-bracket (24 x 10 x 12 mm, 300 layers) in three alloys, fast tiers throughout. Distortion is the same for all three because it uses one assumed inherent strain.</p>
+<table><tr><th>Alloy</th><th>Parameters</th><th>Regime</th><th>Pool depth / width</th><th>Build time</th><th></th></tr><tr><td>316L</td><td>240 W, 1.00 m/s</td><td>desirable</td><td>89 / 130 µm</td><td>0.92 h</td><td><a href='demo/record_316L.json'>record</a></td></tr><tr><td>Ti-6Al-4V</td><td>260 W, 1.00 m/s</td><td>desirable</td><td>77 / 138 µm</td><td>0.92 h</td><td><a href='demo/record_Ti-6Al-4V.json'>record</a></td></tr><tr><td>IN718</td><td>285 W, 0.96 m/s</td><td>desirable</td><td>79 / 119 µm</td><td>0.93 h</td><td><a href='demo/record_IN718.json'>record</a></td></tr></table>
+<p><img src="demo/demo_build.png" alt="Demonstration build"></p>
+<h2 id="tutorials">Tutorials</h2>
+<ul><li><a href="https://github.com/BaratiLab/openlpbf/blob/main/docs/tutorials/01_first_build.md">From a mesh to a build record</a></li>
+<li><a href="https://github.com/BaratiLab/openlpbf/blob/main/docs/tutorials/02_melt_pool_and_process_map.md">Melt pool models and the process map</a></li>
+<li><a href="https://github.com/BaratiLab/openlpbf/blob/main/docs/tutorials/03_powder_gas_spatter.md">Powder spreading, gas flow and spatter</a></li></ul>
+<h2>Credits</h2>
+<p>Barati Farimani Lab, Carnegie Mellon University. MIT licence. The Eagar-Tsai solver and G-code reader derive from the lab's <code>amdt</code> package by Peter Pak and Francis Ogoke.</p>
+</main></body></html>

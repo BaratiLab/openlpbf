@@ -3,12 +3,17 @@
 Open-source simulation of laser powder bed fusion, from part file to build record.
 A sibling of OpenWAAM from the Barati Farimani Lab at Carnegie Mellon University.
 
-**Status: early development (0.1.0.dev0).** Milestones 1 to 5 of the design are
-in place: pre-processing, part-scale thermal history and distortion, the
-melt-pool fast tiers with a process map, powder spreading with a
-statistical build-scale layer, and the fast tiers of gas flow and spatter. Every model's limits are listed below, and
-several are not yet validated. Of the detailed tiers (milestone 6), ray-traced absorption and a solved gas
-flow exist; the free-surface melt-pool solver does not.
+**Status: development version (0.1.0.dev0).** Milestones 1 to 5 of the design
+are built, milestone 6 in part, and the milestone 7 material (demonstration
+build, tutorials, a website page in `docs/`) exists. It is not a validated
+release: the free-surface melt-pool solver is missing, and several models have
+only been checked against exact solutions. Each section below lists its limits.
+
+- Tutorials: [first build](docs/tutorials/01_first_build.md),
+  [melt pool and process map](docs/tutorials/02_melt_pool_and_process_map.md),
+  [powder, gas and spatter](docs/tutorials/03_powder_gas_spatter.md)
+- Demonstration build in three alloys: `examples/demo_build.py`, records in `docs/demo/`
+- Website page: `docs/index.html` (served by GitHub Pages once Pages is enabled for the `docs` folder)
 
 A 30 s animated tour of the machine model is in `docs/media/openlpbf_machine.mp4`
 (made by `scripts/animate_machine.py`).
@@ -401,6 +406,24 @@ with 0.30 absorbed per hit:
   the real flow is turbulent and 3D. It gives a flow pattern, not a machine prediction.
 - **The gas-flow assumption dominates the spatter result**: the share landing
   on the plate changes from 5 % to 31 % between the two flow models.
+
+## Full build record
+
+`build.full_record()` runs every fast tier and returns one dictionary with the
+melt pool, defect regime, thermal summary, distortion, spatter, the tier behind
+each block and a `validation_status` entry per model. The demonstration bracket
+(24 x 10 x 12 mm, 300 layers) gives:
+
+| Alloy | Power, speed | Regime | Pool depth / width | Build time |
+| --- | --- | --- | --- | --- |
+| 316L | 240 W, 1.0 m/s | desirable | 89 / 130 um | 0.92 h |
+| Ti-6Al-4V | 260 W, 1.0 m/s | desirable | 77 / 138 um | 0.92 h |
+| IN718 | 285 W, 0.96 m/s | desirable | 79 / 119 um | 0.93 h |
+
+The parameters were picked from the package's own process map, so "desirable"
+is self-consistent, not an independent result. Distortion (39 um on the plate,
+79 um after release) is the same for all three because it uses one assumed
+inherent strain. IN718 uses an uncalibrated absorptivity.
 
 ## Roadmap
 

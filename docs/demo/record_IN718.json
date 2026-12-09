@@ -1,0 +1,2190 @@
+{
+  "machine": "eos_m290",
+  "material": "IN718",
+  "params": {
+    "power": 285.0,
+    "speed": 0.96,
+    "hatch_spacing": 0.0001,
+    "layer_thickness": 4e-05,
+    "rotation_deg": 67.0,
+    "contours": 1,
+    "beam_compensation": null,
+    "strategy": "meander",
+    "stripe_width": 0.005,
+    "island_size": 0.005
+  },
+  "n_layers": 300,
+  "height": 0.012,
+  "scan_length": 326.11404081489866,
+  "scan_time": 340.94925014292505,
+  "recoat_time": 3000.0,
+  "build_time": 3340.949250142925,
+  "melt_pool": {
+    "depth": 7.894972819220587e-05,
+    "width": 0.00011906044048537176,
+    "length": 0.0005243784460704059,
+    "peak_temperature": 14048.302569236808,
+    "tier": "fast/eagar-tsai+keyhole-scaling",
+    "keyhole_number": 5.347486409610293,
+    "mode": "stable_keyhole"
+  },
+  "defects": {
+    "regime": "desirable",
+    "lof_index": 0.962143803586842,
+    "normalized_enthalpy": 4.410957110138796,
+    "length_to_width": 4.40430460304599,
+    "keyhole_number": 5.347486409610293,
+    "tier": "fast/criteria"
+  },
+  "absorptivity": 0.178,
+  "calibration_source": "uncalibrated material default (MeltpoolNet (Akbari et al., Addit. Manuf. 55, 102817, 2022))",
+  "tiers": {
+    "melt_pool": "fast/eagar-tsai+keyhole-scaling",
+    "defects": "fast/criteria",
+    "thresholds": "literature defaults (Tang 2017; Gan 2021); keyhole label not validated",
+    "thermal": "fast/layer-lumped-conduction",
+    "distortion": "fast/inherent-strain",
+    "spatter": "fast/empirical-ejection+ballistic"
+  },
+  "layers": [
+    {
+      "index": 0,
+      "z": 4e-05,
+      "hatch_angle_deg": 0.0,
+      "n_vectors": 103,
+      "scan_length": 2.4337
+    },
+    {
+      "index": 1,
+      "z": 8e-05,
+      "hatch_angle_deg": 67.0,
+      "n_vectors": 263,
+      "scan_length": 2.4337000582812798
+    },
+    {
+      "index": 2,
+      "z": 0.00012000000000000002,
+      "hatch_angle_deg": 134.0,
+      "n_vectors": 245,
+      "scan_length": 2.433696437932317
+    },
+    {
+      "index": 3,
+      "z": 0.00016,
+      "hatch_angle_deg": 201.0,
+      "n_vectors": 182,
+      "scan_length": 2.4337444120383687
+    },
+    {
+      "index": 4,
+      "z": 0.0002,
+      "hatch_angle_deg": 268.0,
+      "n_vectors": 246,
+      "scan_length": 2.4338899517482373
+    },
+    {
+      "index": 5,
+      "z": 0.00024000000000000003,
+      "hatch_angle_deg": 335.0,
+      "n_vectors": 195,
+      "scan_length": 2.4337004146764207
+    },
+    {
+      "index": 6,
+      "z": 0.00028000000000000003,
+      "hatch_angle_deg": 42.0,
+      "n_vectors": 237,
+      "scan_length": 2.4336945911353487
+    },
+    {
+      "index": 7,
+      "z": 0.00032,
+      "hatch_angle_deg": 109.0,
+      "n_vectors": 262,
+      "scan_length": 2.433701582092769
+    },
+    {
+      "index": 8,
+      "z": 0.00036,
+      "hatch_angle_deg": 176.0,
+      "n_vectors": 119,
+      "scan_length": 2.433685935124657
+    },
+    {
+      "index": 9,
+      "z": 0.0004,
+      "hatch_angle_deg": 243.0,
+      "n_vectors": 262,
+      "scan_length": 2.433699328493928
+    },
+    {
+      "index": 10,
+      "z": 0.00044,
+      "hatch_angle_deg": 310.0,
+      "n_vectors": 251,
+      "scan_length": 2.4337062559678064
+    },
+    {
+      "index": 11,
+      "z": 0.00048000000000000007,
+      "hatch_angle_deg": 17.0,
+      "n_vectors": 169,
+      "scan_length": 2.433685647186556
+    },
+    {
+      "index": 12,
+      "z": 0.0005200000000000001,
+      "hatch_angle_deg": 84.0,
+      "n_vectors": 252,
+      "scan_length": 2.433803624017209
+    },
+    {
+      "index": 13,
+      "z": 0.0005600000000000001,
+      "hatch_angle_deg": 151.0,
+      "n_vectors": 206,
+      "scan_length": 2.4336974762626427
+    },
+    {
+      "index": 14,
+      "z": 0.0006000000000000001,
+      "hatch_angle_deg": 218.0,
+      "n_vectors": 229,
+      "scan_length": 2.433699614664146
+    },
+    {
+      "index": 15,
+      "z": 0.00064,
+      "hatch_angle_deg": 285.0,
+      "n_vectors": 260,
+      "scan_length": 2.4336865876246327
+    },
+    {
+      "index": 16,
+      "z": 0.00068,
+      "hatch_angle_deg": 352.0,
+      "n_vectors": 135,
+      "scan_length": 2.4336930439561666
+    },
+    {
+      "index": 17,
+      "z": 0.00072,
+      "hatch_angle_deg": 59.0,
+      "n_vectors": 260,
+      "scan_length": 2.43369965144933
+    },
+    {
+      "index": 18,
+      "z": 0.00076,
+      "hatch_angle_deg": 126.0,
+      "n_vectors": 256,
+      "scan_length": 2.433695389796716
+    },
+    {
+      "index": 19,
+      "z": 0.0008,
+      "hatch_angle_deg": 193.0,
+      "n_vectors": 154,
+      "scan_length": 2.4337499600031434
+    },
+    {
+      "index": 20,
+      "z": 0.00084,
+      "hatch_angle_deg": 260.0,
+      "n_vectors": 257,
+      "scan_length": 2.433693959919702
+    },
+    {
+      "index": 21,
+      "z": 0.00088,
+      "hatch_angle_deg": 327.0,
+      "n_vectors": 217,
+      "scan_length": 2.433698951428185
+    },
+    {
+      "index": 22,
+      "z": 0.00092,
+      "hatch_angle_deg": 34.0,
+      "n_vectors": 220,
+      "scan_length": 2.433705687821771
+    },
+    {
+      "index": 23,
+      "z": 0.0009600000000000001,
+      "hatch_angle_deg": 101.0,
+      "n_vectors": 257,
+      "scan_length": 2.433677590719025
+    },
+    {
+      "index": 24,
+      "z": 0.001,
+      "hatch_angle_deg": 168.0,
+      "n_vectors": 151,
+      "scan_length": 2.433675166216946
+    },
+    {
+      "index": 25,
+      "z": 0.0010400000000000001,
+      "hatch_angle_deg": 235.0,
+      "n_vectors": 257,
+      "scan_length": 2.433689766887167
+    },
+    {
+      "index": 26,
+      "z": 0.00108,
+      "hatch_angle_deg": 302.0,
+      "n_vectors": 259,
+      "scan_length": 2.43373253861885
+    },
+    {
+      "index": 27,
+      "z": 0.0011200000000000001,
+      "hatch_angle_deg": 9.0,
+      "n_vectors": 139,
+      "scan_length": 2.4337549353731434
+    },
+    {
+      "index": 28,
+      "z": 0.00116,
+      "hatch_angle_deg": 76.0,
+      "n_vectors": 260,
+      "scan_length": 2.4336978957250857
+    },
+    {
+      "index": 29,
+      "z": 0.0012000000000000001,
+      "hatch_angle_deg": 143.0,
+      "n_vectors": 227,
+      "scan_length": 2.433702244876679
+    },
+    {
+      "index": 30,
+      "z": 0.00124,
+      "hatch_angle_deg": 210.0,
+      "n_vectors": 209,
+      "scan_length": 2.4337304246300753
+    },
+    {
+      "index": 31,
+      "z": 0.00128,
+      "hatch_angle_deg": 277.0,
+      "n_vectors": 253,
+      "scan_length": 2.4336882452396074
+    },
+    {
+      "index": 32,
+      "z": 0.0013200000000000002,
+      "hatch_angle_deg": 344.0,
+      "n_vectors": 165,
+      "scan_length": 2.4337076349649376
+    },
+    {
+      "index": 33,
+      "z": 0.00136,
+      "hatch_angle_deg": 51.0,
+      "n_vectors": 252,
+      "scan_length": 2.4337162239686165
+    },
+    {
+      "index": 34,
+      "z": 0.0014000000000000002,
+      "hatch_angle_deg": 118.0,
+      "n_vectors": 262,
+      "scan_length": 2.433697700519718
+    },
+    {
+      "index": 35,
+      "z": 0.00144,
+      "hatch_angle_deg": 185.0,
+      "n_vectors": 123,
+      "scan_length": 2.433679893792683
+    },
+    {
+      "index": 36,
+      "z": 0.0014800000000000002,
+      "hatch_angle_deg": 252.0,
+      "n_vectors": 262,
+      "scan_length": 2.433741925710934
+    },
+    {
+      "index": 37,
+      "z": 0.00152,
+      "hatch_angle_deg": 319.0,
+      "n_vectors": 236,
+      "scan_length": 2.433688429963246
+    },
+    {
+      "index": 38,
+      "z": 0.0015600000000000002,
+      "hatch_angle_deg": 26.0,
+      "n_vectors": 198,
+      "scan_length": 2.4336988716108405
+    },
+    {
+      "index": 39,
+      "z": 0.0016,
+      "hatch_angle_deg": 93.0,
+      "n_vectors": 248,
+      "scan_length": 2.433813595868889
+    },
+    {
+      "index": 40,
+      "z": 0.0016400000000000002,
+      "hatch_angle_deg": 160.0,
+      "n_vectors": 179,
+      "scan_length": 2.4337023662071173
+    },
+    {
+      "index": 41,
+      "z": 0.00168,
+      "hatch_angle_deg": 227.0,
+      "n_vectors": 246,
+      "scan_length": 2.4337178590769133
+    },
+    {
+      "index": 42,
+      "z": 0.0017200000000000002,
+      "hatch_angle_deg": 294.0,
+      "n_vectors": 263,
+      "scan_length": 2.433703832403987
+    },
+    {
+      "index": 43,
+      "z": 0.00176,
+      "hatch_angle_deg": 1.0,
+      "n_vectors": 107,
+      "scan_length": 2.433714786778047
+    },
+    {
+      "index": 44,
+      "z": 0.0018000000000000002,
+      "hatch_angle_deg": 68.0,
+      "n_vectors": 263,
+      "scan_length": 2.433709986006179
+    },
+    {
+      "index": 45,
+      "z": 0.00184,
+      "hatch_angle_deg": 135.0,
+      "n_vectors": 243,
+      "scan_length": 2.4337000010566276
+    },
+    {
+      "index": 46,
+      "z": 0.0018800000000000002,
+      "hatch_angle_deg": 202.0,
+      "n_vectors": 185,
+      "scan_length": 2.4337230015440436
+    },
+    {
+      "index": 47,
+      "z": 0.0019200000000000003,
+      "hatch_angle_deg": 269.0,
+      "n_vectors": 245,
+      "scan_length": 2.4336432155615193
+    },
+    {
+      "index": 48,
+      "z": 0.0019600000000000004,
+      "hatch_angle_deg": 336.0,
+      "n_vectors": 192,
+      "scan_length": 2.433715723043956
+    },
+    {
+      "index": 49,
+      "z": 0.002,
+      "hatch_angle_deg": 43.0,
+      "n_vectors": 239,
+      "scan_length": 2.4337001937490133
+    },
+    {
+      "index": 50,
+      "z": 0.00204,
+      "hatch_angle_deg": 110.0,
+      "n_vectors": 262,
+      "scan_length": 2.4336986254034763
+    },
+    {
+      "index": 51,
+      "z": 0.0020800000000000003,
+      "hatch_angle_deg": 177.0,
+      "n_vectors": 115,
+      "scan_length": 2.433816082683702
+    },
+    {
+      "index": 52,
+      "z": 0.0021200000000000004,
+      "hatch_angle_deg": 244.0,
+      "n_vectors": 262,
+      "scan_length": 2.433719048643019
+    },
+    {
+      "index": 53,
+      "z": 0.00216,
+      "hatch_angle_deg": 311.0,
+      "n_vectors": 249,
+      "scan_length": 2.4337038046514983
+    },
+    {
+      "index": 54,
+      "z": 0.0022,
+      "hatch_angle_deg": 18.0,
+      "n_vectors": 172,
+      "scan_length": 2.4337076241313147
+    },
+    {
+      "index": 55,
+      "z": 0.0022400000000000002,
+      "hatch_angle_deg": 85.0,
+      "n_vectors": 251,
+      "scan_length": 2.4337387453845034
+    },
+    {
+      "index": 56,
+      "z": 0.0022800000000000003,
+      "hatch_angle_deg": 152.0,
+      "n_vectors": 204,
+      "scan_length": 2.4337076299830924
+    },
+    {
+      "index": 57,
+      "z": 0.00232,
+      "hatch_angle_deg": 219.0,
+      "n_vectors": 231,
+      "scan_length": 2.4337052126376095
+    },
+    {
+      "index": 58,
+      "z": 0.00236,
+      "hatch_angle_deg": 286.0,
+      "n_vectors": 261,
+      "scan_length": 2.433728102519435
+    },
+    {
+      "index": 59,
+      "z": 0.0024000000000000002,
+      "hatch_angle_deg": 353.0,
+      "n_vectors": 131,
+      "scan_length": 2.43367253386744
+    },
+    {
+      "index": 60,
+      "z": 0.0024400000000000003,
+      "hatch_angle_deg": 60.0,
+      "n_vectors": 260,
+      "scan_length": 2.4337023011444643
+    },
+    {
+      "index": 61,
+      "z": 0.00248,
+      "hatch_angle_deg": 127.0,
+      "n_vectors": 254,
+      "scan_length": 2.433698630730562
+    },
+    {
+      "index": 62,
+      "z": 0.00252,
+      "hatch_angle_deg": 194.0,
+      "n_vectors": 158,
+      "scan_length": 2.4337045623113083
+    },
+    {
+      "index": 63,
+      "z": 0.00256,
+      "hatch_angle_deg": 261.0,
+      "n_vectors": 256,
+      "scan_length": 2.43371068919977
+    },
+    {
+      "index": 64,
+      "z": 0.0026000000000000003,
+      "hatch_angle_deg": 328.0,
+      "n_vectors": 215,
+      "scan_length": 2.4336966392697432
+    },
+    {
+      "index": 65,
+      "z": 0.0026400000000000004,
+      "hatch_angle_deg": 35.0,
+      "n_vectors": 222,
+      "scan_length": 2.433698267051173
+    },
+    {
+      "index": 66,
+      "z": 0.00268,
+      "hatch_angle_deg": 102.0,
+      "n_vectors": 258,
+      "scan_length": 2.433722937541239
+    },
+    {
+      "index": 67,
+      "z": 0.00272,
+      "hatch_angle_deg": 169.0,
+      "n_vectors": 147,
+      "scan_length": 2.4337383494735234
+    },
+    {
+      "index": 68,
+      "z": 0.0027600000000000003,
+      "hatch_angle_deg": 236.0,
+      "n_vectors": 258,
+      "scan_length": 2.43368914366373
+    },
+    {
+      "index": 69,
+      "z": 0.0028000000000000004,
+      "hatch_angle_deg": 303.0,
+      "n_vectors": 258,
+      "scan_length": 2.4337078171392763
+    },
+    {
+      "index": 70,
+      "z": 0.00284,
+      "hatch_angle_deg": 10.0,
+      "n_vectors": 143,
+      "scan_length": 2.433844455972955
+    },
+    {
+      "index": 71,
+      "z": 0.00288,
+      "hatch_angle_deg": 77.0,
+      "n_vectors": 259,
+      "scan_length": 2.4337154750616232
+    },
+    {
+      "index": 72,
+      "z": 0.0029200000000000003,
+      "hatch_angle_deg": 144.0,
+      "n_vectors": 225,
+      "scan_length": 2.433706058016456
+    },
+    {
+      "index": 73,
+      "z": 0.0029600000000000004,
+      "hatch_angle_deg": 211.0,
+      "n_vectors": 212,
+      "scan_length": 2.433702993412068
+    },
+    {
+      "index": 74,
+      "z": 0.003,
+      "hatch_angle_deg": 278.0,
+      "n_vectors": 254,
+      "scan_length": 2.4336822102618068
+    },
+    {
+      "index": 75,
+      "z": 0.00304,
+      "hatch_angle_deg": 345.0,
+      "n_vectors": 161,
+      "scan_length": 2.4336849936049667
+    },
+    {
+      "index": 76,
+      "z": 0.0030800000000000003,
+      "hatch_angle_deg": 52.0,
+      "n_vectors": 253,
+      "scan_length": 2.4337034146054646
+    },
+    {
+      "index": 77,
+      "z": 0.0031200000000000004,
+      "hatch_angle_deg": 119.0,
+      "n_vectors": 261,
+      "scan_length": 2.4337000309514454
+    },
+    {
+      "index": 78,
+      "z": 0.00316,
+      "hatch_angle_deg": 186.0,
+      "n_vectors": 127,
+      "scan_length": 2.4337077912617007
+    },
+    {
+      "index": 79,
+      "z": 0.0032,
+      "hatch_angle_deg": 253.0,
+      "n_vectors": 262,
+      "scan_length": 2.433691250546441
+    },
+    {
+      "index": 80,
+      "z": 0.0032400000000000003,
+      "hatch_angle_deg": 320.0,
+      "n_vectors": 233,
+      "scan_length": 2.433694915056979
+    },
+    {
+      "index": 81,
+      "z": 0.0032800000000000004,
+      "hatch_angle_deg": 27.0,
+      "n_vectors": 201,
+      "scan_length": 2.433725720370967
+    },
+    {
+      "index": 82,
+      "z": 0.0033200000000000005,
+      "hatch_angle_deg": 94.0,
+      "n_vectors": 249,
+      "scan_length": 2.433756504504751
+    },
+    {
+      "index": 83,
+      "z": 0.00336,
+      "hatch_angle_deg": 161.0,
+      "n_vectors": 175,
+      "scan_length": 2.4337027245728353
+    },
+    {
+      "index": 84,
+      "z": 0.0034000000000000002,
+      "hatch_angle_deg": 228.0,
+      "n_vectors": 248,
+      "scan_length": 2.4337190522063454
+    },
+    {
+      "index": 85,
+      "z": 0.0034400000000000003,
+      "hatch_angle_deg": 295.0,
+      "n_vectors": 262,
+      "scan_length": 2.4336974231041277
+    },
+    {
+      "index": 86,
+      "z": 0.0034800000000000005,
+      "hatch_angle_deg": 2.0,
+      "n_vectors": 111,
+      "scan_length": 2.4337589589640096
+    },
+    {
+      "index": 87,
+      "z": 0.00352,
+      "hatch_angle_deg": 69.0,
+      "n_vectors": 263,
+      "scan_length": 2.433713151444475
+    },
+    {
+      "index": 88,
+      "z": 0.0035600000000000002,
+      "hatch_angle_deg": 136.0,
+      "n_vectors": 241,
+      "scan_length": 2.4336989969959517
+    },
+    {
+      "index": 89,
+      "z": 0.0036000000000000003,
+      "hatch_angle_deg": 203.0,
+      "n_vectors": 189,
+      "scan_length": 2.433690188654713
+    },
+    {
+      "index": 90,
+      "z": 0.0036400000000000004,
+      "hatch_angle_deg": 270.0,
+      "n_vectors": 243,
+      "scan_length": 2.4337
+    },
+    {
+      "index": 91,
+      "z": 0.00368,
+      "hatch_angle_deg": 337.0,
+      "n_vectors": 189,
+      "scan_length": 2.433690188654699
+    },
+    {
+      "index": 92,
+      "z": 0.00372,
+      "hatch_angle_deg": 44.0,
+      "n_vectors": 241,
+      "scan_length": 2.433698996995952
+    },
+    {
+      "index": 93,
+      "z": 0.0037600000000000003,
+      "hatch_angle_deg": 111.0,
+      "n_vectors": 263,
+      "scan_length": 2.433713151444475
+    },
+    {
+      "index": 94,
+      "z": 0.0038000000000000004,
+      "hatch_angle_deg": 178.0,
+      "n_vectors": 111,
+      "scan_length": 2.4337589589640247
+    },
+    {
+      "index": 95,
+      "z": 0.0038400000000000005,
+      "hatch_angle_deg": 245.0,
+      "n_vectors": 262,
+      "scan_length": 2.433697423104121
+    },
+    {
+      "index": 96,
+      "z": 0.00388,
+      "hatch_angle_deg": 312.0,
+      "n_vectors": 248,
+      "scan_length": 2.4337190522063517
+    },
+    {
+      "index": 97,
+      "z": 0.003920000000000001,
+      "hatch_angle_deg": 19.0,
+      "n_vectors": 175,
+      "scan_length": 2.4337027245728153
+    },
+    {
+      "index": 98,
+      "z": 0.00396,
+      "hatch_angle_deg": 86.0,
+      "n_vectors": 249,
+      "scan_length": 2.433756504504751
+    },
+    {
+      "index": 99,
+      "z": 0.004,
+      "hatch_angle_deg": 153.0,
+      "n_vectors": 201,
+      "scan_length": 2.433725720370967
+    },
+    {
+      "index": 100,
+      "z": 0.00404,
+      "hatch_angle_deg": 220.0,
+      "n_vectors": 105,
+      "scan_length": 0.41370225518945525
+    },
+    {
+      "index": 101,
+      "z": 0.00408,
+      "hatch_angle_deg": 287.0,
+      "n_vectors": 70,
+      "scan_length": 0.4137058417205225
+    },
+    {
+      "index": 102,
+      "z": 0.00412,
+      "hatch_angle_deg": 354.0,
+      "n_vectors": 107,
+      "scan_length": 0.4136992456028076
+    },
+    {
+      "index": 103,
+      "z": 0.0041600000000000005,
+      "hatch_angle_deg": 61.0,
+      "n_vectors": 86,
+      "scan_length": 0.41370009996700513
+    },
+    {
+      "index": 104,
+      "z": 0.004200000000000001,
+      "hatch_angle_deg": 128.0,
+      "n_vectors": 96,
+      "scan_length": 0.4136972690859902
+    },
+    {
+      "index": 105,
+      "z": 0.004240000000000001,
+      "hatch_angle_deg": 195.0,
+      "n_vectors": 110,
+      "scan_length": 0.41371402915600863
+    },
+    {
+      "index": 106,
+      "z": 0.00428,
+      "hatch_angle_deg": 262.0,
+      "n_vectors": 56,
+      "scan_length": 0.4137124810796956
+    },
+    {
+      "index": 107,
+      "z": 0.00432,
+      "hatch_angle_deg": 329.0,
+      "n_vectors": 109,
+      "scan_length": 0.41370275117185934
+    },
+    {
+      "index": 108,
+      "z": 0.00436,
+      "hatch_angle_deg": 36.0,
+      "n_vectors": 107,
+      "scan_length": 0.4137014885837718
+    },
+    {
+      "index": 109,
+      "z": 0.0044,
+      "hatch_angle_deg": 103.0,
+      "n_vectors": 64,
+      "scan_length": 0.41369994668948223
+    },
+    {
+      "index": 110,
+      "z": 0.00444,
+      "hatch_angle_deg": 170.0,
+      "n_vectors": 108,
+      "scan_length": 0.4137660442160863
+    },
+    {
+      "index": 111,
+      "z": 0.0044800000000000005,
+      "hatch_angle_deg": 237.0,
+      "n_vectors": 91,
+      "scan_length": 0.4136948415283132
+    },
+    {
+      "index": 112,
+      "z": 0.004520000000000001,
+      "hatch_angle_deg": 304.0,
+      "n_vectors": 92,
+      "scan_length": 0.4137157127106128
+    },
+    {
+      "index": 113,
+      "z": 0.004560000000000001,
+      "hatch_angle_deg": 11.0,
+      "n_vectors": 109,
+      "scan_length": 0.4137227871217623
+    },
+    {
+      "index": 114,
+      "z": 0.004600000000000001,
+      "hatch_angle_deg": 78.0,
+      "n_vectors": 63,
+      "scan_length": 0.4137302782651206
+    },
+    {
+      "index": 115,
+      "z": 0.00464,
+      "hatch_angle_deg": 145.0,
+      "n_vectors": 107,
+      "scan_length": 0.41369244656560644
+    },
+    {
+      "index": 116,
+      "z": 0.00468,
+      "hatch_angle_deg": 212.0,
+      "n_vectors": 109,
+      "scan_length": 0.4136967946286691
+    },
+    {
+      "index": 117,
+      "z": 0.00472,
+      "hatch_angle_deg": 279.0,
+      "n_vectors": 58,
+      "scan_length": 0.4138513451570028
+    },
+    {
+      "index": 118,
+      "z": 0.00476,
+      "hatch_angle_deg": 346.0,
+      "n_vectors": 109,
+      "scan_length": 0.4136890162799466
+    },
+    {
+      "index": 119,
+      "z": 0.0048000000000000004,
+      "hatch_angle_deg": 53.0,
+      "n_vectors": 95,
+      "scan_length": 0.4137128363702916
+    },
+    {
+      "index": 120,
+      "z": 0.0048400000000000006,
+      "hatch_angle_deg": 120.0,
+      "n_vectors": 87,
+      "scan_length": 0.41372598183049164
+    },
+    {
+      "index": 121,
+      "z": 0.004880000000000001,
+      "hatch_angle_deg": 187.0,
+      "n_vectors": 107,
+      "scan_length": 0.4137535347175683
+    },
+    {
+      "index": 122,
+      "z": 0.004920000000000001,
+      "hatch_angle_deg": 254.0,
+      "n_vectors": 69,
+      "scan_length": 0.41375146631013404
+    },
+    {
+      "index": 123,
+      "z": 0.00496,
+      "hatch_angle_deg": 321.0,
+      "n_vectors": 105,
+      "scan_length": 0.41369805760948064
+    },
+    {
+      "index": 124,
+      "z": 0.005,
+      "hatch_angle_deg": 28.0,
+      "n_vectors": 110,
+      "scan_length": 0.41372262667806997
+    },
+    {
+      "index": 125,
+      "z": 0.00504,
+      "hatch_angle_deg": 95.0,
+      "n_vectors": 51,
+      "scan_length": 0.4136595078218874
+    },
+    {
+      "index": 126,
+      "z": 0.00508,
+      "hatch_angle_deg": 162.0,
+      "n_vectors": 110,
+      "scan_length": 0.41369728240428577
+    },
+    {
+      "index": 127,
+      "z": 0.00512,
+      "hatch_angle_deg": 229.0,
+      "n_vectors": 98,
+      "scan_length": 0.41370439303084766
+    },
+    {
+      "index": 128,
+      "z": 0.0051600000000000005,
+      "hatch_angle_deg": 296.0,
+      "n_vectors": 82,
+      "scan_length": 0.4136946395224116
+    },
+    {
+      "index": 129,
+      "z": 0.005200000000000001,
+      "hatch_angle_deg": 3.0,
+      "n_vectors": 105,
+      "scan_length": 0.413710670007063
+    },
+    {
+      "index": 130,
+      "z": 0.005240000000000001,
+      "hatch_angle_deg": 70.0,
+      "n_vectors": 75,
+      "scan_length": 0.4136846666814729
+    },
+    {
+      "index": 131,
+      "z": 0.005280000000000001,
+      "hatch_angle_deg": 137.0,
+      "n_vectors": 103,
+      "scan_length": 0.413732567424
+    },
+    {
+      "index": 132,
+      "z": 0.00532,
+      "hatch_angle_deg": 204.0,
+      "n_vectors": 110,
+      "scan_length": 0.4137162919839478
+    },
+    {
+      "index": 133,
+      "z": 0.00536,
+      "hatch_angle_deg": 271.0,
+      "n_vectors": 45,
+      "scan_length": 0.41369073392008054
+    },
+    {
+      "index": 134,
+      "z": 0.0054,
+      "hatch_angle_deg": 338.0,
+      "n_vectors": 110,
+      "scan_length": 0.4137050782635883
+    },
+    {
+      "index": 135,
+      "z": 0.00544,
+      "hatch_angle_deg": 45.0,
+      "n_vectors": 102,
+      "scan_length": 0.41370030201767766
+    },
+    {
+      "index": 136,
+      "z": 0.0054800000000000005,
+      "hatch_angle_deg": 112.0,
+      "n_vectors": 77,
+      "scan_length": 0.4136960316905406
+    },
+    {
+      "index": 137,
+      "z": 0.005520000000000001,
+      "hatch_angle_deg": 179.0,
+      "n_vectors": 104,
+      "scan_length": 0.41367240470609545
+    },
+    {
+      "index": 138,
+      "z": 0.005560000000000001,
+      "hatch_angle_deg": 246.0,
+      "n_vectors": 80,
+      "scan_length": 0.41372670388250066
+    },
+    {
+      "index": 139,
+      "z": 0.005600000000000001,
+      "hatch_angle_deg": 313.0,
+      "n_vectors": 100,
+      "scan_length": 0.41374596745391706
+    },
+    {
+      "index": 140,
+      "z": 0.00564,
+      "hatch_angle_deg": 20.0,
+      "n_vectors": 110,
+      "scan_length": 0.41369688304315483
+    },
+    {
+      "index": 141,
+      "z": 0.00568,
+      "hatch_angle_deg": 87.0,
+      "n_vectors": 48,
+      "scan_length": 0.41371853656437785
+    },
+    {
+      "index": 142,
+      "z": 0.00572,
+      "hatch_angle_deg": 154.0,
+      "n_vectors": 110,
+      "scan_length": 0.41370047476220595
+    },
+    {
+      "index": 143,
+      "z": 0.00576,
+      "hatch_angle_deg": 221.0,
+      "n_vectors": 104,
+      "scan_length": 0.41371616976551817
+    },
+    {
+      "index": 144,
+      "z": 0.0058000000000000005,
+      "hatch_angle_deg": 288.0,
+      "n_vectors": 72,
+      "scan_length": 0.4137126403462859
+    },
+    {
+      "index": 145,
+      "z": 0.005840000000000001,
+      "hatch_angle_deg": 355.0,
+      "n_vectors": 106,
+      "scan_length": 0.4138731559731494
+    },
+    {
+      "index": 146,
+      "z": 0.005880000000000001,
+      "hatch_angle_deg": 62.0,
+      "n_vectors": 85,
+      "scan_length": 0.413749423319956
+    },
+    {
+      "index": 147,
+      "z": 0.005920000000000001,
+      "hatch_angle_deg": 129.0,
+      "n_vectors": 97,
+      "scan_length": 0.41370367310927625
+    },
+    {
+      "index": 148,
+      "z": 0.005960000000000001,
+      "hatch_angle_deg": 196.0,
+      "n_vectors": 110,
+      "scan_length": 0.41371556862692094
+    },
+    {
+      "index": 149,
+      "z": 0.006,
+      "hatch_angle_deg": 263.0,
+      "n_vectors": 55,
+      "scan_length": 0.41371563678244805
+    },
+    {
+      "index": 150,
+      "z": 0.00604,
+      "hatch_angle_deg": 330.0,
+      "n_vectors": 109,
+      "scan_length": 0.41373042463006154
+    },
+    {
+      "index": 151,
+      "z": 0.00608,
+      "hatch_angle_deg": 37.0,
+      "n_vectors": 107,
+      "scan_length": 0.4137010694481761
+    },
+    {
+      "index": 152,
+      "z": 0.0061200000000000004,
+      "hatch_angle_deg": 104.0,
+      "n_vectors": 66,
+      "scan_length": 0.41369664264313055
+    },
+    {
+      "index": 153,
+      "z": 0.0061600000000000005,
+      "hatch_angle_deg": 171.0,
+      "n_vectors": 108,
+      "scan_length": 0.41371429827928174
+    },
+    {
+      "index": 154,
+      "z": 0.006200000000000001,
+      "hatch_angle_deg": 238.0,
+      "n_vectors": 90,
+      "scan_length": 0.4137003898076009
+    },
+    {
+      "index": 155,
+      "z": 0.006240000000000001,
+      "hatch_angle_deg": 305.0,
+      "n_vectors": 93,
+      "scan_length": 0.41369756098698673
+    },
+    {
+      "index": 156,
+      "z": 0.006280000000000001,
+      "hatch_angle_deg": 12.0,
+      "n_vectors": 109,
+      "scan_length": 0.41370872146005394
+    },
+    {
+      "index": 157,
+      "z": 0.00632,
+      "hatch_angle_deg": 79.0,
+      "n_vectors": 61,
+      "scan_length": 0.41371663342419024
+    },
+    {
+      "index": 158,
+      "z": 0.00636,
+      "hatch_angle_deg": 146.0,
+      "n_vectors": 108,
+      "scan_length": 0.4137030861372503
+    },
+    {
+      "index": 159,
+      "z": 0.0064,
+      "hatch_angle_deg": 213.0,
+      "n_vectors": 108,
+      "scan_length": 0.4136985027834589
+    },
+    {
+      "index": 160,
+      "z": 0.00644,
+      "hatch_angle_deg": 280.0,
+      "n_vectors": 60,
+      "scan_length": 0.4137121454228881
+    },
+    {
+      "index": 161,
+      "z": 0.0064800000000000005,
+      "hatch_angle_deg": 347.0,
+      "n_vectors": 109,
+      "scan_length": 0.41374789380484106
+    },
+    {
+      "index": 162,
+      "z": 0.006520000000000001,
+      "hatch_angle_deg": 54.0,
+      "n_vectors": 94,
+      "scan_length": 0.4137179833331522
+    },
+    {
+      "index": 163,
+      "z": 0.006560000000000001,
+      "hatch_angle_deg": 121.0,
+      "n_vectors": 88,
+      "scan_length": 0.41370109266134025
+    },
+    {
+      "index": 164,
+      "z": 0.006600000000000001,
+      "hatch_angle_deg": 188.0,
+      "n_vectors": 107,
+      "scan_length": 0.41368865936859667
+    },
+    {
+      "index": 165,
+      "z": 0.006640000000000001,
+      "hatch_angle_deg": 255.0,
+      "n_vectors": 67,
+      "scan_length": 0.41373273713695075
+    },
+    {
+      "index": 166,
+      "z": 0.00668,
+      "hatch_angle_deg": 322.0,
+      "n_vectors": 106,
+      "scan_length": 0.41369997092317673
+    },
+    {
+      "index": 167,
+      "z": 0.00672,
+      "hatch_angle_deg": 29.0,
+      "n_vectors": 109,
+      "scan_length": 0.41369220204572993
+    },
+    {
+      "index": 168,
+      "z": 0.00676,
+      "hatch_angle_deg": 96.0,
+      "n_vectors": 53,
+      "scan_length": 0.41377158495614996
+    },
+    {
+      "index": 169,
+      "z": 0.0068000000000000005,
+      "hatch_angle_deg": 163.0,
+      "n_vectors": 110,
+      "scan_length": 0.41374690513431095
+    },
+    {
+      "index": 170,
+      "z": 0.006840000000000001,
+      "hatch_angle_deg": 230.0,
+      "n_vectors": 98,
+      "scan_length": 0.4136908131519186
+    },
+    {
+      "index": 171,
+      "z": 0.006880000000000001,
+      "hatch_angle_deg": 297.0,
+      "n_vectors": 84,
+      "scan_length": 0.41369659436258677
+    },
+    {
+      "index": 172,
+      "z": 0.006920000000000001,
+      "hatch_angle_deg": 4.0,
+      "n_vectors": 105,
+      "scan_length": 0.41363282207324287
+    },
+    {
+      "index": 173,
+      "z": 0.006960000000000001,
+      "hatch_angle_deg": 71.0,
+      "n_vectors": 73,
+      "scan_length": 0.41370937333566815
+    },
+    {
+      "index": 174,
+      "z": 0.007,
+      "hatch_angle_deg": 138.0,
+      "n_vectors": 104,
+      "scan_length": 0.4137082837235116
+    },
+    {
+      "index": 175,
+      "z": 0.00704,
+      "hatch_angle_deg": 205.0,
+      "n_vectors": 110,
+      "scan_length": 0.41373468099949645
+    },
+    {
+      "index": 176,
+      "z": 0.00708,
+      "hatch_angle_deg": 272.0,
+      "n_vectors": 46,
+      "scan_length": 0.4137309963103819
+    },
+    {
+      "index": 177,
+      "z": 0.0071200000000000005,
+      "hatch_angle_deg": 339.0,
+      "n_vectors": 110,
+      "scan_length": 0.4137030004659144
+    },
+    {
+      "index": 178,
+      "z": 0.0071600000000000006,
+      "hatch_angle_deg": 46.0,
+      "n_vectors": 101,
+      "scan_length": 0.4137024843260423
+    },
+    {
+      "index": 179,
+      "z": 0.007200000000000001,
+      "hatch_angle_deg": 113.0,
+      "n_vectors": 79,
+      "scan_length": 0.41369114173390065
+    },
+    {
+      "index": 180,
+      "z": 0.007240000000000001,
+      "hatch_angle_deg": 180.0,
+      "n_vectors": 103,
+      "scan_length": 0.4137
+    },
+    {
+      "index": 181,
+      "z": 0.007280000000000001,
+      "hatch_angle_deg": 247.0,
+      "n_vectors": 79,
+      "scan_length": 0.41369114173390237
+    },
+    {
+      "index": 182,
+      "z": 0.007320000000000001,
+      "hatch_angle_deg": 314.0,
+      "n_vectors": 101,
+      "scan_length": 0.41370248432604173
+    },
+    {
+      "index": 183,
+      "z": 0.00736,
+      "hatch_angle_deg": 21.0,
+      "n_vectors": 110,
+      "scan_length": 0.41370300046591424
+    },
+    {
+      "index": 184,
+      "z": 0.0074,
+      "hatch_angle_deg": 88.0,
+      "n_vectors": 46,
+      "scan_length": 0.41373099631038257
+    },
+    {
+      "index": 185,
+      "z": 0.00744,
+      "hatch_angle_deg": 155.0,
+      "n_vectors": 110,
+      "scan_length": 0.4137346809994965
+    },
+    {
+      "index": 186,
+      "z": 0.0074800000000000005,
+      "hatch_angle_deg": 222.0,
+      "n_vectors": 104,
+      "scan_length": 0.4137082837235084
+    },
+    {
+      "index": 187,
+      "z": 0.007520000000000001,
+      "hatch_angle_deg": 289.0,
+      "n_vectors": 73,
+      "scan_length": 0.41370937333566754
+    },
+    {
+      "index": 188,
+      "z": 0.007560000000000001,
+      "hatch_angle_deg": 356.0,
+      "n_vectors": 105,
+      "scan_length": 0.413632822073243
+    },
+    {
+      "index": 189,
+      "z": 0.007600000000000001,
+      "hatch_angle_deg": 63.0,
+      "n_vectors": 84,
+      "scan_length": 0.41369659436258727
+    },
+    {
+      "index": 190,
+      "z": 0.007640000000000001,
+      "hatch_angle_deg": 130.0,
+      "n_vectors": 98,
+      "scan_length": 0.413690813151922
+    },
+    {
+      "index": 191,
+      "z": 0.007680000000000001,
+      "hatch_angle_deg": 197.0,
+      "n_vectors": 110,
+      "scan_length": 0.41374690513431084
+    },
+    {
+      "index": 192,
+      "z": 0.00772,
+      "hatch_angle_deg": 264.0,
+      "n_vectors": 53,
+      "scan_length": 0.4137715849561508
+    },
+    {
+      "index": 193,
+      "z": 0.00776,
+      "hatch_angle_deg": 331.0,
+      "n_vectors": 109,
+      "scan_length": 0.41369220204573015
+    },
+    {
+      "index": 194,
+      "z": 0.0078000000000000005,
+      "hatch_angle_deg": 38.0,
+      "n_vectors": 106,
+      "scan_length": 0.41369997092317734
+    },
+    {
+      "index": 195,
+      "z": 0.007840000000000001,
+      "hatch_angle_deg": 105.0,
+      "n_vectors": 67,
+      "scan_length": 0.4137327371369492
+    },
+    {
+      "index": 196,
+      "z": 0.00788,
+      "hatch_angle_deg": 172.0,
+      "n_vectors": 107,
+      "scan_length": 0.4136886593685967
+    },
+    {
+      "index": 197,
+      "z": 0.00792,
+      "hatch_angle_deg": 239.0,
+      "n_vectors": 88,
+      "scan_length": 0.4137010926613368
+    },
+    {
+      "index": 198,
+      "z": 0.00796,
+      "hatch_angle_deg": 306.0,
+      "n_vectors": 94,
+      "scan_length": 0.41371798333315146
+    },
+    {
+      "index": 199,
+      "z": 0.008,
+      "hatch_angle_deg": 13.0,
+      "n_vectors": 109,
+      "scan_length": 0.41374789380484095
+    },
+    {
+      "index": 200,
+      "z": 0.00804,
+      "hatch_angle_deg": 80.0,
+      "n_vectors": 60,
+      "scan_length": 0.4137121454228888
+    },
+    {
+      "index": 201,
+      "z": 0.00808,
+      "hatch_angle_deg": 147.0,
+      "n_vectors": 108,
+      "scan_length": 0.413698502783459
+    },
+    {
+      "index": 202,
+      "z": 0.00812,
+      "hatch_angle_deg": 214.0,
+      "n_vectors": 108,
+      "scan_length": 0.4137030861372504
+    },
+    {
+      "index": 203,
+      "z": 0.00816,
+      "hatch_angle_deg": 281.0,
+      "n_vectors": 61,
+      "scan_length": 0.4137166334241896
+    },
+    {
+      "index": 204,
+      "z": 0.0082,
+      "hatch_angle_deg": 348.0,
+      "n_vectors": 109,
+      "scan_length": 0.41370872146005416
+    },
+    {
+      "index": 205,
+      "z": 0.00824,
+      "hatch_angle_deg": 55.0,
+      "n_vectors": 93,
+      "scan_length": 0.4136975609869874
+    },
+    {
+      "index": 206,
+      "z": 0.008280000000000001,
+      "hatch_angle_deg": 122.0,
+      "n_vectors": 90,
+      "scan_length": 0.41370038980760426
+    },
+    {
+      "index": 207,
+      "z": 0.008320000000000001,
+      "hatch_angle_deg": 189.0,
+      "n_vectors": 108,
+      "scan_length": 0.4137142982792818
+    },
+    {
+      "index": 208,
+      "z": 0.008360000000000001,
+      "hatch_angle_deg": 256.0,
+      "n_vectors": 66,
+      "scan_length": 0.41369664264313216
+    },
+    {
+      "index": 209,
+      "z": 0.008400000000000001,
+      "hatch_angle_deg": 323.0,
+      "n_vectors": 107,
+      "scan_length": 0.4137010694481755
+    },
+    {
+      "index": 210,
+      "z": 0.008440000000000001,
+      "hatch_angle_deg": 30.0,
+      "n_vectors": 109,
+      "scan_length": 0.4137304246300615
+    },
+    {
+      "index": 211,
+      "z": 0.008480000000000001,
+      "hatch_angle_deg": 97.0,
+      "n_vectors": 55,
+      "scan_length": 0.4137156367824472
+    },
+    {
+      "index": 212,
+      "z": 0.008520000000000002,
+      "hatch_angle_deg": 164.0,
+      "n_vectors": 110,
+      "scan_length": 0.41371556862692094
+    },
+    {
+      "index": 213,
+      "z": 0.00856,
+      "hatch_angle_deg": 231.0,
+      "n_vectors": 97,
+      "scan_length": 0.41370367310927275
+    },
+    {
+      "index": 214,
+      "z": 0.0086,
+      "hatch_angle_deg": 298.0,
+      "n_vectors": 85,
+      "scan_length": 0.4137494233199552
+    },
+    {
+      "index": 215,
+      "z": 0.00864,
+      "hatch_angle_deg": 5.0,
+      "n_vectors": 106,
+      "scan_length": 0.41387315597314944
+    },
+    {
+      "index": 216,
+      "z": 0.00868,
+      "hatch_angle_deg": 72.0,
+      "n_vectors": 72,
+      "scan_length": 0.4137126403462867
+    },
+    {
+      "index": 217,
+      "z": 0.00872,
+      "hatch_angle_deg": 139.0,
+      "n_vectors": 104,
+      "scan_length": 0.4137161697655215
+    },
+    {
+      "index": 218,
+      "z": 0.00876,
+      "hatch_angle_deg": 206.0,
+      "n_vectors": 110,
+      "scan_length": 0.41370047476220595
+    },
+    {
+      "index": 219,
+      "z": 0.0088,
+      "hatch_angle_deg": 273.0,
+      "n_vectors": 48,
+      "scan_length": 0.4137185365643772
+    },
+    {
+      "index": 220,
+      "z": 0.00884,
+      "hatch_angle_deg": 340.0,
+      "n_vectors": 110,
+      "scan_length": 0.41369688304315505
+    },
+    {
+      "index": 221,
+      "z": 0.00888,
+      "hatch_angle_deg": 47.0,
+      "n_vectors": 100,
+      "scan_length": 0.4137459674539176
+    },
+    {
+      "index": 222,
+      "z": 0.00892,
+      "hatch_angle_deg": 114.0,
+      "n_vectors": 80,
+      "scan_length": 0.41372670388249894
+    },
+    {
+      "index": 223,
+      "z": 0.008960000000000001,
+      "hatch_angle_deg": 181.0,
+      "n_vectors": 104,
+      "scan_length": 0.41367240470609545
+    },
+    {
+      "index": 224,
+      "z": 0.009000000000000001,
+      "hatch_angle_deg": 248.0,
+      "n_vectors": 77,
+      "scan_length": 0.41369603169054225
+    },
+    {
+      "index": 225,
+      "z": 0.009040000000000001,
+      "hatch_angle_deg": 315.0,
+      "n_vectors": 102,
+      "scan_length": 0.4137003020176769
+    },
+    {
+      "index": 226,
+      "z": 0.009080000000000001,
+      "hatch_angle_deg": 22.0,
+      "n_vectors": 110,
+      "scan_length": 0.41370507826358816
+    },
+    {
+      "index": 227,
+      "z": 0.009120000000000001,
+      "hatch_angle_deg": 89.0,
+      "n_vectors": 45,
+      "scan_length": 0.4136907339200814
+    },
+    {
+      "index": 228,
+      "z": 0.009160000000000001,
+      "hatch_angle_deg": 156.0,
+      "n_vectors": 110,
+      "scan_length": 0.41371629198394777
+    },
+    {
+      "index": 229,
+      "z": 0.009200000000000002,
+      "hatch_angle_deg": 223.0,
+      "n_vectors": 103,
+      "scan_length": 0.4137325674239966
+    },
+    {
+      "index": 230,
+      "z": 0.00924,
+      "hatch_angle_deg": 290.0,
+      "n_vectors": 75,
+      "scan_length": 0.4136846666814722
+    },
+    {
+      "index": 231,
+      "z": 0.00928,
+      "hatch_angle_deg": 357.0,
+      "n_vectors": 105,
+      "scan_length": 0.41371067000706296
+    },
+    {
+      "index": 232,
+      "z": 0.00932,
+      "hatch_angle_deg": 64.0,
+      "n_vectors": 82,
+      "scan_length": 0.4136946395224124
+    },
+    {
+      "index": 233,
+      "z": 0.00936,
+      "hatch_angle_deg": 131.0,
+      "n_vectors": 98,
+      "scan_length": 0.413704393030851
+    },
+    {
+      "index": 234,
+      "z": 0.0094,
+      "hatch_angle_deg": 198.0,
+      "n_vectors": 110,
+      "scan_length": 0.4136972824042858
+    },
+    {
+      "index": 235,
+      "z": 0.00944,
+      "hatch_angle_deg": 265.0,
+      "n_vectors": 51,
+      "scan_length": 0.41365950782188815
+    },
+    {
+      "index": 236,
+      "z": 0.00948,
+      "hatch_angle_deg": 332.0,
+      "n_vectors": 110,
+      "scan_length": 0.41372262667806997
+    },
+    {
+      "index": 237,
+      "z": 0.00952,
+      "hatch_angle_deg": 39.0,
+      "n_vectors": 105,
+      "scan_length": 0.41369805760948136
+    },
+    {
+      "index": 238,
+      "z": 0.00956,
+      "hatch_angle_deg": 106.0,
+      "n_vectors": 69,
+      "scan_length": 0.4137514663101322
+    },
+    {
+      "index": 239,
+      "z": 0.009600000000000001,
+      "hatch_angle_deg": 173.0,
+      "n_vectors": 107,
+      "scan_length": 0.41375353471756826
+    },
+    {
+      "index": 240,
+      "z": 0.009640000000000001,
+      "hatch_angle_deg": 240.0,
+      "n_vectors": 87,
+      "scan_length": 0.4137259818304885
+    },
+    {
+      "index": 241,
+      "z": 0.009680000000000001,
+      "hatch_angle_deg": 307.0,
+      "n_vectors": 95,
+      "scan_length": 0.41371283637029077
+    },
+    {
+      "index": 242,
+      "z": 0.009720000000000001,
+      "hatch_angle_deg": 14.0,
+      "n_vectors": 109,
+      "scan_length": 0.4136890162799464
+    },
+    {
+      "index": 243,
+      "z": 0.009760000000000001,
+      "hatch_angle_deg": 81.0,
+      "n_vectors": 58,
+      "scan_length": 0.4138513451570036
+    },
+    {
+      "index": 244,
+      "z": 0.009800000000000001,
+      "hatch_angle_deg": 148.0,
+      "n_vectors": 109,
+      "scan_length": 0.4136967946286691
+    },
+    {
+      "index": 245,
+      "z": 0.009840000000000002,
+      "hatch_angle_deg": 215.0,
+      "n_vectors": 107,
+      "scan_length": 0.41369244656560644
+    },
+    {
+      "index": 246,
+      "z": 0.009880000000000002,
+      "hatch_angle_deg": 282.0,
+      "n_vectors": 63,
+      "scan_length": 0.41373027826512004
+    },
+    {
+      "index": 247,
+      "z": 0.00992,
+      "hatch_angle_deg": 349.0,
+      "n_vectors": 109,
+      "scan_length": 0.4137227871217624
+    },
+    {
+      "index": 248,
+      "z": 0.00996,
+      "hatch_angle_deg": 56.0,
+      "n_vectors": 92,
+      "scan_length": 0.4137157127106135
+    },
+    {
+      "index": 249,
+      "z": 0.01,
+      "hatch_angle_deg": 123.0,
+      "n_vectors": 91,
+      "scan_length": 0.4136948415283166
+    },
+    {
+      "index": 250,
+      "z": 0.01004,
+      "hatch_angle_deg": 190.0,
+      "n_vectors": 108,
+      "scan_length": 0.4137660442160863
+    },
+    {
+      "index": 251,
+      "z": 0.01008,
+      "hatch_angle_deg": 257.0,
+      "n_vectors": 64,
+      "scan_length": 0.41369994668948384
+    },
+    {
+      "index": 252,
+      "z": 0.01012,
+      "hatch_angle_deg": 324.0,
+      "n_vectors": 107,
+      "scan_length": 0.4137014885837711
+    },
+    {
+      "index": 253,
+      "z": 0.01016,
+      "hatch_angle_deg": 31.0,
+      "n_vectors": 109,
+      "scan_length": 0.4137027511718592
+    },
+    {
+      "index": 254,
+      "z": 0.0102,
+      "hatch_angle_deg": 98.0,
+      "n_vectors": 56,
+      "scan_length": 0.41371248107969494
+    },
+    {
+      "index": 255,
+      "z": 0.01024,
+      "hatch_angle_deg": 165.0,
+      "n_vectors": 110,
+      "scan_length": 0.4137140291560085
+    },
+    {
+      "index": 256,
+      "z": 0.010280000000000001,
+      "hatch_angle_deg": 232.0,
+      "n_vectors": 96,
+      "scan_length": 0.4136972690859868
+    },
+    {
+      "index": 257,
+      "z": 0.010320000000000001,
+      "hatch_angle_deg": 299.0,
+      "n_vectors": 86,
+      "scan_length": 0.4137000999670045
+    },
+    {
+      "index": 258,
+      "z": 0.010360000000000001,
+      "hatch_angle_deg": 6.0,
+      "n_vectors": 107,
+      "scan_length": 0.41369924560280763
+    },
+    {
+      "index": 259,
+      "z": 0.010400000000000001,
+      "hatch_angle_deg": 73.0,
+      "n_vectors": 70,
+      "scan_length": 0.41370584172052316
+    },
+    {
+      "index": 260,
+      "z": 0.010440000000000001,
+      "hatch_angle_deg": 140.0,
+      "n_vectors": 105,
+      "scan_length": 0.4137022551894587
+    },
+    {
+      "index": 261,
+      "z": 0.010480000000000001,
+      "hatch_angle_deg": 207.0,
+      "n_vectors": 110,
+      "scan_length": 0.4137152564332762
+    },
+    {
+      "index": 262,
+      "z": 0.010520000000000002,
+      "hatch_angle_deg": 274.0,
+      "n_vectors": 50,
+      "scan_length": 0.4136871518902076
+    },
+    {
+      "index": 263,
+      "z": 0.010560000000000002,
+      "hatch_angle_deg": 341.0,
+      "n_vectors": 110,
+      "scan_length": 0.41372510662596557
+    },
+    {
+      "index": 264,
+      "z": 0.0106,
+      "hatch_angle_deg": 48.0,
+      "n_vectors": 99,
+      "scan_length": 0.41370085118822736
+    },
+    {
+      "index": 265,
+      "z": 0.01064,
+      "hatch_angle_deg": 115.0,
+      "n_vectors": 81,
+      "scan_length": 0.4137145251771918
+    },
+    {
+      "index": 266,
+      "z": 0.01068,
+      "hatch_angle_deg": 182.0,
+      "n_vectors": 104,
+      "scan_length": 0.41376243457859796
+    },
+    {
+      "index": 267,
+      "z": 0.01072,
+      "hatch_angle_deg": 249.0,
+      "n_vectors": 76,
+      "scan_length": 0.4137574125316964
+    },
+    {
+      "index": 268,
+      "z": 0.01076,
+      "hatch_angle_deg": 316.0,
+      "n_vectors": 102,
+      "scan_length": 0.41369606211030685
+    },
+    {
+      "index": 269,
+      "z": 0.0108,
+      "hatch_angle_deg": 23.0,
+      "n_vectors": 110,
+      "scan_length": 0.4136913803828328
+    },
+    {
+      "index": 270,
+      "z": 0.01084,
+      "hatch_angle_deg": 90.0,
+      "n_vectors": 43,
+      "scan_length": 0.4137
+    },
+    {
+      "index": 271,
+      "z": 0.01088,
+      "hatch_angle_deg": 157.0,
+      "n_vectors": 110,
+      "scan_length": 0.4136913803828353
+    },
+    {
+      "index": 272,
+      "z": 0.010920000000000001,
+      "hatch_angle_deg": 224.0,
+      "n_vectors": 102,
+      "scan_length": 0.4136960621103058
+    },
+    {
+      "index": 273,
+      "z": 0.010960000000000001,
+      "hatch_angle_deg": 291.0,
+      "n_vectors": 76,
+      "scan_length": 0.4137574125316957
+    },
+    {
+      "index": 274,
+      "z": 0.011000000000000001,
+      "hatch_angle_deg": 358.0,
+      "n_vectors": 104,
+      "scan_length": 0.41376243457859624
+    },
+    {
+      "index": 275,
+      "z": 0.011040000000000001,
+      "hatch_angle_deg": 65.0,
+      "n_vectors": 81,
+      "scan_length": 0.4137145251771934
+    },
+    {
+      "index": 276,
+      "z": 0.011080000000000001,
+      "hatch_angle_deg": 132.0,
+      "n_vectors": 99,
+      "scan_length": 0.4137008511882292
+    },
+    {
+      "index": 277,
+      "z": 0.011120000000000001,
+      "hatch_angle_deg": 199.0,
+      "n_vectors": 110,
+      "scan_length": 0.41372510662596784
+    },
+    {
+      "index": 278,
+      "z": 0.011160000000000002,
+      "hatch_angle_deg": 266.0,
+      "n_vectors": 50,
+      "scan_length": 0.4136871518902073
+    },
+    {
+      "index": 279,
+      "z": 0.011200000000000002,
+      "hatch_angle_deg": 333.0,
+      "n_vectors": 110,
+      "scan_length": 0.41371525643327384
+    },
+    {
+      "index": 280,
+      "z": 0.011240000000000002,
+      "hatch_angle_deg": 40.0,
+      "n_vectors": 105,
+      "scan_length": 0.41370225518945697
+    },
+    {
+      "index": 281,
+      "z": 0.01128,
+      "hatch_angle_deg": 107.0,
+      "n_vectors": 70,
+      "scan_length": 0.4137058417205215
+    },
+    {
+      "index": 282,
+      "z": 0.01132,
+      "hatch_angle_deg": 174.0,
+      "n_vectors": 107,
+      "scan_length": 0.41369924560281063
+    },
+    {
+      "index": 283,
+      "z": 0.01136,
+      "hatch_angle_deg": 241.0,
+      "n_vectors": 86,
+      "scan_length": 0.41370009996700363
+    },
+    {
+      "index": 284,
+      "z": 0.0114,
+      "hatch_angle_deg": 308.0,
+      "n_vectors": 96,
+      "scan_length": 0.4136972690859878
+    },
+    {
+      "index": 285,
+      "z": 0.01144,
+      "hatch_angle_deg": 15.0,
+      "n_vectors": 110,
+      "scan_length": 0.4137140291560061
+    },
+    {
+      "index": 286,
+      "z": 0.01148,
+      "hatch_angle_deg": 82.0,
+      "n_vectors": 56,
+      "scan_length": 0.41371248107969644
+    },
+    {
+      "index": 287,
+      "z": 0.01152,
+      "hatch_angle_deg": 149.0,
+      "n_vectors": 109,
+      "scan_length": 0.4137027511718618
+    },
+    {
+      "index": 288,
+      "z": 0.01156,
+      "hatch_angle_deg": 216.0,
+      "n_vectors": 107,
+      "scan_length": 0.41370148858377337
+    },
+    {
+      "index": 289,
+      "z": 0.011600000000000001,
+      "hatch_angle_deg": 283.0,
+      "n_vectors": 64,
+      "scan_length": 0.41369994668948323
+    },
+    {
+      "index": 290,
+      "z": 0.011640000000000001,
+      "hatch_angle_deg": 350.0,
+      "n_vectors": 108,
+      "scan_length": 0.4137660442160839
+    },
+    {
+      "index": 291,
+      "z": 0.011680000000000001,
+      "hatch_angle_deg": 57.0,
+      "n_vectors": 91,
+      "scan_length": 0.4136948415283149
+    },
+    {
+      "index": 292,
+      "z": 0.011720000000000001,
+      "hatch_angle_deg": 124.0,
+      "n_vectors": 92,
+      "scan_length": 0.413715712710615
+    },
+    {
+      "index": 293,
+      "z": 0.011760000000000001,
+      "hatch_angle_deg": 191.0,
+      "n_vectors": 109,
+      "scan_length": 0.413722787121765
+    },
+    {
+      "index": 294,
+      "z": 0.011800000000000001,
+      "hatch_angle_deg": 258.0,
+      "n_vectors": 63,
+      "scan_length": 0.4137302782651198
+    },
+    {
+      "index": 295,
+      "z": 0.011840000000000002,
+      "hatch_angle_deg": 325.0,
+      "n_vectors": 107,
+      "scan_length": 0.4136924465656042
+    },
+    {
+      "index": 296,
+      "z": 0.011880000000000002,
+      "hatch_angle_deg": 32.0,
+      "n_vectors": 109,
+      "scan_length": 0.4136967946286665
+    },
+    {
+      "index": 297,
+      "z": 0.011920000000000002,
+      "hatch_angle_deg": 99.0,
+      "n_vectors": 58,
+      "scan_length": 0.4138513451570018
+    },
+    {
+      "index": 298,
+      "z": 0.01196,
+      "hatch_angle_deg": 166.0,
+      "n_vectors": 109,
+      "scan_length": 0.41368901627994886
+    },
+    {
+      "index": 299,
+      "z": 0.012,
+      "hatch_angle_deg": 233.0,
+      "n_vectors": 95,
+      "scan_length": 0.41371283637028977
+    }
+  ],
+  "part": {
+    "voxel_pitch": 0.001,
+    "solid_volume": 1.28e-06
+  },
+  "thermal": {
+    "max_interlayer_temperature": 353.69048841729784,
+    "overheat_threshold": 600.0,
+    "overheated_volume_fraction": 0.0,
+    "absorbed_energy": 17233.0888443123
+  },
+  "distortion": {
+    "max_on_plate": 3.892600285592433e-05,
+    "max_after_release": 7.921247139022984e-05,
+    "inherent_strain": {
+      "xx": -0.003,
+      "yy": -0.003,
+      "zz": 0.0,
+      "source": "assumed order of magnitude; not calibrated"
+    },
+    "recoater_clearance": 4e-05,
+    "voxel_layers_at_recoater_risk": 0
+  },
+  "spatter": {
+    "layers_simulated": 20,
+    "ejected_per_layer": 8522.05,
+    "fraction_on_plate": 0.04748270662575319,
+    "fraction_on_part": 0.0001290769239795589,
+    "oversize_diameter": 7.894972819220587e-05,
+    "flaw_sites": 22,
+    "model": "assumed orders of magnitude; not calibrated to imaging data",
+    "gas_flow": "fast/prescribed-profile"
+  },
+  "validation_status": {
+    "melt_pool": "absorptivity not calibrated for this alloy (handbook default)",
+    "defects": "lack-of-fusion criterion from the literature; keyhole boundary not validated",
+    "thermal": "checked against exact solutions; not compared with measurements; voxel-size dependent",
+    "distortion": "checked against exact solutions; inherent strain is an assumed default, not calibrated",
+    "spatter": "flight checked against exact trajectories; ejection statistics assumed, not calibrated"
+  }
+}
