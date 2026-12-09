@@ -613,3 +613,49 @@ def test_build_spatter_counts_and_flaw_sites():
     assert blown.fraction_on_part <= still.fraction_on_part
     assert (still.sites[:, 2] > still.oversize_diameter).all()
     assert still.landing_count.sum() == sum(r["on_plate"] for r in still.per_layer)
+
+
+# --- detailed tiers: ray tracing and solved gas flow --------------------------
+def test_ray_traced_cavity_absorption():
+    from openlpbf.detailed import absorb_in_cavity, fresnel_absorptivity
+    assert absorb_in_cavity(0.0, 50e-6, 100e-6, 0.3).absorptivity == pytest.approx(0.3)
+    cone = absorb_in_cavity(50e-6, 50e-6, 10e-6, 0.3, n_rays=4000)      # 45 degree cone: exactly two hits
+    assert cone.absorptivity == pytest.approx(1 - 0.7 ** 2, abs=1e-9) and cone.mean_hits == pytest.approx(2.0)
+    values = [absorb_in_cavity(a * 100e-6, 50e-6, 100e-6, 0.3, n_rays=4000).absorptivity for a in (0.25, 1, 4)]
+    assert values[0] < values[1] < values[2] < 1.0
+    res = absorb_in_cavity(200e-6, 50e-6, 100e-6, 0.3, n_rays=4000)
+    assert sum(res.parts.values()) == pytest.approx(res.absorptivity) and res.tier == "detailed/ray-tracing"
+    assert fresnel_absorptivity(1.0, 3.0, 4.0) == pytest.approx(4 * 3 / ((3 + 1) ** 2 + 4 ** 2))
+    assert fresnel_absorptivity(0.0, 3.0, 4.0) == pytest.approx(0.0, abs=1e-12)   # grazing incidence reflects all
+    with pytest.raises(ValueError):
+        absorb_in_cavity(-1e-6, 50e-6, 100e-6)
+
+
+def test_ray_traced_powder_absorption():
+    from openlpbf.detailed import absorb_in_powder
+    bare = absorb_in_powder(np.empty((0, 3)), np.empty(0), 100e-6, absorptivity=0.3)
+    assert bare.absorptivity == pytest.approx(0.3)
+    r, n = 15e-6, 30
+    ix, iy = np.meshgrid(np.arange(n), np.arange(n), indexing="ij")
+    centres = np.column_stack([(2 * ix + iy % 2).ravel() * r, (iy * np.sqrt(3.0)).ravel() * r, np.full(n * n, r)])
+    bed = absorb_in_powder(centres, np.full(n * n, r), 100e-6, absorptivity=0.3, n_rays=5000)
+    assert 0.3 < bed.absorptivity < 1.0 and bed.mean_hits > 1.0                    # multiple reflections help
+    assert bed.parts["powder"] + bed.parts["plate"] == pytest.approx(bed.absorptivity)
+    assert bed.per_particle.sum() == pytest.approx(bed.parts["powder"]) and (bed.per_particle >= 0).all()
+
+
+def test_solved_gas_flow_matches_poiseuille_and_conserves_mass():
+    from openlpbf.detailed import solve_chamber, solve_channel
+    ch = solve_channel(0.6, 0.1, 1.0, 40.0)
+    profile, zz = ch.u[int(0.85 * len(ch.x))], ch.z / 0.1
+    assert ch.converged and np.abs(profile - 6 * zz * (1 - zz)).max() < 0.02       # developed parabola, u_max = 1.5
+    flow = solve_chamber(nx=81, nz=46, max_steps=30000, tol=5e-6)
+    flux = np.trapezoid(flow.u, flow.z, axis=1)
+    assert np.allclose(flux[2:-2], 2.0 * 0.05, rtol=0.04)                           # same flux through every section
+    assert flow.u.min() < 0 and flow.tier == "detailed/2d-laminar-flow-solve"      # a recirculation zone exists
+    v = flow.velocity([[0.39, 0.0, 0.035], [0.0, 0.0, 2.0]])                        # just inside the inlet; far above
+    assert v[0, 0] == pytest.approx(-2.0, rel=0.1) and np.allclose(v[1], 0.0)
+    drop = ol.Ejecta(np.array([[0.0, 0.0, 0.03]]), np.zeros((1, 3)), np.array([30e-6]))
+    assert ol.transport(drop, flow, 8000.0).position[0, 0] < -0.01                  # carried downstream (-x)
+    with pytest.raises(ValueError):
+        solve_chamber(inlet=(0.1, 0.05))

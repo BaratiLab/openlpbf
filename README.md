@@ -7,7 +7,8 @@ A sibling of OpenWAAM from the Barati Farimani Lab at Carnegie Mellon University
 in place: pre-processing, part-scale thermal history and distortion, the
 melt-pool fast tiers with a process map, powder spreading with a
 statistical build-scale layer, and the fast tiers of gas flow and spatter. Every model's limits are listed below, and
-several are not yet validated. The detailed tiers are not implemented.
+several are not yet validated. Of the detailed tiers (milestone 6), ray-traced absorption and a solved gas
+flow exist; the free-surface melt-pool solver does not.
 
 A 30 s animated tour of the machine model is in `docs/media/openlpbf_machine.mp4`
 (made by `scripts/animate_machine.py`).
@@ -43,6 +44,7 @@ produced it.
 | `materials` | 316L, Ti-6Al-4V, IN718; two-point temperature tables for 316L and Ti-6Al-4V | fast |
 | `machine` | EOS M290-class preset (nominal specifications) and a schematic chamber layout (assumed dimensions) | fast |
 | `machine3d` | 3D solids at EOS M 290 size; GLB/STL/OBJ/JSON export; interactive viewer | - |
+| `detailed` | Ray-traced absorption in a cavity and in spread powder; 2D solved gas flow | detailed |
 | `chamber`, `spatter` | Prescribed gas profile; empirical ejection, drag flight, landing map, flaw sites on the next layer | fast |
 | `powder3d` | 3D DEM blade spreading with rotation; statistical layer map over the plate | patch / fast |
 | `meltpool.numerical`, `processmap` | Conduction with latent heat on a moving grid; power-speed process map | mid / fast |
@@ -356,6 +358,49 @@ figure `docs/validation/spatter_landing.png`):
   and oxidation, bouncing, denudation.
 - Feedback is one-way so far: flaw sites are recorded for the next layer, but
   landed spatter does not change the powder layer or the melt pool.
+
+## Detailed tiers (partial)
+
+```python
+from openlpbf.detailed import absorb_in_cavity, absorb_in_powder, solve_chamber
+absorb_in_cavity(depth=200e-6, radius=50e-6, beam_diameter=100e-6, absorptivity=0.3).absorptivity
+absorb_in_powder(patch.positions, patch.radius, 100e-6, centre=(x, y), absorptivity=0.3)
+flow = solve_chamber(speed=2.0)                      # about 15 s
+build.spatter(flow=flow)                             # spatter flown in the solved flow
+```
+
+**Ray-traced absorption.** Parallel rays with a Gaussian power distribution,
+specular multiple reflections, a constant or Fresnel absorbed fraction per hit.
+Checked exactly: a flat surface returns the single-hit value, and a 45 degree
+cone returns 1 - (1 - A)^2 with exactly two hits.
+
+**Solved gas flow.** Steady 2D flow from an inlet slot to an outlet slot across
+the chamber cross-section. Checked against Poiseuille flow (profile within
+0.4 % of the parabola) and for equal flux through every section.
+
+Results from `examples/detailed_tiers.py` (figure `docs/validation/detailed_tiers.png`),
+with 0.30 absorbed per hit:
+
+| Case | Result |
+| --- | --- |
+| Conical cavity, depth / mouth diameter 0.5, 1, 2, 4 | absorbs 0.48, 0.61, 0.80, 0.89 |
+| Spread layer, 60 um gap (coverage 0.45) | absorbs 0.41 (0.03 spread over 6 spots) |
+| Spread layer, 120 um gap (coverage 0.95) | absorbs 0.59 (0.01 spread) |
+| Gas speed over the plate centre, inlet 2 m/s | 0.34 m/s at 1 cm, 0.99 m/s at 3 cm |
+| Spatter landing on the plate, prescribed profile / solved flow | 4.7 % / 30.7 % |
+
+- **The free-surface melt pool is not implemented** (flow, Marangoni stress,
+  recoil pressure, evaporation). It is the largest missing piece of the design.
+  Until it exists, the cavity in the ray tracer is a given cone, spatter is not
+  launched from a simulated pool, and the keyhole-depth check against X-ray
+  data cannot be run. No adapter to an external code exists either.
+- Absorption results are not compared with measurements. Boley et al. (2015)
+  report from ray tracing that powder absorbs significantly more than a flat
+  surface, which is what the model shows; their numbers were not reproduced here.
+- The gas solve is laminar at a slot Reynolds number of 150 in an empty 2D box;
+  the real flow is turbulent and 3D. It gives a flow pattern, not a machine prediction.
+- **The gas-flow assumption dominates the spatter result**: the share landing
+  on the plate changes from 5 % to 31 % between the two flow models.
 
 ## Roadmap
 
