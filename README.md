@@ -3,12 +3,11 @@
 Open-source simulation of laser powder bed fusion, from part file to build record.
 A sibling of OpenWAAM from the Barati Farimani Lab at Carnegie Mellon University.
 
-**Status: early development (0.1.0.dev0).** Milestones 1 to 4 of the design are
+**Status: early development (0.1.0.dev0).** Milestones 1 to 5 of the design are
 in place: pre-processing, part-scale thermal history and distortion, the
-melt-pool fast tiers with a process map, and powder spreading with a
-statistical build-scale layer. Every model's limits are listed below, and
-several are not yet validated. Chamber gas flow, spatter and the detailed tiers
-are not implemented.
+melt-pool fast tiers with a process map, powder spreading with a
+statistical build-scale layer, and the fast tiers of gas flow and spatter. Every model's limits are listed below, and
+several are not yet validated. The detailed tiers are not implemented.
 
 A 30 s animated tour of the machine model is in `docs/media/openlpbf_machine.mp4`
 (made by `scripts/animate_machine.py`).
@@ -44,6 +43,7 @@ produced it.
 | `materials` | 316L, Ti-6Al-4V, IN718; two-point temperature tables for 316L and Ti-6Al-4V | fast |
 | `machine` | EOS M290-class preset (nominal specifications) and a schematic chamber layout (assumed dimensions) | fast |
 | `machine3d` | 3D solids at EOS M 290 size; GLB/STL/OBJ/JSON export; interactive viewer | - |
+| `chamber`, `spatter` | Prescribed gas profile; empirical ejection, drag flight, landing map, flaw sites on the next layer | fast |
 | `powder3d` | 3D DEM blade spreading with rotation; statistical layer map over the plate | patch / fast |
 | `meltpool.numerical`, `processmap` | Conduction with latent heat on a moving grid; power-speed process map | mid / fast |
 | `powder` | Size distribution, uniform powder layer, dosing check, blade recoater, 2D discrete-element spreading patch | fast / patch |
@@ -320,6 +320,42 @@ rises with layer thickness (Meier et al. 2019).
   electrostatic forces. The heap is dropped under ten times gravity to shorten runs.
 - `sample_layer` has no plate-scale trends (short feed, blade wear, part edges).
 - A run takes 3 to 12 minutes on one core.
+
+## Gas flow and spatter (fast tiers)
+
+```python
+flow = ol.gas_profile(build.machine, speed=2.0)        # prescribed profile over the plate
+res = build.spatter(flow=flow, seed=1)                 # SpatterBuildResult
+res.fraction_on_plate, res.fraction_on_part, res.sites, res.landing_count
+```
+
+Spatter is sampled per metre of scan track (rate, size, speed and angle
+distributions that shift from backward to near-vertical as the keyhole number
+rises), flown as point particles with gravity and sphere drag in the gas
+profile, and binned where it lands. A landed particle wider than the melt-pool
+depth that lies where the next layer will be scanned is recorded as a flaw site.
+The flight integrator reproduces the vacuum trajectory to 1e-5 and Stokes
+settling to 3 % (tests).
+
+Example (`examples/spatter_map.py`, 20 x 20 mm 316L part, 200 W, 0.8 m/s;
+figure `docs/validation/spatter_landing.png`):
+
+| Gas speed | Lands on the plate | Lands on the part's next layer | Flaw sites per cm2 per layer |
+| --- | --- | --- | --- |
+| 0 m/s | 87 % | 21.5 % | 123 |
+| 2 m/s | 4.5 % | 0.02 % | 0.65 |
+| 4 m/s | 0.4 % | 0 % | 0 |
+
+- **Not validated, and the numbers above are not predictions.** The ejection
+  rates and distributions are assumed orders of magnitude. The milestone's
+  check against imaging statistics has not been done: it needs counts, sizes
+  and angles from one data set (the lab's spatter frames or RAISE-LPBF).
+- The gas profile is prescribed, uniform across the plate, and assumed. The
+  near-total removal at 2 m/s follows from that assumption.
+- Not modelled: powder entrained by the vapour jet, the plume, particle cooling
+  and oxidation, bouncing, denudation.
+- Feedback is one-way so far: flaw sites are recorded for the next layer, but
+  landed spatter does not change the powder layer or the melt pool.
 
 ## Roadmap
 

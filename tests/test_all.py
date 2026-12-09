@@ -554,3 +554,62 @@ def test_sample_layer_keeps_patch_statistics(small_spread):
     assert not np.array_equal(bed.packing, ol.sample_layer(patch, (5e-3, 3.1e-3), seed=2).packing)
     with pytest.raises(ValueError):
         ol.sample_layer(dataclasses.replace(patch, completed=False), (1e-3, 1e-3))
+
+
+# --- chamber gas profile and spatter -----------------------------------------
+def test_gas_profile_shape_and_inputs():
+    g = ol.GasProfile(speed=2.0, direction=(-2.0, 0.0), boundary_layer=5e-3, decay=0.5, plate_length=0.2)
+    u = g.velocity([[0.1, 0, 0.0], [0.1, 0, 5e-3 / 128], [0.1, 0, 0.02], [-0.1, 0, 0.02], [0.0, 0, 0.3]])
+    assert np.allclose(u[0], 0.0) and u[1, 0] == pytest.approx(-1.0)          # (1/128)^(1/7) = 1/2
+    assert u[2, 0] == pytest.approx(-2.0) and u[3, 0] == pytest.approx(-1.0)  # inlet side, then outlet side
+    assert u[4, 0] == pytest.approx(-2.0 * 0.75 * 0.25) and np.allclose(u[:, 1:], 0.0)
+    assert ol.gas_profile(ol.get_machine("eos_m290")).gas.name == "argon"
+    with pytest.raises(ValueError):
+        ol.GasProfile(decay=1.5)
+
+
+def test_spatter_flight_matches_exact_solutions():
+    import math
+    vacuum = ol.GasProfile(speed=0.0, gas=ol.Gas("vacuum", 1e-12, 1e-12))
+    e = ol.Ejecta(np.zeros((1, 3)), np.array([[3 * math.cos(1.0), 0.0, 3 * math.sin(1.0)]]), np.array([60e-6]))
+    land = ol.transport(e, vacuum, 8000.0)
+    assert land.position[0, 0] == pytest.approx(9 * math.sin(2.0) / 9.81, rel=1e-5)
+    assert land.flight_time[0] == pytest.approx(6 * math.sin(1.0) / 9.81, rel=1e-5)
+    assert land.max_height[0] == pytest.approx((3 * math.sin(1.0)) ** 2 / (2 * 9.81), rel=1e-3)
+    # Stokes settling of a small sphere dropped in still argon
+    d, gas = 5e-6, ol.GASES["argon"]
+    drop = ol.Ejecta(np.array([[0.0, 0.0, 0.01]]), np.zeros((1, 3)), np.array([d]))
+    t = ol.transport(drop, ol.GasProfile(speed=0.0), 8000.0, t_max=20.0).flight_time[0]
+    assert 0.01 / t == pytest.approx(8000.0 * 9.81 * d ** 2 / (18 * gas.viscosity), rel=0.03)
+
+
+def test_spatter_ejection_statistics_and_gas_effect():
+    model = ol.SpatterModel()
+    assert model.rate(0.5) == 500.0 and model.rate(9.0) == 4000.0 and model.rate(3.7) == pytest.approx(2250.0)
+    rng = np.random.default_rng(1)
+    ej = ol.eject(model, [[0.0, 0.0]], [[1.0, 0.0]], 9.0, rng)
+    assert len(ej) == pytest.approx(4000, rel=0.08)
+    assert np.median(ej.diameter) == pytest.approx(60e-6, rel=0.08) and ej.diameter.max() <= 300e-6
+    assert np.median(np.linalg.norm(ej.velocity, axis=1)) == pytest.approx(3.0, rel=0.08)
+    assert (ej.velocity[:, 2] > 0).all() and ej.velocity[:, 0].mean() < 0          # upward and backward
+    still = ol.transport(ej, ol.GasProfile(speed=0.0), 8000.0)
+    blown = ol.transport(ej, ol.GasProfile(speed=2.0, direction=(0.0, 1.0)), 8000.0)
+    assert still.landed.all() and abs(np.mean(still.position[:, 1])) < 5e-3
+    assert np.mean(blown.position[:, 1]) > 0.1                                      # carried downstream
+    counts = still.map((-2.0, 2.0, -2.0, 2.0), cell=0.05)
+    assert counts.sum() == len(ej)
+
+
+def test_build_spatter_counts_and_flaw_sites():
+    params = ol.ProcessParams(power=200.0, speed=0.8, hatch_spacing=100e-6, layer_thickness=40e-6)
+    box = trimesh.creation.box(extents=(5.0, 5.0, 0.2))
+    build = ol.Build("eos_m290", "316L", params).from_mesh(box)
+    still = build.spatter(flow=ol.GasProfile(speed=0.0), seed=3)
+    blown = build.spatter(seed=3)
+    assert len(still.per_layer) == len(build.layers) and still.tier == "fast/empirical-ejection+ballistic"
+    assert still.ejected == blown.ejected > 100
+    assert still.per_layer[-1]["on_next_layer"] == 0                                # nothing follows the last layer
+    assert blown.fraction_on_plate < still.fraction_on_plate
+    assert blown.fraction_on_part <= still.fraction_on_part
+    assert (still.sites[:, 2] > still.oversize_diameter).all()
+    assert still.landing_count.sum() == sum(r["on_plate"] for r in still.per_layer)

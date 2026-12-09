@@ -111,6 +111,32 @@ class Build:
         grid, _ = self._voxels(pitch)
         return simulate_distortion(grid, pitch, self.material, inherent_strain or InherentStrain(), release, keep_fixed)
 
+    def spatter(self, model=None, flow=None, oversize_diameter: float | None = None, plate_center=None,
+                cell: float = 0.5e-3, seed: int = 0, max_layers: int | None = None):
+        """Fast-tier spatter for the build: ejection, flight in the gas flow, and landings on the next layer.
+
+        ``flow`` defaults to the machine preset's gas profile. A landed
+        particle wider than ``oversize_diameter`` (default: the melt-pool
+        depth) on the area of the following layer counts as a flaw site. The
+        plate is centred on ``plate_center`` (default: the centre of the scan
+        paths). Returns a ``SpatterBuildResult``.
+        """
+        from .chamber import gas_profile
+        from .spatter import SpatterModel, simulate_build_spatter
+        if not self.layers:
+            raise ValueError("no layers: call from_mesh() or from_layers() first")
+        pts = [q for layer in self.layers for v in layer.vectors for q in (v.start, v.end)]
+        lo, hi = map(min, zip(*pts)), map(max, zip(*pts))
+        cx, cy = plate_center or tuple(0.5 * (a + b) for a, b in zip(lo, hi))
+        bx, by = self.machine.build_volume[0] / 2.0, self.machine.build_volume[1] / 2.0
+        bounds = (cx - bx, cx + bx, cy - by, cy + by)
+        if flow is None:
+            flow = gas_profile(self.machine)
+        pool = self.melt_pool()
+        return simulate_build_spatter(self.layers, _Shifted(flow, cx, cy), self.material.density, pool.keyhole_number,
+                                      oversize_diameter or pool.depth, bounds, model or SpatterModel(), cell, seed,
+                                      max_layers)
+
     def from_layers(self, layers: list[Layer]) -> "Build":
         self.layers = list(layers)
         return self
@@ -142,3 +168,15 @@ class Build:
             layers=[{"index": l.index, "z": l.z, "hatch_angle_deg": l.hatch_angle_deg,
                      "n_vectors": len(l.vectors), "scan_length": l.scan_length} for l in self.layers],
         )
+
+
+class _Shifted:
+    """A flow field seen from coordinates whose plate centre is at (cx, cy)."""
+
+    def __init__(self, flow, cx, cy):
+        self.flow, self.offset = flow, (cx, cy, 0.0)
+        self.gas, self.tier = getattr(flow, "gas", None), getattr(flow, "tier", "unknown")
+
+    def velocity(self, points):
+        import numpy as np
+        return self.flow.velocity(np.asarray(points, float) - self.offset)
