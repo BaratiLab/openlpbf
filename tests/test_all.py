@@ -672,3 +672,41 @@ def test_full_record_covers_every_tier_and_is_json():
     assert rec["spatter"]["layers_simulated"] == 3 and "not calibrated" in rec["validation_status"]["melt_pool"]
     assert 300.0 < rec["thermal"]["max_interlayer_temperature"] < 600.0
     json.loads(json.dumps(rec, default=float))
+
+
+# --- melt-pool flow solver ------------------------------------------------------
+@pytest.fixture(scope="module")
+def flow_cases():
+    from openlpbf.detailed import melt_pool_flow
+    m = ol.get_material("316L")
+    kw = dict(max_cells=25_000)
+    return dict(still=melt_pool_flow(m, 120.0, 0.6, 100e-6, 0.4, marangoni=False, evaporation=False, **kw),
+                outward=melt_pool_flow(m, 120.0, 0.6, 100e-6, 0.4, **kw),
+                inward=melt_pool_flow(m, 120.0, 0.6, 100e-6, 0.4, dgamma_dT=4e-4, **kw),
+                low=melt_pool_flow(m, 60.0, 0.5, 100e-6, 0.4, **kw))
+
+
+def test_flow_solver_without_flow_equals_conduction(flow_cases):
+    still = flow_cases["still"]
+    ref = ol.conduction_track(ol.get_material("316L"), 120.0, 0.6, 100e-6, 0.4, max_cells=25_000)
+    assert still.max_speed == 0.0 and still.converged
+    assert still.pool.depth == pytest.approx(ref.depth, rel=0.03)
+    assert still.pool.width == pytest.approx(ref.width, rel=0.03)
+
+
+def test_marangoni_flow_direction_changes_pool_shape(flow_cases):
+    still, outward, inward = (flow_cases[k] for k in ("still", "outward", "inward"))
+    assert outward.tier == "detailed/flat-surface-marangoni-flow"
+    assert outward.pool.depth < still.pool.depth and outward.pool.width > still.pool.width   # hot-to-cold surface flow
+    assert inward.pool.depth > outward.pool.depth and inward.pool.width < outward.pool.width
+    assert 0.2 < outward.max_speed < 10.0 and outward.divergence < 1e-3                       # incompressible
+    assert outward.peak_temperature < still.peak_temperature                                  # mixing and evaporation
+    assert 0.0 < outward.evaporated_power < outward.absorbed_power
+
+
+def test_flow_solver_flags_where_a_flat_surface_is_wrong(flow_cases):
+    assert flow_cases["low"].flat_surface_valid and not flow_cases["outward"].flat_surface_valid
+    import dataclasses
+    from openlpbf.detailed import melt_pool_flow
+    with pytest.raises(ValueError):
+        melt_pool_flow(dataclasses.replace(ol.get_material("316L"), viscosity=None), 100.0, 1.0, 100e-6)

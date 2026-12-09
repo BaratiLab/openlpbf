@@ -37,12 +37,14 @@ record = build.full_record()</pre>
 <tr><td>Powder</td><td>3D discrete-element blade spreading; statistical layer over the plate</td><td>Meier et al. 2019: packing 0.63 against 0.60</td><td>Layer 0.71 of nominal height against their 0.9; no cohesive case</td></tr>
 <tr><td>Gas and spatter</td><td>Prescribed or solved 2D gas flow; empirical ejection; drag flight; landing map</td><td>Exact trajectories; Poiseuille flow</td><td>Ejection statistics assumed; flow is laminar and 2D</td></tr>
 <tr><td>Laser</td><td>Ray tracing with multiple reflections in a cavity or a spread layer</td><td>Exact two-hit cone</td><td>Not compared with absorptivity measurements</td></tr>
-<tr><td>Free-surface melt pool</td><td colspan="3">Not implemented. Microstructure is planned as a later module.</td></tr></table>
+<tr><td>Melt-pool flow</td><td>Heat and Navier-Stokes flow with Marangoni shear and evaporation, flat surface</td><td>Conduction limit; known effect of the surface-tension coefficient</td><td>No surface depression or keyhole; not grid-converged; not compared with measurements</td></tr>
+<tr><td>Microstructure</td><td colspan="3">Not implemented; planned as a later module.</td></tr></table>
 <h2>Results</h2>
 <div class="grid">
 <figure><img src="validation/process_map.png" alt="Process maps"><figcaption>Process maps for 316L and Ti-6Al-4V (fast tier).</figcaption></figure>
 <figure><img src="validation/spreading_gap_sweep.png" alt="Spreading"><figcaption>Layer packing against blade gap at two blade speeds, with published ranges.</figcaption></figure>
 <figure><img src="validation/part_scale_demo.png" alt="Part scale"><figcaption>Heat accumulation in a thin pin; cantilever after release.</figcaption></figure>
+<figure><img src="validation/melt_pool_flow.png" alt="Melt-pool flow"><figcaption>Melt-pool flow with Marangoni convection on a flat surface.</figcaption></figure>
 <figure><img src="validation/detailed_tiers.png" alt="Detailed tiers"><figcaption>Ray-traced absorption, solved gas flow, and where spatter lands.</figcaption></figure>
 </div>
 <h2>Demonstration build</h2>

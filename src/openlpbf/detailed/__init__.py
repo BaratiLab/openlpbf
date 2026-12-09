@@ -1,9 +1,11 @@
 """Detailed (patch-scale) tiers: ray-traced laser absorption and a solved gas flow.
 
-The free-surface melt-pool solver planned in the design is not implemented.
+``melt_pool_flow`` solves melt-pool heat and fluid flow with Marangoni convection
+on a flat surface; a deforming free surface (vapour depression, keyhole) is not implemented.
 """
+from .meltflow import MeltFlowResult, melt_pool_flow
 from .raytrace import AbsorptionResult, absorb_in_cavity, absorb_in_powder, fresnel_absorptivity
 from .gasflow import SolvedGasFlow, solve_channel, solve_chamber
 
 __all__ = ["AbsorptionResult", "absorb_in_cavity", "absorb_in_powder", "fresnel_absorptivity",
-           "SolvedGasFlow", "solve_chamber", "solve_channel"]
+           "SolvedGasFlow", "solve_chamber", "solve_channel", "MeltFlowResult", "melt_pool_flow"]

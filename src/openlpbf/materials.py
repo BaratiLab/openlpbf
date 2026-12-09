@@ -24,6 +24,13 @@ class Material:
     hot_absorptivity_source: str = ""
     # Elastic constants: approximate handbook room-temperature values for wrought or as-built material.
     latent_heat: float | None = None      # J/kg, latent heat of fusion (approximate handbook value)
+    # Liquid-metal properties for the melt-pool flow solver; approximate literature values, alloy and
+    # impurity dependent (the surface-tension coefficient in particular changes sign with sulphur content).
+    viscosity: float | None = None        # Pa s
+    surface_tension: float | None = None  # N/m at the melting point
+    dgamma_dT: float | None = None        # N/(m K)
+    latent_heat_vapor: float | None = None  # J/kg
+    molar_mass: float | None = None       # kg/mol
     youngs_modulus: float | None = None   # Pa
     poisson_ratio: float | None = None
 
@@ -64,13 +71,16 @@ _MATERIALS = {
     "316L": Material("316L", 8000.0, 500.0, 16.3, 1688.0, 3090.0, 0.33, _MPN,
                      table=((298.0, 7950.0, 470.0, 13.4), (1923.0, 7249.0, 726.0, 29.0)),
                      table_source=_HEM, hot_absorptivity=0.44, hot_absorptivity_source=_CAL.format(66),
-                     youngs_modulus=190e9, poisson_ratio=0.30, latent_heat=2.7e5),
+                     youngs_modulus=190e9, poisson_ratio=0.30, latent_heat=2.7e5,
+                     viscosity=6.0e-3, surface_tension=1.7, dgamma_dT=-4.0e-4, latent_heat_vapor=6.1e6, molar_mass=0.0558),
     "Ti-6Al-4V": Material("Ti-6Al-4V", 4470.5, 561.5, 7.2, 1922.0, 3560.0, 0.26, _MPN,
                           table=((298.0, 4420.0, 546.0, 7.0), (1923.0, 3920.0, 831.0, 33.4)),
                           table_source=_HEM, hot_absorptivity=0.38, hot_absorptivity_source=_CAL.format(63),
-                          youngs_modulus=110e9, poisson_ratio=0.34, latent_heat=2.86e5),
+                          youngs_modulus=110e9, poisson_ratio=0.34, latent_heat=2.86e5,
+                          viscosity=4.0e-3, surface_tension=1.5, dgamma_dT=-2.8e-4, latent_heat_vapor=8.9e6, molar_mass=0.0469),
     "IN718": Material("IN718", 8190.0, 435.0, 11.2, 1673.0, 3190.0, 0.178, _MPN,
-                      youngs_modulus=200e9, poisson_ratio=0.29, latent_heat=2.1e5),
+                      youngs_modulus=200e9, poisson_ratio=0.29, latent_heat=2.1e5,
+                      viscosity=7.0e-3, surface_tension=1.85, dgamma_dT=-1.1e-4, latent_heat_vapor=6.4e6, molar_mass=0.0578),
 }
 _ALIASES = {"ss316l": "316L", "316l": "316L", "ti64": "Ti-6Al-4V", "ti-6al-4v": "Ti-6Al-4V",
             "in718": "IN718", "inconel 718": "IN718", "inconel718": "IN718"}

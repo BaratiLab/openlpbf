@@ -6,7 +6,7 @@ A sibling of OpenWAAM from the Barati Farimani Lab at Carnegie Mellon University
 **Status: development version (0.1.0.dev0).** Milestones 1 to 5 of the design
 are built, milestone 6 in part, and the milestone 7 material (demonstration
 build, tutorials, a website page in `docs/`) exists. It is not a validated
-release: the free-surface melt-pool solver is missing, and several models have
+release: the melt-pool flow solver has no deforming surface, and several models have
 only been checked against exact solutions. Each section below lists its limits.
 
 - Tutorials: [first build](docs/tutorials/01_first_build.md),
@@ -394,11 +394,11 @@ with 0.30 absorbed per hit:
 | Gas speed over the plate centre, inlet 2 m/s | 0.34 m/s at 1 cm, 0.99 m/s at 3 cm |
 | Spatter landing on the plate, prescribed profile / solved flow | 4.7 % / 30.7 % |
 
-- **The free-surface melt pool is not implemented** (flow, Marangoni stress,
-  recoil pressure, evaporation). It is the largest missing piece of the design.
-  Until it exists, the cavity in the ray tracer is a given cone, spatter is not
-  launched from a simulated pool, and the keyhole-depth check against X-ray
-  data cannot be run. No adapter to an external code exists either.
+- **The melt-pool flow solver has a flat, fixed surface** (next section). A
+  deforming surface with a vapour depression is still missing, so the cavity in
+  the ray tracer is a given cone, spatter is not launched from a simulated pool,
+  and the keyhole-depth check against X-ray data cannot be run. No adapter to
+  an external code exists either.
 - Absorption results are not compared with measurements. Boley et al. (2015)
   report from ray tracing that powder absorbs significantly more than a flat
   surface, which is what the model shows; their numbers were not reproduced here.
@@ -406,6 +406,46 @@ with 0.30 absorbed per hit:
   the real flow is turbulent and 3D. It gives a flow pattern, not a machine prediction.
 - **The gas-flow assumption dominates the spatter result**: the share landing
   on the plate changes from 5 % to 31 % between the two flow models.
+
+## Melt-pool flow solver
+
+```python
+from openlpbf.detailed import melt_pool_flow
+r = melt_pool_flow(ol.get_material("316L"), 120, 0.6, 100e-6, absorptivity=0.40)     # about 1 min
+r.pool, r.max_speed, r.peak_temperature, r.evaporated_power, r.flat_surface_valid, r.T, r.u, r.v, r.w
+```
+
+Coupled heat and incompressible flow in the liquid on a grid that travels with
+the beam: enthalpy with latent heat, Navier-Stokes on a staggered grid with a
+pressure projection on the liquid cells, thermocapillary (Marangoni) shear on
+the top surface, a Gaussian laser flux and evaporative cooling.
+
+Checks (tests): with flow switched off it reproduces the conduction model's
+depth and width within 3 %; a negative surface-tension coefficient makes the
+pool shallower and wider and a positive one deeper and narrower, as known from
+welding; the velocity field is divergence-free to 1e-5.
+
+316L at 120 W and 0.6 m/s (`examples/melt_pool_flow.py`, figure
+`docs/validation/melt_pool_flow.png`): conduction only gives 44 um deep and
+119 um wide; with flow 27 um deep and 138 um wide, surface speed 2.3 m/s, peak
+temperature 3880 K, 6.5 W of 48 W absorbed lost to evaporation.
+
+- **The top surface is flat and fixed.** Recoil pressure is computed but does
+  not push the surface in, so there is no vapour depression or keyhole. The
+  result carries `flat_surface_valid`, which is False when the peak recoil
+  pressure exceeds the capillary pressure. That is the case for most practical
+  parameters: of the cases tried it was True only at 60 W and 0.5 m/s. Where
+  it is False the solver under-predicts depth, and the fast tier with keyhole
+  scaling is the better depth estimate.
+- **Not grid-converged.** At 200 W and 0.8 m/s, going from 10.8 to 6.9 to
+  5.1 um cells changed depth from 32.4 to 29.7 to 28.0 um and peak speed from
+  1.7 to 2.4 to 3.0 m/s. The thermocapillary boundary layer is under-resolved
+  and advection is first order.
+- **Not compared with measurements.**
+- Liquid viscosity, surface tension and its temperature coefficient, and
+  the latent heat of vaporization are approximate literature values; the
+  coefficient depends strongly on sulphur and oxygen content.
+- No buoyancy, powder, multiple reflections or vapour plume.
 
 ## Full build record
 
