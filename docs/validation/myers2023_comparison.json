@@ -1,0 +1,366 @@
+[
+ {
+  "alloy": "316L",
+  "power": 300.0,
+  "speed": 0.4,
+  "absorptivity": 0.3,
+  "flow_peak_K": 4502,
+  "conduction_only_peak_K": 12910,
+  "centre_line_K": {
+   "100 um behind": 2362,
+   "200 um behind": 1865,
+   "400 um behind": 1489
+  },
+  "width_above_2050K_um": 183,
+  "melt_width_um": 194,
+  "melt_depth_um": 41,
+  "evaporated_W": 29.8,
+  "absorbed_W": 90.0,
+  "recoil_over_capillary": 64.8,
+  "peak_speed_m_s": 1.8,
+  "cavity_model": {
+   "cavity_depth_um": 215,
+   "pool_depth_um": 270,
+   "pool_width_um": 229,
+   "absorbed_fraction": 0.81
+  }
+ },
+ {
+  "alloy": "316L",
+  "power": 300.0,
+  "speed": 0.4,
+  "absorptivity": 0.44,
+  "flow_peak_K": 5011,
+  "conduction_only_peak_K": 17833,
+  "centre_line_K": {
+   "100 um behind": 2545,
+   "200 um behind": 2011,
+   "400 um behind": 1707
+  },
+  "width_above_2050K_um": 194,
+  "melt_width_um": 219,
+  "melt_depth_um": 47,
+  "evaporated_W": 55.5,
+  "absorbed_W": 132.0,
+  "recoil_over_capillary": 160.5,
+  "peak_speed_m_s": 1.8,
+  "cavity_model": {
+   "cavity_depth_um": 215,
+   "pool_depth_um": 270,
+   "pool_width_um": 229,
+   "absorbed_fraction": 0.81
+  }
+ },
+ {
+  "alloy": "316L",
+  "power": 300.0,
+  "speed": 0.7,
+  "absorptivity": 0.3,
+  "flow_peak_K": 4572,
+  "conduction_only_peak_K": 10778,
+  "centre_line_K": {
+   "100 um behind": 2384,
+   "200 um behind": 1848,
+   "400 um behind": 1513
+  },
+  "width_above_2050K_um": 143,
+  "melt_width_um": 153,
+  "melt_depth_um": 35,
+  "evaporated_W": 26.8,
+  "absorbed_W": 90.0,
+  "recoil_over_capillary": 72.0,
+  "peak_speed_m_s": 1.8,
+  "cavity_model": {
+   "cavity_depth_um": 129,
+   "pool_depth_um": 162,
+   "pool_width_um": 183,
+   "absorbed_fraction": 0.65
+  }
+ },
+ {
+  "alloy": "316L",
+  "power": 300.0,
+  "speed": 0.7,
+  "absorptivity": 0.44,
+  "flow_peak_K": 5132,
+  "conduction_only_peak_K": 14822,
+  "centre_line_K": {
+   "100 um behind": 2612,
+   "200 um behind": 2021,
+   "400 um behind": 1707
+  },
+  "width_above_2050K_um": 147,
+  "melt_width_um": 171,
+  "melt_depth_um": 39,
+  "evaporated_W": 52.5,
+  "absorbed_W": 132.0,
+  "recoil_over_capillary": 206.5,
+  "peak_speed_m_s": 1.8,
+  "cavity_model": {
+   "cavity_depth_um": 129,
+   "pool_depth_um": 162,
+   "pool_width_um": 183,
+   "absorbed_fraction": 0.65
+  }
+ },
+ {
+  "alloy": "316L",
+  "power": 300.0,
+  "speed": 1.0,
+  "absorptivity": 0.3,
+  "flow_peak_K": 4607,
+  "conduction_only_peak_K": 9430,
+  "centre_line_K": {
+   "100 um behind": 2364,
+   "200 um behind": 1840,
+   "400 um behind": 1543
+  },
+  "width_above_2050K_um": 114,
+  "melt_width_um": 135,
+  "melt_depth_um": 31,
+  "evaporated_W": 24.1,
+  "absorbed_W": 90.0,
+  "recoil_over_capillary": 76.9,
+  "peak_speed_m_s": 1.7,
+  "cavity_model": {
+   "cavity_depth_um": 88,
+   "pool_depth_um": 110,
+   "pool_width_um": 155,
+   "absorbed_fraction": 0.6
+  }
+ },
+ {
+  "alloy": "316L",
+  "power": 300.0,
+  "speed": 1.0,
+  "absorptivity": 0.44,
+  "flow_peak_K": 5262,
+  "conduction_only_peak_K": 13014,
+  "centre_line_K": {
+   "100 um behind": 2617,
+   "200 um behind": 2005,
+   "400 um behind": 1706
+  },
+  "width_above_2050K_um": 136,
+  "melt_width_um": 147,
+  "melt_depth_um": 35,
+  "evaporated_W": 49.7,
+  "absorbed_W": 132.0,
+  "recoil_over_capillary": 235.9,
+  "peak_speed_m_s": 1.7,
+  "cavity_model": {
+   "cavity_depth_um": 88,
+   "pool_depth_um": 110,
+   "pool_width_um": 155,
+   "absorbed_fraction": 0.6
+  }
+ },
+ {
+  "alloy": "316L",
+  "power": 300.0,
+  "speed": 1.6,
+  "absorptivity": 0.3,
+  "flow_peak_K": 4583,
+  "conduction_only_peak_K": 7701,
+  "centre_line_K": {
+   "100 um behind": 2335,
+   "200 um behind": 1823,
+   "400 um behind": 1563
+  },
+  "width_above_2050K_um": 105,
+  "melt_width_um": 113,
+  "melt_depth_um": 25,
+  "evaporated_W": 19.7,
+  "absorbed_W": 90.0,
+  "recoil_over_capillary": 77.6,
+  "peak_speed_m_s": 1.6,
+  "cavity_model": {
+   "cavity_depth_um": 31,
+   "pool_depth_um": 55,
+   "pool_width_um": 121,
+   "absorbed_fraction": 0.41
+  }
+ },
+ {
+  "alloy": "316L",
+  "power": 300.0,
+  "speed": 1.6,
+  "absorptivity": 0.44,
+  "flow_peak_K": 5373,
+  "conduction_only_peak_K": 10659,
+  "centre_line_K": {
+   "100 um behind": 2596,
+   "200 um behind": 2007,
+   "400 um behind": 1706
+  },
+  "width_above_2050K_um": 124,
+  "melt_width_um": 127,
+  "melt_depth_um": 29,
+  "evaporated_W": 42.9,
+  "absorbed_W": 132.0,
+  "recoil_over_capillary": 297.4,
+  "peak_speed_m_s": 1.6,
+  "cavity_model": {
+   "cavity_depth_um": 31,
+   "pool_depth_um": 55,
+   "pool_width_um": 121,
+   "absorbed_fraction": 0.41
+  }
+ },
+ {
+  "alloy": "316L",
+  "power": 150.0,
+  "speed": 1.0,
+  "absorptivity": 0.3,
+  "flow_peak_K": 3698,
+  "conduction_only_peak_K": 5196,
+  "centre_line_K": {
+   "100 um behind": 1997,
+   "200 um behind": 1705,
+   "400 um behind": null
+  },
+  "width_above_2050K_um": 100,
+  "melt_width_um": 106,
+  "melt_depth_um": 23,
+  "evaporated_W": 3.5,
+  "absorbed_W": 45.0,
+  "recoil_over_capillary": 8.9,
+  "peak_speed_m_s": 1.7,
+  "cavity_model": {
+   "cavity_depth_um": 7,
+   "pool_depth_um": 34,
+   "pool_width_um": 105,
+   "absorbed_fraction": 0.31
+  }
+ },
+ {
+  "alloy": "316L",
+  "power": 150.0,
+  "speed": 1.0,
+  "absorptivity": 0.44,
+  "flow_peak_K": 4183,
+  "conduction_only_peak_K": 7203,
+  "centre_line_K": {
+   "100 um behind": 2229,
+   "200 um behind": 1745,
+   "400 um behind": 1326
+  },
+  "width_above_2050K_um": 117,
+  "melt_width_um": 123,
+  "melt_depth_um": 27,
+  "evaporated_W": 11.9,
+  "absorbed_W": 66.0,
+  "recoil_over_capillary": 31.6,
+  "peak_speed_m_s": 1.8,
+  "cavity_model": {
+   "cavity_depth_um": 7,
+   "pool_depth_um": 34,
+   "pool_width_um": 105,
+   "absorbed_fraction": 0.31
+  }
+ },
+ {
+  "alloy": "316L",
+  "power": 450.0,
+  "speed": 1.0,
+  "absorptivity": 0.3,
+  "flow_peak_K": 5298,
+  "conduction_only_peak_K": 13291,
+  "centre_line_K": {
+   "100 um behind": 2607,
+   "200 um behind": 2006,
+   "400 um behind": 1707
+  },
+  "width_above_2050K_um": 137,
+  "melt_width_um": 148,
+  "melt_depth_um": 35,
+  "evaporated_W": 51.6,
+  "absorbed_W": 135.0,
+  "recoil_over_capillary": 263.1,
+  "peak_speed_m_s": 1.8,
+  "cavity_model": {
+   "cavity_depth_um": 167,
+   "pool_depth_um": 217,
+   "pool_width_um": 178,
+   "absorbed_fraction": 0.77
+  }
+ },
+ {
+  "alloy": "316L",
+  "power": 450.0,
+  "speed": 1.0,
+  "absorptivity": 0.44,
+  "flow_peak_K": 6156,
+  "conduction_only_peak_K": 18255,
+  "centre_line_K": {
+   "100 um behind": 2743,
+   "200 um behind": 2174,
+   "400 um behind": 1734
+  },
+  "width_above_2050K_um": 138,
+  "melt_width_um": 164,
+  "melt_depth_um": 39,
+  "evaporated_W": 95.0,
+  "absorbed_W": 198.0,
+  "recoil_over_capillary": 768.1,
+  "peak_speed_m_s": 1.7,
+  "cavity_model": {
+   "cavity_depth_um": 167,
+   "pool_depth_um": 217,
+   "pool_width_um": 178,
+   "absorbed_fraction": 0.77
+  }
+ },
+ {
+  "alloy": "IN718",
+  "power": 300.0,
+  "speed": 1.0,
+  "absorptivity": 0.3,
+  "flow_peak_K": 6890,
+  "conduction_only_peak_K": 16082,
+  "centre_line_K": {
+   "100 um behind": 2844,
+   "200 um behind": 2077,
+   "400 um behind": 1695
+  },
+  "width_above_2050K_um": 130,
+  "melt_width_um": 128,
+  "melt_depth_um": 32,
+  "evaporated_W": 42.3,
+  "absorbed_W": 90.0,
+  "recoil_over_capillary": 1775.6,
+  "peak_speed_m_s": 1.0,
+  "cavity_model": {
+   "cavity_depth_um": 179,
+   "pool_depth_um": 225,
+   "pool_width_um": 157,
+   "absorbed_fraction": 0.78
+  }
+ },
+ {
+  "alloy": "Ti-6Al-4V",
+  "power": 300.0,
+  "speed": 1.0,
+  "absorptivity": 0.3,
+  "flow_peak_K": 4969,
+  "conduction_only_peak_K": 10671,
+  "centre_line_K": {
+   "100 um behind": 2560,
+   "200 um behind": 1986,
+   "400 um behind": 1443
+  },
+  "width_above_2050K_um": 146,
+  "melt_width_um": 146,
+  "melt_depth_um": 35,
+  "evaporated_W": 27.6,
+  "absorbed_W": 90.0,
+  "recoil_over_capillary": 70.8,
+  "peak_speed_m_s": 2.3,
+  "cavity_model": {
+   "cavity_depth_um": 101,
+   "pool_depth_um": 133,
+   "pool_width_um": 186,
+   "absorbed_fraction": 0.6
+  }
+ }
+]

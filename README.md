@@ -535,6 +535,38 @@ used in that paper.
 **Not covered:** time-resolved keyhole events (fluctuation, collapse, pore
 formation). No model here can produce them, and no such data was used.
 
+## Surface temperature against two-colour thermal imaging
+
+Myers et al. (Additive Manufacturing 73, 2023, 103663) imaged bare-plate 316L
+tracks (100 um beam; 300 W at 0.4 to 1.6 m/s; 150, 300 and 450 W at 1.0 m/s)
+and report peak surface temperatures between 3300 K and 3700 K, rising with
+power. The models were run at the same conditions (`scripts/compare_myers2023.py`,
+figure `docs/validation/myers2023_comparison.png`):
+
+| 316L case | Flow solver peak, absorptivity 0.30 / 0.44 | Conduction only, 0.30 | Measured |
+| --- | --- | --- | --- |
+| 150 W, 1.0 m/s | 3700 / 4180 K | 5200 K | 3300 to 3700 K |
+| 300 W, 0.4 to 1.6 m/s | 4500 to 4610 / 5010 to 5370 K | 7700 to 12900 K | 3300 to 3700 K |
+| 450 W, 1.0 m/s | 5300 / 6160 K | 13300 K | 3300 to 3700 K |
+
+- **Peak temperature is over-predicted at 300 W and above**, by about 900 to
+  1600 K with an absorptivity of 0.30. At 150 W the flow solver lands on the
+  upper edge of the measured range. Flow and evaporation remove most of the
+  conduction-only error but not all of it.
+- **The hot tail is too short.** The model's centre line falls below 2050 K
+  (the camera's floor) 150 to 250 um behind the beam; the paper's profiles stay
+  above it to roughly 450 um at 300 W and 600 um at 450 W (read from its Fig. 8).
+- The trend with power is right; the paper's near-independence of speed is reproduced.
+- In every one of these cases the solver's own flag says a flat surface is not
+  valid (recoil pressure 9 to 770 times the capillary pressure). The measured
+  tracks have a vapour depression that spreads the beam over its walls and
+  stores heat deeper; that is the likely cause of both errors, not yet shown.
+- The paper's own FLOW-3D runs span about 4000 to 8000 K at the peak depending
+  on two poorly known coefficients, and it reports that only some of the
+  combinations that fit the track geometry also fit the temperatures.
+- IN718 and Ti-6Al-4V at 300 W, 1.0 m/s give model peaks of 6890 K and 4970 K;
+  the paper reports temperatures comparable to 316L, with the Ti-6Al-4V image saturated.
+
 ## Part-level pore map
 
 ```python
