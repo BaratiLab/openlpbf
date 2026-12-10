@@ -567,6 +567,18 @@ figure `docs/validation/myers2023_comparison.png`):
 - IN718 and Ti-6Al-4V at 300 W, 1.0 m/s give model peaks of 6890 K and 4970 K;
   the paper reports temperatures comparable to 316L, with the Ti-6Al-4V image saturated.
 
+**Tuning attempt** (`scripts/tune_myers2023.py`, results in
+`docs/validation/myers2023_tuning_stage1.json`). Absorptivity (0.10 to 0.30)
+and an evaporation coefficient (0.5 to its physical limit of 1.22) were fitted
+to the measured peak range at 150, 300 and 450 W. No pair fits: the best
+(0.15, 1.22) gives 2690, 3680 and 4200 K, a mean miss of 370 K. The model's
+peak rises by about 1500 K from 150 to 450 W where the measurement stays
+within a 400 K band, the evaporation coefficient moves the peak by only about
+100 K, and lowering absorptivity shortens the already too-short hot tail (to
+about 90 um at 300 W). The mismatch is structural, not a matter of
+coefficients: the flat surface lets peak temperature follow the absorbed flux,
+where a real vapour depression holds the surface near boiling.
+
 ## Part-level pore map
 
 ```python

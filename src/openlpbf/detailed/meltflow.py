@@ -86,12 +86,16 @@ def _upwind(f, vel, axis, dx):
 def melt_pool_flow(material: Material, power: float, speed: float, beam_diameter: float,
                    absorptivity: float | None = None, preheat: float = 293.0, dx: float | None = None,
                    marangoni: bool = True, evaporation: bool = True, dgamma_dT: float | None = None,
+                   evaporation_coefficient: float = 1.0,
                    max_cells: int = 150_000, max_travel: float | None = None, verbose: bool = False) -> MeltFlowResult:
     """Quasi-steady single-track melt pool with Marangoni-driven flow on a flat surface.
 
     ``dgamma_dT`` overrides the material's surface-tension temperature
     coefficient (negative drives flow outward from the hot centre; positive,
     as with surface-active elements, drives it inward and down).
+    ``evaporation_coefficient`` scales the evaporative heat loss; 1 is the
+    Hertz-Knudsen rate with 18 % recondensation, and 1.22 is its upper limit
+    (no recondensation), so larger values are not physical.
     """
     _positive(power=power, speed=speed, beam_diameter=beam_diameter)
     for name in ("viscosity", "surface_tension", "dgamma_dT", "latent_heat_vapor", "molar_mass", "latent_heat"):
@@ -228,6 +232,7 @@ def melt_pool_flow(material: Material, power: float, speed: float, beam_diameter
                 p_sat = np.where(Ts > Tm, p_sat, 0.0)
                 q_ev = 0.82 * p_sat * np.sqrt(material.molar_mass / (2.0 * math.pi * R_GAS * np.maximum(Ts, 300.0))) \
                     * material.latent_heat_vapor
+            q_ev = evaporation_coefficient * q_ev
             q_ev = q_ev / (1.0 + q_ev * lv_m_r / np.maximum(Ts, 300.0) ** 2 * dt / (c_surf * dx))   # damp the stiff term
             q = q - q_ev
             evap_power = 2.0 * float(q_ev.sum()) * dx * dx
