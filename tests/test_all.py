@@ -762,3 +762,21 @@ def test_pore_map_and_3d_models():
     assert iso.volume == pytest.approx(4 / 3 * math.pi * 6 ** 3, rel=0.03)
     assert ol.viz3d.isosurface(ball, 99.0, 1.0) is None
     assert len(ol.viz3d.pore_spheres(pb.pores, max_count=50).faces) == 50 * 80
+
+
+# --- vapour pressure -------------------------------------------------------------
+def test_vapor_pressure_reproduces_handbook_points_and_alloy_behaviour():
+    from openlpbf import vapor
+    assert np.allclose(vapor.element_pressure("Fe", [1728, 2346, 3132]), [1.0, 1e3, 1e5], rtol=1e-9)
+    assert np.allclose(vapor.element_pressure("Ti", [1982, 3064, 3558]), [1.0, 1e4, 1e5], rtol=1e-9)
+    assert vapor.element_latent_heat("Fe") == pytest.approx(6.35e6, rel=0.01)        # literature: about 6.1e6 to 6.3e6 J/kg
+    x = vapor.mole_fractions("316L")
+    assert sum(x.values()) == pytest.approx(1.0) and x["Fe"] > 0.6
+    # volatile minor elements make the alloy boil below its base element
+    assert vapor.boiling_temperature("316L") < 3132 and vapor.boiling_temperature("Ti-6Al-4V") < 3558
+    assert float(vapor.vapor_pressure("316L", vapor.boiling_temperature("316L"))) == pytest.approx(101325.0, rel=1e-6)
+    parts = vapor.partial_pressures("Ti-6Al-4V", 3300.0)
+    assert parts["Al"] > parts["Ti"] > parts["V"]                                    # aluminium dominates the vapour
+    assert float(vapor.recoil_pressure("316L", 3200.0)) == pytest.approx(0.54 * float(vapor.vapor_pressure("316L", 3200.0)))
+    mass, heat = vapor.evaporation("316L", np.array([2500.0, 3200.0]))
+    assert (np.diff(mass) > 0).all() and 5e6 < heat[1] / mass[1] < 7e6               # J per kg evaporated

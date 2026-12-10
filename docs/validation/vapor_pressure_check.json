@@ -1,0 +1,133 @@
+{
+  "316L": {
+    "model": {
+      "boiling_point_K": 3090.0,
+      "latent_heat_vapor_J_per_kg": 6100000.0,
+      "molar_mass": 0.0558,
+      "slope_LvM_over_R_K": 40938
+    },
+    "handbook": {
+      "Fe_boiling_point_100kPa_K": 3132,
+      "Fe_slope_10_to_100_kPa_K": 42649,
+      "Fe_latent_heat_from_slope_J_per_kg": 6350000.0,
+      "alloy_boiling_point_ideal_solution_K": 3017,
+      "vapour_composition_at_alloy_boiling_point": {
+        "Fe": 0.392,
+        "Cr": 0.257,
+        "Ni": 0.051,
+        "Mo": 0.0,
+        "Mn": 0.3
+      }
+    },
+    "ratio_model_over_reference": {
+      "2500 K": {
+        "vs_pure_Fe": 1.42,
+        "vs_alloy": 0.53
+      },
+      "3000 K": {
+        "vs_pure_Fe": 1.24,
+        "vs_alloy": 0.72
+      },
+      "3500 K": {
+        "vs_pure_Fe": 1.14,
+        "vs_alloy": 0.79
+      },
+      "4000 K": {
+        "vs_pure_Fe": 1.07,
+        "vs_alloy": 0.81
+      }
+    },
+    "temperature_where_recoil_equals_capillary_K": {
+      "model": 3142,
+      "alloy_reference": 3070,
+      "capillary_pressure_Pa": 68000
+    }
+  },
+  "Ti-6Al-4V": {
+    "model": {
+      "boiling_point_K": 3560.0,
+      "latent_heat_vapor_J_per_kg": 8900000.0,
+      "molar_mass": 0.0469,
+      "slope_LvM_over_R_K": 50203
+    },
+    "handbook": {
+      "Ti_boiling_point_100kPa_K": 3558,
+      "Ti_slope_10_to_100_kPa_K": 50814,
+      "Ti_latent_heat_from_slope_J_per_kg": 8830000.0,
+      "alloy_boiling_point_ideal_solution_K": 3297,
+      "vapour_composition_at_alloy_boiling_point": {
+        "Ti": 0.275,
+        "Al": 0.719,
+        "V": 0.006
+      }
+    },
+    "ratio_model_over_reference": {
+      "2500 K": {
+        "vs_pure_Ti": 1.12,
+        "vs_alloy": 0.1
+      },
+      "3000 K": {
+        "vs_pure_Ti": 1.04,
+        "vs_alloy": 0.23
+      },
+      "3500 K": {
+        "vs_pure_Ti": 1.01,
+        "vs_alloy": 0.39
+      },
+      "4000 K": {
+        "vs_pure_Ti": 0.99,
+        "vs_alloy": 0.52
+      }
+    },
+    "temperature_where_recoil_equals_capillary_K": {
+      "model": 3583,
+      "alloy_reference": 3323,
+      "capillary_pressure_Pa": 60000
+    }
+  },
+  "IN718": {
+    "model": {
+      "boiling_point_K": 3190.0,
+      "latent_heat_vapor_J_per_kg": 6400000.0,
+      "molar_mass": 0.0578,
+      "slope_LvM_over_R_K": 44491
+    },
+    "handbook": {
+      "Ni_boiling_point_100kPa_K": 3184,
+      "Ni_slope_10_to_100_kPa_K": 45362,
+      "Ni_latent_heat_from_slope_J_per_kg": 6430000.0,
+      "alloy_boiling_point_ideal_solution_K": 3098,
+      "vapour_composition_at_alloy_boiling_point": {
+        "Ni": 0.367,
+        "Cr": 0.429,
+        "Fe": 0.164,
+        "Mo": 0.0,
+        "Ti": 0.001,
+        "Al": 0.038
+      }
+    },
+    "ratio_model_over_reference": {
+      "2500 K": {
+        "vs_pure_Ni": 1.09,
+        "vs_alloy": 0.58
+      },
+      "3000 K": {
+        "vs_pure_Ni": 1.0,
+        "vs_alloy": 0.65
+      },
+      "3500 K": {
+        "vs_pure_Ni": 0.96,
+        "vs_alloy": 0.7
+      },
+      "4000 K": {
+        "vs_pure_Ni": 0.93,
+        "vs_alloy": 0.73
+      }
+    },
+    "temperature_where_recoil_equals_capillary_K": {
+      "model": 3261,
+      "alloy_reference": 3167,
+      "capillary_pressure_Pa": 74000
+    }
+  }
+}

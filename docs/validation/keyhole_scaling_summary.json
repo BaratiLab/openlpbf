@@ -1,0 +1,13 @@
+{
+  "runs": 30,
+  "largest_ke_without_cavity": 2.49,
+  "smallest_ke_with_cavity": 2.6,
+  "law_onset": 1.4,
+  "fitted_slope_of_model": 0.77,
+  "law_slope": 0.4,
+  "median_ratio_model_over_law_where_law_exceeds_half_radius": 1.06,
+  "ratio_range": [
+    0.22,
+    1.77
+  ]
+}

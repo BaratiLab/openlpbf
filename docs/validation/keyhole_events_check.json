@@ -1,0 +1,52 @@
+{
+  "rows": 70,
+  "keyhole_labelled": 34,
+  "labels_among_the_rest": {
+    "LOF": 19,
+    "desirable": 15,
+    "balling": 2
+  },
+  "keyhole_number": {
+    "auc": 0.54,
+    "threshold_6_unstable": {
+      "keyhole_rows_caught": 0.74,
+      "other_rows_cleared": 0.19,
+      "balanced_accuracy": 0.46
+    },
+    "threshold_1.4_onset": {
+      "keyhole_rows_caught": 1.0,
+      "other_rows_cleared": 0.03,
+      "balanced_accuracy": 0.51
+    },
+    "best_threshold_in_sample": {
+      "threshold": 14.793,
+      "balanced_accuracy": 0.58
+    }
+  },
+  "cavity_model": {
+    "auc_cavity_depth_over_beam": 0.57,
+    "mode_is_keyhole": {
+      "keyhole_rows_caught": 0.79,
+      "other_rows_cleared": 0.19,
+      "balanced_accuracy": 0.49
+    },
+    "any_cavity": {
+      "keyhole_rows_caught": 0.85,
+      "other_rows_cleared": 0.19,
+      "balanced_accuracy": 0.52
+    },
+    "best_threshold_in_sample_depth_over_beam": {
+      "threshold": 3.404,
+      "balanced_accuracy": 0.61
+    }
+  },
+  "measurement_itself": {
+    "rows_with_width": 39,
+    "keyhole_labelled_with_depth_over_width_above_0.5": 0.85,
+    "other_rows_with_depth_over_width_above_0.5": 0.15
+  },
+  "keyhole_number_medians": {
+    "keyhole_labelled": 12.7,
+    "others": 9.8
+  }
+}

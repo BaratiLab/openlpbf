@@ -51,6 +51,7 @@ produced it.
 | `machine` | EOS M290-class preset (nominal specifications) and a schematic chamber layout (assumed dimensions) | fast |
 | `machine3d` | 3D solids at EOS M 290 size; GLB/STL/OBJ/JSON export; interactive viewer | - |
 | `detailed` | Ray-traced absorption; 2D solved gas flow; melt-pool flow with Marangoni shear; melt pool with a vapour cavity | detailed |
+| `vapor` | Alloy vapour pressure, recoil pressure and evaporation from handbook element data | |
 | `pores`, `viz3d` | Part-level pore map; 3D meshes of results for export and the web viewer | fast |
 | `chamber`, `spatter` | Prescribed gas profile; empirical ejection, drag flight, landing map, flaw sites on the next layer | fast |
 | `powder3d` | 3D DEM blade spreading with rotation; statistical layer map over the plate | patch / fast |
@@ -482,6 +483,57 @@ figure `docs/validation/keyhole_parity.png`), median depth error:
   that mixes machines, beam sizes and powders.
 - No fluid flow, recoil force balance or surface tension; the cavity is
   single-valued in depth, so it cannot neck, collapse, trap pores or launch spatter.
+
+## Vapour pressure and keyhole onset: what was verified
+
+**Vapour pressure** (`scripts/verify_vapor_pressure.py`, figure
+`docs/validation/vapor_pressure_check.png`). The one-species formula first used
+by the solvers was compared with handbook data for the elements, and with each
+alloy as an ideal solution of them:
+
+| Alloy | Formula / pure base element at 3000 K | Formula / alloy at 3000 K | Boiling point: formula, base element, alloy |
+| --- | --- | --- | --- |
+| 316L | 1.24 (Fe) | 0.72 | 3090, 3132, 3017 K |
+| Ti-6Al-4V | 1.04 (Ti) | 0.23 | 3560, 3558, 3297 K |
+| IN718 | 1.00 (Ni) | 0.65 | 3190, 3184, 3098 K |
+
+- The formula reproduces the base elements within 25 % above 3000 K, but it
+  under-states the alloys, most of all Ti-6Al-4V, whose vapour is about 70 %
+  aluminium at the boiling point.
+- `openlpbf.vapor` now holds the handbook element data and gives alloy vapour
+  pressure, recoil pressure and evaporation; the flow solver uses it.
+- The ideal-solution alloy is itself an estimate: no activity coefficients and
+  no surface depletion of Mn or Al, so it is an upper bound on their share.
+- The cavity model still uses the single boiling point it was calibrated with.
+  Switching Ti-6Al-4V to the alloy value (3297 K) deepens its pool by 23 to
+  35 % in two test cases; for 316L the change is 3 to 10 %.
+
+**Keyhole onset against labelled tracks** (`scripts/verify_keyhole_events.py`,
+70 literature tracks, 34 labelled keyhole). Not verified:
+
+| Criterion | AUC | Keyhole rows caught | Other rows cleared |
+| --- | --- | --- | --- |
+| Keyhole number > 6 | 0.54 | 0.74 | 0.19 |
+| Cavity model says keyhole | 0.57 | 0.79 | 0.19 |
+| Measured depth / width > 0.5 (39 rows with width) | | 0.85 | 0.85 |
+
+Neither model separates the labels better than chance, while the measured
+aspect ratio does. The rows not labelled keyhole report much smaller beam
+diameters (median 39 um against 74 um), which gives them high keyhole numbers;
+beam-size definitions probably differ between source papers, so this
+compilation cannot settle the question. A single-source data set with a known
+beam is needed.
+
+**Cavity depth against the X-ray scaling law** (`scripts/verify_keyhole_scaling.py`,
+30 runs). Gan et al. (2021) give depth / radius = 0.4 (Ke - 1.4). The cavity
+model opens at Ke of about 2.5 instead of 1.4 and deepens with a slope of 0.77
+instead of 0.4; its depth is 0.2 to 1.8 times the law's (median 1.06). It
+matches on average and has the wrong shape: too shallow near onset, too deep
+at high Ke. Ke here uses an absorptivity of 0.30, which may not be the value
+used in that paper.
+
+**Not covered:** time-resolved keyhole events (fluctuation, collapse, pore
+formation). No model here can produce them, and no such data was used.
 
 ## Part-level pore map
 

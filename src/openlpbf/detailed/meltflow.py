@@ -11,7 +11,8 @@ incompressible Navier-Stokes equations in the liquid:
 * a thermocapillary (Marangoni) shear stress on the top surface,
   tau = (d gamma / dT) grad_s T;
 * a Gaussian surface heat flux from the laser and evaporative cooling
-  (Hertz-Knudsen with a Clausius-Clapeyron vapour pressure).
+  (Hertz-Knudsen, with the alloy's vapour pressure from handbook element data
+  as an ideal solution; see ``openlpbf.vapor``).
 
 The top surface is FLAT AND FIXED. Recoil pressure is computed but does not
 deform the surface, so there is no vapour depression, no keyhole and no
@@ -32,6 +33,7 @@ import numpy as np
 from scipy import sparse
 from scipy.sparse.linalg import cg
 
+from .. import vapor
 from ..materials import Material
 from ..meltpool.analytical import MeltPool, eagar_tsai
 from ..meltpool.numerical import MUSHY, _tables
@@ -125,6 +127,7 @@ def melt_pool_flow(material: Material, power: float, speed: float, beam_diameter
     u, v, w = np.zeros((nx + 1, ny, nz)), np.zeros((nx, ny + 1, nz)), np.zeros((nx, ny, nz + 1))
     phi = np.zeros((nx, ny, nz))
     lv_m_r = material.latent_heat_vapor * material.molar_mass / R_GAS
+    alloy_vapor = material.name in vapor.COMPOSITION      # handbook element data, ideal solution; else one-species formula
     c_surf = float(np.interp(Tm + 200.0, T_tab, C_tab))
     travel_needed = 3.0 * len_e + 10.0 * sigma
     max_travel = max_travel or 8.0 * travel_needed
@@ -217,10 +220,14 @@ def melt_pool_flow(material: Material, power: float, speed: float, beam_diameter
         q = q0 * np.exp(-((x[:, None] - frac * dx) ** 2 + y[None, :] ** 2) / (2.0 * sigma ** 2))
         if evaporation:
             Ts = T[:, :, 0]
-            p_sat = P_ATM * np.exp(np.minimum(lv_m_r * (1.0 / material.boiling_point - 1.0 / np.maximum(Ts, 300.0)), 50.0))
-            p_sat = np.where(Ts > Tm, p_sat, 0.0)
-            q_ev = 0.82 * p_sat * np.sqrt(material.molar_mass / (2.0 * math.pi * R_GAS * np.maximum(Ts, 300.0))) \
-                * material.latent_heat_vapor
+            if alloy_vapor:
+                p_sat = np.where(Ts > Tm, vapor.vapor_pressure(material.name, Ts), 0.0)
+                q_ev = np.where(Ts > Tm, vapor.evaporation(material.name, Ts)[1], 0.0)
+            else:
+                p_sat = P_ATM * np.exp(np.minimum(lv_m_r * (1.0 / material.boiling_point - 1.0 / np.maximum(Ts, 300.0)), 50.0))
+                p_sat = np.where(Ts > Tm, p_sat, 0.0)
+                q_ev = 0.82 * p_sat * np.sqrt(material.molar_mass / (2.0 * math.pi * R_GAS * np.maximum(Ts, 300.0))) \
+                    * material.latent_heat_vapor
             q_ev = q_ev / (1.0 + q_ev * lv_m_r / np.maximum(Ts, 300.0) ** 2 * dt / (c_surf * dx))   # damp the stiff term
             q = q - q_ev
             evap_power = 2.0 * float(q_ev.sum()) * dx * dx
