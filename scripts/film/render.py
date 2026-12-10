@@ -117,7 +117,7 @@ Tm = ol.get_material("316L").melting_point
 dx = flow.dx; nx, ny, nz = flow.T.shape
 xs, ys, zs = flow.x * 1e6, (np.arange(ny) + 0.5) * dx * 1e6, (np.arange(nz) + 0.5) * dx * 1e6
 uc, vc, wc = 0.5 * (flow.u[1:] + flow.u[:-1]), 0.5 * (flow.v[:, 1:] + flow.v[:, :-1]), 0.5 * (flow.w[:, :, 1:] + flow.w[:, :, :-1])
-fig = new_fig("3  Melt pool: heat and fluid flow with Marangoni convection",
+fig = new_fig("4  Melt pool: heat and fluid flow with Marangoni convection",
               f"316L, 120 W, 0.6 m/s. Tracers follow the computed liquid velocity (up to {flow.max_speed:.1f} m/s). Dashed: melt boundary with conduction only. "
               "Flat surface: no vapour depression is modelled.")
 axa = fig.add_axes([0.07, 0.53, 0.80, 0.30]); axb = fig.add_axes([0.07, 0.15, 0.80, 0.30])
@@ -170,7 +170,7 @@ run("04_meltpool", 9, fig, up)
 p316 = pm["316L"]
 REG = ("lack_of_fusion", "desirable", "keyhole", "balling"); cols = ["#3f6fb5", "#3fa36b", "#d9534f", "#a678c8"]
 code = np.vectorize(REG.index)(p316.regime).astype(float)
-fig = new_fig("4  Process map from the fast melt-pool tier",
+fig = new_fig("6  Process map from the fast melt-pool tier",
               "316L, 100 µm beam, 100 µm hatch, 40 µm layer. Lack-of-fusion boundary: Tang et al. criterion. Keyhole boundary (keyhole number > 6) is not validated.")
 ax = fig.add_axes([0.10, 0.16, 0.62, 0.68])
 img = ax.pcolormesh(p316.speeds, p316.powers, np.ma.masked_all(code.shape), cmap=ListedColormap(cols), vmin=-0.5, vmax=3.5, shading="nearest")
@@ -189,7 +189,7 @@ run("05_map", 6, fig, up)
 # ---------------------------------------------------------------- 06 part scale
 th, d, nodes = pickle.load(open("/tmp/movie/part.pkl", "rb"))
 ci = th.cell_interlayer; sl = ci[:, ci.shape[1] // 2, :]
-fig = new_fig("5  Part scale: heat build-up and distortion",
+fig = new_fig("7  Part scale: heat build-up and distortion",
               "Left: layer-lumped thermal history; a thin pin on a base runs hotter between layers. Right: inherent-strain distortion of a cantilever, "
               "then release from the plate (×20). The inherent strain is an assumed, uncalibrated value.")
 ax1 = fig.add_axes([0.06, 0.16, 0.30, 0.68]); ax2 = fig.add_axes([0.46, 0.34, 0.50, 0.36])
@@ -220,7 +220,7 @@ run("06_part", 8, fig, up)
 # ---------------------------------------------------------------- 07 gas + spatter
 gas, ej, rec, land = pickle.load(open("/tmp/movie/spatter.pkl", "rb"))
 rec = [r for r in rec if r[0] <= 0.5]
-fig = new_fig("6  Shielding gas and spatter",
+fig = new_fig("9  Shielding gas and spatter",
               "Solved 2D gas flow across the chamber (laminar stand-in for a turbulent flow) carrying spatter launched from a scan at the plate centre. "
               "Ejection rate, size and angle are assumed values, not calibrated.")
 ax = fig.add_axes([0.07, 0.16, 0.80, 0.68])

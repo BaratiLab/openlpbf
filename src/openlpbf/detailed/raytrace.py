@@ -48,8 +48,12 @@ def _gaussian_rays(n_rays, beam_diameter, rng):
 
 def absorb_in_cavity(depth: float, radius: float, beam_diameter: float, absorptivity: float = 0.3,
                      fresnel: tuple[float, float] | None = None, n_rays: int = 20000, max_hits: int = 200,
-                     seed: int = 0) -> AbsorptionResult:
-    """Absorption of a vertical Gaussian beam centred on a conical cavity of given depth and mouth radius."""
+                     seed: int = 0, paths: list | None = None, n_paths: int = 40) -> AbsorptionResult:
+    """Absorption of a vertical Gaussian beam centred on a conical cavity of given depth and mouth radius.
+
+    Pass a list as ``paths`` to receive, for the first ``n_paths`` rays, the points each ray visits
+    (start, every hit, and a point along its escape direction) and its remaining power after each hit.
+    """
     if depth < 0 or radius <= 0 or beam_diameter <= 0:
         raise ValueError("depth >= 0, radius > 0 and beam_diameter > 0 are required")
     rng = np.random.default_rng(seed)
@@ -60,6 +64,8 @@ def absorb_in_cavity(depth: float, radius: float, beam_diameter: float, absorpti
     absorbed_wall, absorbed_flat, hits = np.zeros(n_rays), np.zeros(n_rays), np.zeros(n_rays)
     s = depth / radius                                    # cone: z = -depth + s * r for r <= radius
     alive = np.ones(n_rays, bool)
+    track = [[pos[r].copy()] for r in range(min(n_paths, n_rays))] if paths is not None else None
+    track_power = [[1.0] for _ in track] if track is not None else None
     for _ in range(max_hits):
         i = np.nonzero(alive)[0]
         if i.size == 0:
@@ -89,6 +95,10 @@ def absorb_in_cavity(depth: float, radius: float, beam_diameter: float, absorpti
                 t_cone = np.where(good & (t < t_cone), t, t_cone)
         t = np.minimum(t_flat, t_cone)
         escaped = ~np.isfinite(t)
+        if track is not None:
+            for r in i[escaped]:
+                if r < len(track):
+                    track[r].append(pos[r] + direction[r] * 3.0 * max(radius, depth)); track_power[r].append(float(power[r]))
         alive[i[escaped]] = False
         j = ~escaped
         if not j.any():
@@ -109,7 +119,13 @@ def absorb_in_cavity(depth: float, radius: float, beam_diameter: float, absorpti
         hits[ii] += 1
         direction[ii] = d[j] + 2.0 * cos_i[:, None] * normal
         pos[ii] = q
+        if track is not None:
+            for r, pt in zip(ii, q):
+                if r < len(track):
+                    track[r].append(pt.copy()); track_power[r].append(float(power[r]))
         alive[ii[power[ii] < 1e-6]] = False
+    if paths is not None:
+        paths.extend((np.array(a_), np.array(b_)) for a_, b_ in zip(track, track_power))
     total = absorbed_wall.sum() + absorbed_flat.sum()
     return AbsorptionResult(float(total / n_rays), float(hits.mean()),
                             {"cavity_wall": float(absorbed_wall.sum() / n_rays),
