@@ -797,8 +797,12 @@ What this does not establish:
    dimensions: 38 % land on the plate, 4.1 % back on the part, median travel 170 mm, 3.0 % land at least partly
    liquid (73 % of those above 100 um).
 
-`scripts/film/machine_meltpool_spatter.py` renders it with the machine model and a live melt-pool inset
-(`docs/media/openlpbf_machine_meltpool_spatter.mp4`). The efficiency, size, speed and angle distributions, the
+`scripts/film/machine_meltpool_spatter.py` draws the spatter over a path-traced frame of the machine model
+(`scripts/render/chamber_backdrop.py`, same camera) after that model's fly-in, with three windows: the melt pool,
+the landing sites coloured by state (solid, partly solid, molten), and a side view of how high the particles fly
+(`docs/media/openlpbf_machine_meltpool_spatter.mp4`). At landing 97.0 % are solid, 1.5 % partly solid and 1.6 %
+molten; half of the particles peak below 3 mm, 95 % below 20 mm, and the highest reaches 60 mm, so nearly all stay
+inside the fast gas layer over the plate. The efficiency, size, speed and angle distributions, the
 3 m/s gas layer and the agglomerate drag are carried over from the nickel-alloy calibration above and are not
 validated for 316L. The pool length includes the long shallow trough behind the beam, and the equation's fitted
 range is not published, so the spatter volume may be an extrapolation.
