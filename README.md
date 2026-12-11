@@ -786,6 +786,23 @@ What this does not establish:
 `examples/spatter_m290_3d.py` runs the calibrated layer and `scripts/film/spatter_m290_3d.py` renders it in 3D
 (`docs/media/openlpbf_spatter_chamber_3d.mp4`).
 
+### Machine, melt pool and spatter in one chain
+
+`examples/machine_meltpool_spatter.py` links three scales for 316L at 300 W and 1.0 m/s:
+
+1. the moving free-surface solver gives the pool (831 x 160 x 88 um) and its liquid surface temperature (2,240 +/- 440 K);
+2. the symbolic-regression equation turns the pool size into a spatter volume (5.4 x 10^5 um^3), which at the
+   calibrated efficiency is 16,800 particles per metre of track, ejected at the pool's surface temperature;
+3. one 20 x 20 mm layer (67,900 particles) flies through the gas flow of a chamber with the machine model's
+   dimensions: 38 % land on the plate, 4.1 % back on the part, median travel 170 mm, 3.0 % land at least partly
+   liquid (73 % of those above 100 um).
+
+`scripts/film/machine_meltpool_spatter.py` renders it with the machine model and a live melt-pool inset
+(`docs/media/openlpbf_machine_meltpool_spatter.mp4`). The efficiency, size, speed and angle distributions, the
+3 m/s gas layer and the agglomerate drag are carried over from the nickel-alloy calibration above and are not
+validated for 316L. The pool length includes the long shallow trough behind the beam, and the equation's fitted
+range is not published, so the spatter volume may be an extrapolation.
+
 ## Melt pool with a moving free surface (recoil-driven)
 
 `melt_pool_free_flow` (tier `detailed/dynamic-free-surface-flow`, compiled C core, needs a C compiler) is the first
