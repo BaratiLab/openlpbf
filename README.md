@@ -579,6 +579,24 @@ about 90 um at 300 W). The mismatch is structural, not a matter of
 coefficients: the flat surface lets peak temperature follow the absorbed flux,
 where a real vapour depression holds the surface near boiling.
 
+### Evaporation coefficient 0.05
+
+The paper's FLOW-3D fit used an accommodation coefficient of 0.05, outside the 0.5 to 1.22 scanned above. At 0.05
+(316L, 1.0 m/s, 150 / 300 / 450 W, per-hit absorptivity 0.30) the peak surface temperature moves further from the
+measured 3300 to 3700 K, not closer:
+
+| Model | Coefficient 1 | Coefficient 0.05 |
+|---|---|---|
+| Flat-surface flow solver | 3710 / 4650 / 5330 K | 3970 / 5420 / 6310 K |
+| Deforming surface, evaporation and recoil both scaled | 3800 / 5000-5270 / 5680 K | 3620 / 6530 / 7940 K |
+| Deforming surface, evaporation only scaled | | 6300 / 7340 / 7890 K |
+
+With both scaled, the deforming-surface melt depths are 30 / 91 / 156 um against 31 / 78.9 / 155 um measured, and
+widths 104 / 120 / 138 um against 105 / 161 / 181 um. That is three conditions on one grid (60,000 cells), not a
+validation, and the 450 W run evaporates 59 % of the absorbed power (106 % with evaporation only scaled, which is
+not a steady state). `melt_pool_free_surface` gained `recoil_coefficient` (default 1) for this test.
+Results: `docs/validation/myers2023_accommodation_0.05.json`.
+
 ## Track cross-sections of Myers et al. (2023)
 
 The paper's supplementary Table S4 gives the measured cross-section of each 316L bare-plate track (mean of six

@@ -77,13 +77,16 @@ class FreeSurfaceResult:
 def melt_pool_free_surface(material: Material, power: float, speed: float, beam_diameter: float,
                            absorptivity: float = 0.30, preheat: float = 293.0, marangoni: bool = True,
                            multiple_reflections: bool = True, displacement_flow: bool = True,
-                           evaporation_coefficient: float = 1.0, relax: float = 0.3, dx: float | None = None,
+                           evaporation_coefficient: float = 1.0, recoil_coefficient: float = 1.0, relax: float = 0.3, dx: float | None = None,
                            max_cells: int = 80_000, max_travel: float | None = None, n_rays: int = 2500,
                            verbose: bool = False) -> FreeSurfaceResult:
     """Quasi-steady single track with flow and a recoil-pressure depression.
 
     ``absorptivity`` is the fraction absorbed at each hit of the beam on the
     liquid. Needs an alloy with handbook vapour data (``openlpbf.vapor``).
+    ``evaporation_coefficient`` scales the evaporative heat loss and
+    ``recoil_coefficient`` the recoil pressure (both 1 by default; codes that
+    use one accommodation coefficient scale both together).
     """
     _positive(power=power, speed=speed, beam_diameter=beam_diameter)
     if material.name not in vapor.COMPOSITION:
@@ -156,7 +159,7 @@ def melt_pool_free_surface(material: Material, power: float, speed: float, beam_
         if not wet.any():
             target = np.zeros_like(h)
         else:
-            p = np.where(wet, 0.54 * vapor.vapor_pressure(material.name, np.maximum(Ts, 1000.0)), 0.0)
+            p = np.where(wet, recoil_coefficient * 0.54 * vapor.vapor_pressure(material.name, np.maximum(Ts, 1000.0)), 0.0)
             p_recoil_max = float(p.max())
             idx = -np.ones((nx, ny), dtype=np.int64)
             idx[wet] = np.arange(int(wet.sum()))
