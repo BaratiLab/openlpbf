@@ -9,7 +9,15 @@ throws it nearly vertically (Int. J. Extrem. Manuf. 6, 2024).
 
 Flight is a point particle with gravity and sphere drag (Schiller-Naumann) in
 the gas velocity field. Not modelled: entrainment of cold powder by the vapour
-jet, the plume, particle cooling, collisions, bouncing, and denudation.
+jet, the plume, collisions, bouncing, and denudation.
+
+Two optional refinements:
+
+* the amount of spatter can come from the symbolic-regression equation of
+  Ajenifujah and Barati Farimani (arXiv:2501.08922, Table 5) instead of the
+  assumed rates: ``spatter_volume_sr`` and ``SpatterModel.from_symbolic_regression``;
+* each particle can carry a temperature that falls in flight by convection to
+  the gas and radiation, as a lumped capacitance (``transport(..., material=...)``).
 """
 from __future__ import annotations
 from dataclasses import dataclass
@@ -39,6 +47,26 @@ class SpatterModel:
     elevation_std_deg: float = 15.0
     azimuth_std_deg: float = 30.0       # spread about the backward direction
     source: str = "assumed orders of magnitude; not calibrated to imaging data"
+    temperature_mean: float | None = None    # K at ejection; None leaves particles without a temperature
+    temperature_std: float = 150.0
+
+    @classmethod
+    def from_symbolic_regression(cls, pool, efficiency: float = 0.2, **changes) -> "SpatterModel":
+        """Ejection rate from the symbolic-regression spatter volume of a melt pool (anything with length, width, depth).
+
+        The equation gives the volume of melt flagged as spatter at any instant. Here it is taken to be renewed once per
+        pool length of travel, and ``efficiency`` is the fraction of it that actually leaves as particles. Both are
+        assumptions of this package, not results of the paper; the rate is proportional to ``efficiency``.
+        """
+        if not 0.0 < efficiency <= 1.0:
+            raise ValueError(f"efficiency must be in (0, 1], got {efficiency!r}")
+        base = cls(**changes)
+        mean_volume = math.pi / 6.0 * base.diameter_median ** 3 * math.exp(4.5 * base.diameter_sigma ** 2)
+        rate = efficiency * spatter_volume_sr(pool.length, pool.width, pool.depth) / (pool.length * mean_volume)
+        changes.update(rate_conduction=rate, rate_keyhole=rate,
+                       source=f"rate from symbolic regression (arXiv:2501.08922, Table 5) with assumed efficiency {efficiency:g}; "
+                              "size, speed and angle distributions assumed")
+        return cls(**changes)
 
     def rate(self, keyhole_number: float) -> float:
         """Ejection rate per metre of track, rising linearly between the two keyhole numbers."""
@@ -50,11 +78,29 @@ class SpatterModel:
         return self.elevation_conduction_deg + w * (self.elevation_keyhole_deg - self.elevation_conduction_deg)
 
 
+def spatter_volume_sr(length: float, width: float, depth: float) -> float:
+    """Volume of melt flagged as spatter (m^3) from melt-pool length, width and depth (m).
+
+    Degree-3 polynomial of Ajenifujah and Barati Farimani, arXiv:2501.08922, Table 5 (R^2 0.80 on its training set, 0.71
+    on its test set), fitted to 281 simulated 316L bare-plate tracks. The paper does not print units: micrometres and
+    cubic micrometres are inferred here from its depth, area and volume equations, which give sensible values in those
+    units. The fitted range of the inputs is not stated either, so nothing warns when a pool lies outside it. Negative
+    values are returned as zero.
+    """
+    L, W, D = length * 1e6, width * 1e6, depth * 1e6
+    v = (-73673.5843 + 60.4532 * L + 1719.4559 * W + 424.9562 * D + 1.6502 * L * L - 23.3099 * L * W + 14.7747 * L * D
+         + 48.4069 * W * W - 77.2674 * W * D + 24.4086 * D * D - 0.0070 * L ** 3 + 0.0752 * L * L * W - 0.0317 * L * L * D
+         - 0.1816 * L * W * W + 0.1530 * L * W * D + 0.0400 * L * D * D + 0.0515 * W ** 3 + 0.0234 * W * W * D
+         - 0.0140 * W * D * D - 0.0023 * D ** 3)
+    return max(v, 0.0) * 1e-18
+
+
 @dataclass
 class Ejecta:
     position: np.ndarray     # (n, 3) launch points, m
     velocity: np.ndarray     # (n, 3) m/s
     diameter: np.ndarray     # (n,) m
+    temperature: np.ndarray | None = None    # (n,) K at ejection
 
     def __len__(self):
         return len(self.diameter)
@@ -77,7 +123,8 @@ def eject(model: SpatterModel, starts, ends, keyhole_number: float, rng: np.rand
     d = np.clip(model.diameter_median * np.exp(model.diameter_sigma * rng.standard_normal(n)), *model.diameter_range)
     vel = np.column_stack([speed * np.cos(elevation) * np.cos(azimuth), speed * np.cos(elevation) * np.sin(azimuth),
                            speed * np.sin(elevation)])
-    return Ejecta(np.column_stack([xy, np.zeros(n)]), vel, d)
+    temp = None if model.temperature_mean is None else np.maximum(rng.normal(model.temperature_mean, model.temperature_std, n), 400.0)
+    return Ejecta(np.column_stack([xy, np.zeros(n)]), vel, d, temp)
 
 
 def drag_coefficient(reynolds: np.ndarray) -> np.ndarray:
@@ -95,6 +142,9 @@ class Landing:
     on_plate: np.ndarray     # bool: landed inside the plate bounds
     max_height: np.ndarray   # m
     tier: str = TIER
+    temperature: np.ndarray | None = None      # K when the particle met the plate plane (last value if still airborne)
+    solid_fraction: np.ndarray | None = None   # 0 liquid, 1 fully solid, at that moment
+    biot_max: float | None = None              # largest Biot number met; the lumped model needs it well below 0.1
 
     def map(self, bounds, cell: float = 1e-3, weight: str = "count") -> np.ndarray:
         """Histogram of landings over ``bounds`` = (xmin, xmax, ymin, ymax); weight 'count' or 'volume' (m^3)."""
@@ -107,14 +157,26 @@ class Landing:
         return h
 
 
+STEFAN_BOLTZMANN = 5.670374e-8
+
+
 def transport(ejecta: Ejecta, flow, particle_density: float, gas: Gas | None = None, plate_bounds=None,
-              dt: float = 1e-4, t_max: float = 3.0, record: list | None = None, record_every: int = 10) -> Landing:
+              dt: float = 1e-4, t_max: float = 3.0, record: list | None = None, record_every: int = 10,
+              material=None, emissivity: float = 0.4, gas_temperature: float = 300.0,
+              wall_temperature: float = 300.0) -> Landing:
     """Fly particles until they meet the plate plane.
 
     ``flow`` is anything with ``velocity(points) -> (n, 3)`` (a ``GasProfile``
     or a solved flow field). Each step holds the drag relaxation time fixed
     and integrates the velocity exactly, so small particles stay stable.
     Pass a list as ``record`` to collect (time, positions, airborne) snapshots.
+
+    With ``material`` and ejecta that carry a temperature, each particle also cools as a lumped capacitance:
+    convection with the Ranz-Marshall Nusselt number 2 + 0.6 Re^0.5 Pr^(1/3) at the particle's speed relative to the gas,
+    plus grey-body radiation to walls at ``wall_temperature``; the latent heat is released at the melting point. Gas
+    properties are held at their room-temperature values, ``emissivity`` is assumed, and the hot plume above the melt
+    pool is not modelled, so cooling in the first millimetres is overestimated. Snapshots then carry the temperatures
+    as a fourth item.
     """
     gas = gas or getattr(flow, "gas", None)
     if gas is None:
@@ -127,16 +189,35 @@ def transport(ejecta: Ejecta, flow, particle_density: float, gas: Gas | None = N
     z_max = pos[:, 2].copy()
     alive = np.ones(n, bool)
     g = np.array([0.0, 0.0, -G])
+    thermal = material is not None and ejecta.temperature is not None
+    if thermal:
+        cp, lat, tm, k_metal = material.near_melting().specific_heat, material.latent_heat, material.melting_point, material.near_melting().conductivity
+        prandtl = gas.specific_heat * gas.viscosity / gas.conductivity
+        T = np.asarray(ejecta.temperature, float).copy()
+        h = np.where(T > tm, cp * (T - tm) + lat, cp * (T - tm))      # J/kg: liquid above lat, solid below 0, between at tm
+        biot = 0.0
     t, step = 0.0, 0
     while alive.any() and t < t_max:
         if record is not None and step % record_every == 0:
-            record.append((t, pos.copy(), alive.copy()))
+            record.append((t, pos.copy(), alive.copy(), T.copy()) if thermal else (t, pos.copy(), alive.copy()))
         step += 1
         i = np.nonzero(alive)[0]
         rel = flow.velocity(pos[i]) - vel[i]
         rel_speed = np.linalg.norm(rel, axis=1)
         re = gas.density * rel_speed * d[i] / gas.viscosity
         tau = 4.0 * particle_density * d[i] / (3.0 * gas.density * drag_coefficient(re) * np.maximum(rel_speed, 1e-12))
+        if thermal:
+            hc = (2.0 + 0.6 * np.sqrt(re) * prandtl ** (1.0 / 3.0)) * gas.conductivity / d[i]
+            Ti = T[i]
+            q = hc * (Ti - gas_temperature) + emissivity * STEFAN_BOLTZMANN * (Ti ** 4 - wall_temperature ** 4)     # W/m^2
+            slope = hc + 4.0 * emissivity * STEFAN_BOLTZMANN * Ti ** 3
+            rate = 6.0 / (particle_density * d[i])                                                               # area / mass
+            single = (h[i] >= lat) | (h[i] <= 0.0)
+            dh = np.where(single, -rate * q * dt / (1.0 + rate * slope * dt / cp), -rate * q * dt)
+            hn = h[i] + dh
+            h[i] = hn
+            T[i] = np.where(hn >= lat, tm + (hn - lat) / cp, np.where(hn <= 0.0, tm + hn / cp, tm))
+            biot = max(biot, float((hc * d[i] / 6.0 / k_metal).max()))
         x = dt / tau
         a = -np.expm1(-x)                                             # 1 - exp(-dt/tau), accurate for large tau
         b = np.where(x < 1e-4, 0.5 * x * x * (1.0 - x / 3.0), x - a) * tau   # dt - tau * a
@@ -158,6 +239,9 @@ def transport(ejecta: Ejecta, flow, particle_density: float, gas: Gas | None = N
     else:
         x0, x1, y0, y1 = plate_bounds
         on_plate = landed & (land[:, 0] >= x0) & (land[:, 0] <= x1) & (land[:, 1] >= y0) & (land[:, 1] <= y1)
+    if thermal:
+        return Landing(land, d.copy(), t_land, landed, on_plate, z_max, temperature=T,
+                       solid_fraction=np.clip(1.0 - h / lat, 0.0, 1.0), biot_max=biot)
     return Landing(land, d.copy(), t_land, landed, on_plate, z_max)
 
 

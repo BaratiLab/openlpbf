@@ -710,6 +710,42 @@ improve agreement with measurements**:
   absorption, beam rays that follow the walls, and a rim for displaced liquid.
 - Single-valued surface: no necking, collapse, pores or spatter.
 
+## Spatter: amount from symbolic regression, flight in solved gas flow, cooling in flight
+
+Three pieces combine in `examples/spatter_thermal.py`:
+
+- **How much.** `spatter_volume_sr(length, width, depth)` is the degree-3 symbolic-regression equation of Ajenifujah
+  and Barati Farimani (arXiv:2501.08922, Table 5; R^2 0.80 training, 0.71 test, 281 simulated 316L tracks) for the
+  volume of melt flagged as spatter. `SpatterModel.from_symbolic_regression(pool, efficiency=0.2)` turns it into an
+  ejection rate by assuming that volume is renewed once per pool length of travel and that a fraction `efficiency`
+  of it leaves as particles.
+- **Where.** `transport` flies each particle through the solved argon flow of `solve_chamber` with gravity and drag.
+- **How hot.** With `material=...`, `transport` cools each particle as a lumped capacitance: Ranz-Marshall
+  convection to the gas, grey-body radiation, latent heat released at the melting point. `Landing.temperature` and
+  `Landing.solid_fraction` give the state at landing.
+
+One 20 x 20 mm layer of 316L at 300 W and 1.0 m/s (4 m of track, 2 m/s argon):
+
+| Quantity | Value |
+|---|---|
+| Spatter volume from the equation | 7.6 x 10^5 um^3 (pool 586 x 142 x 118 um, fast tier) |
+| Ejection rate at efficiency 0.2 | 742 particles per metre of track, 3,038 in the layer |
+| Landing on the plate / back on the part | 30 % / 0.5 % |
+| Landing temperature | median 323 K; 90 % below 734 K |
+| Landing at least partly liquid | 0.7 %, all larger than 80 um |
+| Median flight time and distance | 0.24 to 0.36 s, 130 to 240 mm |
+| Largest Biot number | 1.1 x 10^-3 (the lumped model needs well below 0.1) |
+
+The cooling step agrees with the analytic exponential for a still gas within 2 %.
+
+What is assumed, and so what the numbers depend on: the efficiency (the rate is proportional to it); the particle
+size, speed and angle distributions; the ejection temperature (3,000 +/- 300 K here); emissivity 0.4; gas
+properties at room temperature. Three points about the equation itself: the paper prints no units (micrometres
+are inferred from its other equations), does not state the fitted range, and its other spatter equation (in
+log-transformed dimensions) is printed with a constant that cannot be right, so it is not used. Not modelled: the
+hot plume, powder picked up by the vapour jet, bouncing, chamber walls and ceiling (some paths rise past the
+450 mm ceiling). Nothing here has been compared with spatter imaging.
+
 ## Melt pool with a moving free surface (recoil-driven)
 
 `melt_pool_free_flow` (tier `detailed/dynamic-free-surface-flow`, compiled C core, needs a C compiler) is the first

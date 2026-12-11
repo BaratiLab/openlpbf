@@ -833,3 +833,47 @@ def test_free_flow_solver_depression_and_temperature():
     assert (hi.cell_type[:, :, 0] == 2).all() and hi.surface.shape == hi.surface_temperature.shape
     with pytest.raises(ValueError):
         freeflow.melt_pool_free_flow(ol.get_material("316L"), 150.0, 1.0, 100e-6, absorptivity=1.5)
+
+
+def test_spatter_symbolic_regression_amount():
+    from openlpbf import spatter as sp
+    from openlpbf.meltpool.keyhole import melt_pool
+    assert sp.spatter_volume_sr(400e-6, 150e-6, 80e-6) == pytest.approx(2.54e-13, rel=0.01)      # 2.54e5 um^3 from the published equation
+    assert sp.spatter_volume_sr(1e-6, 1e-6, 1e-6) == 0.0                                        # negative values are returned as zero
+    m = ol.get_material("316L")
+    small, big = melt_pool(m, 150.0, 1.0, 100e-6), melt_pool(m, 300.0, 0.4, 100e-6)
+    a, b = sp.SpatterModel.from_symbolic_regression(small), sp.SpatterModel.from_symbolic_regression(big)
+    assert b.rate(0.0) > a.rate(0.0) > 0.0 and a.rate(0.0) == a.rate(10.0)
+    assert sp.SpatterModel.from_symbolic_regression(big, efficiency=0.4).rate(0.0) == pytest.approx(2.0 * b.rate(0.0))
+    assert "2501.08922" in b.source
+    with pytest.raises(ValueError):
+        sp.SpatterModel.from_symbolic_regression(big, efficiency=0.0)
+
+
+def test_spatter_lumped_capacitance_cooling():
+    from openlpbf import spatter as sp
+    from openlpbf.chamber import GASES
+
+    class Still:
+        gas = GASES["argon"]
+
+        def velocity(self, p):
+            return np.zeros((len(p), 3))
+    m = ol.get_material("316L")
+    rho, cp = m.near_melting().density, m.near_melting().specific_heat
+    d = 30e-6
+    ej = sp.Ejecta(np.array([[0.0, 0.0, 1.0]]), np.zeros((1, 3)), np.array([d]), np.array([1500.0]))
+    rec = []
+    out = sp.transport(ej, Still(), rho, material=m, emissivity=0.0, t_max=6e-3, dt=1e-5, record=rec, record_every=1)
+    tau = rho * cp * d * d / (12.0 * GASES["argon"].conductivity)            # conduction limit, Nusselt number 2
+    t = np.array([r[0] for r in rec]); T = np.array([r[3][0] for r in rec])
+    exact = 300.0 + 1200.0 * np.exp(-5e-3 / tau)
+    assert np.interp(5e-3, t, T) == pytest.approx(exact, rel=0.02) and np.interp(5e-3, t, T) < exact   # motion only adds cooling
+    assert out.biot_max < 0.01
+    # a liquid particle releases its latent heat at the melting point; large particles land hotter than small ones
+    ej = sp.Ejecta(np.array([[0.0, 0.0, 0.05]] * 2), np.zeros((2, 3)), np.array([20e-6, 200e-6]), np.array([3000.0, 3000.0]))
+    out = sp.transport(ej, Still(), rho, material=m)
+    assert out.landed.all() and out.temperature[1] > out.temperature[0] >= 299.0
+    assert out.solid_fraction[0] == 1.0 and 0.0 <= out.solid_fraction[1] <= 1.0
+    plain = sp.transport(sp.Ejecta(ej.position, ej.velocity, ej.diameter), Still(), rho)
+    assert plain.temperature is None and np.allclose(plain.flight_time, out.flight_time)

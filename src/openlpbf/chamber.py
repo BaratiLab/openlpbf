@@ -16,9 +16,11 @@ class Gas:
     name: str
     density: float        # kg/m^3 at about 300 K and 1 atm
     viscosity: float      # Pa s
+    conductivity: float = 0.0177     # W/(m K) at about 300 K
+    specific_heat: float = 520.0     # J/(kg K)
 
 
-GASES = {"argon": Gas("argon", 1.62, 2.27e-5), "nitrogen": Gas("nitrogen", 1.14, 1.78e-5)}
+GASES = {"argon": Gas("argon", 1.62, 2.27e-5), "nitrogen": Gas("nitrogen", 1.14, 1.78e-5, 0.026, 1040.0)}
 
 
 @dataclass(frozen=True)
