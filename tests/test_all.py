@@ -780,3 +780,22 @@ def test_vapor_pressure_reproduces_handbook_points_and_alloy_behaviour():
     assert float(vapor.recoil_pressure("316L", 3200.0)) == pytest.approx(0.54 * float(vapor.vapor_pressure("316L", 3200.0)))
     mass, heat = vapor.evaporation("316L", np.array([2500.0, 3200.0]))
     assert (np.diff(mass) > 0).all() and 5e6 < heat[1] / mass[1] < 7e6               # J per kg evaporated
+
+
+# --- deforming-surface melt pool ---------------------------------------------------
+def test_free_surface_solver_depression_grows_with_power():
+    import dataclasses
+    from openlpbf.detailed import melt_pool_free_surface
+    m = ol.get_material("316L")
+    low = melt_pool_free_surface(m, 40.0, 1.0, 100e-6, max_cells=20_000)
+    mid = melt_pool_free_surface(m, 150.0, 1.0, 100e-6, max_cells=20_000)
+    high = melt_pool_free_surface(m, 450.0, 0.6, 100e-6, max_cells=20_000)
+    assert low.depression_depth < 2e-6 and not low.empty.any() and low.absorptivity == pytest.approx(0.30)
+    assert low.depression_depth < mid.depression_depth < high.depression_depth
+    assert high.tier == "detailed/recoil-depression-flow" and high.absorptivity > 0.30      # reflections in the depression
+    assert high.depression_depth < high.pool.depth                                           # the surface stays inside the pool
+    assert high.pool.depth > mid.pool.depth > low.pool.depth
+    assert np.isfinite(high.T).all() and np.isfinite(high.u).all()
+    assert (high.depression >= 0).all() and high.empty[:, :, 0].sum() > 0
+    with pytest.raises(ValueError):
+        melt_pool_free_surface(dataclasses.replace(m, name="unknown alloy"), 100.0, 1.0, 100e-6)

@@ -579,6 +579,42 @@ about 90 um at 300 W). The mismatch is structural, not a matter of
 coefficients: the flat surface lets peak temperature follow the absorbed flux,
 where a real vapour depression holds the surface near boiling.
 
+## Melt pool with a deforming surface
+
+```python
+from openlpbf.detailed import melt_pool_free_surface
+r = melt_pool_free_surface(ol.get_material("316L"), 300, 1.0, 100e-6)      # 20 s to 5 min
+r.pool.depth, r.depression_depth, r.peak_surface_temperature, r.absorptivity, r.surface_temperature, r.depression
+```
+
+The flow solver with a surface that recoil pressure can push in: the depth of
+the depression is the quasi-static balance of recoil pressure against surface
+tension and gravity, limited to the liquid; cells above it are empty; the beam
+lands on the surface cell of each column; evaporation acts on every exposed
+face; reflections in the depression raise absorption; and the liquid flows
+around the depression as it travels. Vapour pressure is the alloy's, from
+handbook data.
+
+It runs and forms a depression that deepens with power, but **it does not yet
+improve agreement with measurements**:
+
+| Check | Result |
+| --- | --- |
+| Peak surface temperature, 316L at 150 / 300 / 450 W, 1.0 m/s (Myers et al.: 3300 to 3700 K) | 3800 / 5000 to 5270 / 5680 K: no better than the flat surface |
+| Surface above 2050 K behind the beam at 300 W (paper: roughly 450 um) | 60 to 90 um: shorter than the flat surface |
+| Depth, 19 held-out keyhole-labelled literature tracks | 40 % median error (cavity model 11 %, fast tier 32 % on the same rows) |
+| Depth, 20 held-out tracks not labelled keyhole | +94 % (cavity model +142 %, fast tier +92 %) |
+| Grid check, 300 W, 1.0 m/s, 12.5 to 8.7 um cells | depression 70 to 116 um, melt depth 92 to 132 um: not converged |
+
+- Evaporation carries off 40 to 60 % of the absorbed power at 300 W and above,
+  which is implausibly high: the model keeps the bottom of the depression flat
+  and hot instead of steep and deep.
+- No coefficient has been tuned; the per-hit absorptivity is 0.30.
+- Likely missing pieces, not yet shown: recoil-driven flow (the surface shape
+  is quasi-static, so recoil pressure does not push liquid), angle-dependent
+  absorption, beam rays that follow the walls, and a rim for displaced liquid.
+- Single-valued surface: no necking, collapse, pores or spatter.
+
 ## Part-level pore map
 
 ```python

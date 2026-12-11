@@ -5,8 +5,9 @@ on a flat surface; a deforming free surface (vapour depression, keyhole) is not 
 """
 from .meltflow import MeltFlowResult, melt_pool_flow
 from .keyhole import KeyholeResult, keyhole_track
+from .freesurface import FreeSurfaceResult, melt_pool_free_surface
 from .raytrace import AbsorptionResult, absorb_in_cavity, absorb_in_powder, fresnel_absorptivity
 from .gasflow import SolvedGasFlow, solve_channel, solve_chamber
 
 __all__ = ["AbsorptionResult", "absorb_in_cavity", "absorb_in_powder", "fresnel_absorptivity",
-           "SolvedGasFlow", "solve_chamber", "solve_channel", "MeltFlowResult", "melt_pool_flow", "KeyholeResult", "keyhole_track"]
+           "SolvedGasFlow", "solve_chamber", "solve_channel", "MeltFlowResult", "melt_pool_flow", "KeyholeResult", "keyhole_track", "FreeSurfaceResult", "melt_pool_free_surface"]
