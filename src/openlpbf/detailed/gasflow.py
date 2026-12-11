@@ -147,3 +147,37 @@ def solve_channel(length: float, height: float, speed: float, reynolds: float, n
     """Uniform inflow over the full height of a plane channel; used to check the solver against Poiseuille flow."""
     return _solve(length, height, (0.0, height), (0.0, height), speed, reynolds, nx, nz, max_steps, tol,
                   (1.0, 0.0), GASES["argon"])
+
+
+@dataclass
+class WallJetFlow:
+    """A solved flow with a turbulent wall jet laid over the plate.
+
+    The laminar solve leaves the gas almost still in the first millimetres above the plate, where a real machine's lower
+    nozzle drives a fast attached jet. Here the speed along the flow direction is at least
+    ``bed_speed * min(z / boundary_layer, 1) ** (1/7)`` up to ``sheet_height`` (fading to nothing over one further sheet
+    height); elsewhere the solved field is used unchanged. ``bed_speed`` and ``sheet_height`` are inputs to be measured
+    or calibrated, not results of the solve.
+    """
+    flow: SolvedGasFlow
+    bed_speed: float
+    boundary_layer: float = 3e-3
+    sheet_height: float = 0.03
+    tier: str = "detailed/2d-laminar-flow-solve+prescribed-wall-jet"
+
+    def __post_init__(self):
+        if self.bed_speed < 0 or self.boundary_layer <= 0 or self.sheet_height <= 0:
+            raise ValueError("bed_speed >= 0, boundary_layer > 0 and sheet_height > 0 are required")
+        self.gas = self.flow.gas
+
+    def velocity(self, points: np.ndarray) -> np.ndarray:
+        p = np.atleast_2d(np.asarray(points, float))
+        v = self.flow.velocity(p)
+        d = np.array(self.flow.direction)
+        z = np.maximum(p[:, 2], 0.0)
+        fade = np.clip((z - self.sheet_height) / self.sheet_height, 0.0, 1.0)
+        jet = self.bed_speed * np.clip(z / self.boundary_layer, 0.0, 1.0) ** (1.0 / 7.0) * (1.0 - fade * fade * (3.0 - 2.0 * fade))
+        along = v[:, :2] @ d
+        extra = np.maximum(jet - along, 0.0)
+        v[:, 0] += extra * d[0]; v[:, 1] += extra * d[1]
+        return v

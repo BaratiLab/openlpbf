@@ -877,3 +877,31 @@ def test_spatter_lumped_capacitance_cooling():
     assert out.solid_fraction[0] == 1.0 and 0.0 <= out.solid_fraction[1] <= 1.0
     plain = sp.transport(sp.Ejecta(ej.position, ej.velocity, ej.diameter), Still(), rho)
     assert plain.temperature is None and np.allclose(plain.flight_time, out.flight_time)
+
+
+def test_spatter_measured_m290_distributions_and_wall_jet():
+    from openlpbf import spatter as sp
+    from openlpbf.detailed import WallJetFlow, solve_channel
+    from openlpbf.meltpool.keyhole import melt_pool
+    pool = melt_pool(ol.get_material("IN718"), 300.0, 0.25, 72e-6)
+    model = sp.SpatterModel.measured_m290(pool, efficiency=0.01, agglomerate_drag=10.0)
+    assert "O'Brien" in model.source and model.isotropic
+    rng = np.random.default_rng(0)
+    ej = sp.eject(model, np.array([[0.0, 0.0]]), np.array([[40.0, 0.0]]), 0.0, rng)
+    d = ej.diameter * 1e6
+    assert len(ej) > 20_000
+    assert np.mean(d > 63.0) == pytest.approx(0.039, abs=0.005)                    # 11,332 of 292,167 captured particles
+    order = np.argsort(d); area = np.cumsum(d[order] ** 2); area /= area[-1]
+    assert d[order][np.searchsorted(area, 0.5)] == pytest.approx(45.0, rel=0.05)   # area-weighted median reported as 45.0 um
+    speed = np.linalg.norm(ej.velocity, axis=1)
+    assert speed.min() >= 0.32 and speed.max() <= 2.21 and speed[d > 114.0].max() <= 1.26
+    assert ej.velocity[:, 2].min() >= 0.0 and abs(np.mean(ej.velocity[:, 0])) < 0.05     # all upward, no preferred heading
+    assert set(np.unique(ej.drag_factor)) == {1.0, 10.0} and (ej.drag_factor[d <= 100.0] == 1.0).all()
+    flow = solve_channel(0.4, 0.2, 1.0, 50.0, nx=41, nz=21)
+    jet = WallJetFlow(flow, 3.0)
+    p = np.array([[0.0, 0.0, 0.003], [0.0, 0.0, 0.0005], [0.0, 0.0, 0.2]])
+    along = jet.velocity(p)[:, :2] @ np.array(flow.direction)
+    assert along[0] == pytest.approx(3.0, rel=1e-6) and 0.0 < along[1] < along[0]
+    assert np.allclose(jet.velocity(p[2:]), flow.velocity(p[2:]))                 # untouched above the jet
+    with pytest.raises(ValueError):
+        WallJetFlow(flow, -1.0)

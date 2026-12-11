@@ -746,6 +746,46 @@ log-transformed dimensions) is printed with a constant that cannot be right, so 
 hot plume, powder picked up by the vapour jet, bouncing, chamber walls and ceiling (some paths rise past the
 450 mm ceiling). Nothing here has been compared with spatter imaging.
 
+### Calibrated against two EOS M290 studies
+
+`scripts/calibrate_spatter_m290.py` ties the spatter model to O'Brien, Weaver, Singh and Beuth (Additive
+Manufacturing 127, 2026, 105303: 292,167 particles from one layer of a 25 x 10 mm nickel alloy 625 coupon at 300 W
+and 250 mm/s, captured where they landed) and O'Brien, Singh and Beuth (Additive Manufacturing 113, 2025, 105013:
+ejection speeds and angles used for their CFD-DPM model). IN718 properties stand in for alloy 625.
+
+| What | How it was set | Result |
+|---|---|---|
+| Size distribution | log-normal by number, fitted to five reported numbers | median 21.7 um, log-sd 0.604; gives area-weighted D10/D50/D90 of 20.8 / 45.0 / 97.5 um (reported 22.3 / 45.0 / 103), 3.9 % above 63 um (3.9 %), 33 above 200 um (35) |
+| Speed and direction | taken from the 2025 paper | 0.32 to 2.21 m/s falling to 1.26 m/s above 114 um; all headings, elevations 0 to 90 degrees |
+| Ejection efficiency | fitted so ejected volume equals captured volume | 0.71 of the symbolic-regression spatter volume (was assumed 0.2): 129,000 particles per metre of track |
+| Gas over the plate | wall jet added to the solved flow (`WallJetFlow`), speed fitted to travel distance within 1 to 3 m/s | 3 m/s |
+| Drag of particles above 100 um | multiplier fitted within the 4 to 10 the 2026 paper computes for agglomerates | 10 |
+
+Check against the measured histogram of travel distance (25 to 150 mm, read from the paper's Fig. 11e): the
+distributions differ by 12 % for all sizes, 19 % above 63 um and 26 % above 200 um (total-variation distance).
+The model's peak landing density is about 40 particles per mm^2 just downstream of the part; the paper's map
+scale tops out at 50.
+
+![Calibrated spatter in the M290-size chamber](docs/validation/spatter_m290.png)
+
+What this does not establish:
+
+- Both fitted transport numbers ended at the top of their published ranges, and without the wall jet the solved
+  laminar flow moves spatter a median of only 11 to 26 mm. The model needs more carrying than its physics
+  supplies; the vapour plume and powder entrainment are the likely missing pieces.
+- The model's landing band is narrow (99.9 % within 75 mm to the side) and almost entirely downstream; the capture
+  plate shows a broader spread, with particles up to 100 mm to the side.
+- The measured histogram depends on which areas of the plate were imaged; that footprint is not reproduced, and
+  the first 25 mm is left out because of the plate's cut-out. The captured count is a lower bound on what was ejected.
+- The efficiency compares a melt-based volume with a capture that is mostly powder-sized particles (71 to 77 % by
+  area below 63 um), much of it probably powder blown away without melting.
+- One experiment, one alloy, one parameter set. The gas field is two-dimensional and used at every position across
+  the chamber. Landing temperatures assume every particle left molten, so they are upper bounds: on that basis
+  3.4 % land at least partly liquid, 87 % of those above 100 um.
+
+`examples/spatter_m290_3d.py` runs the calibrated layer and `scripts/film/spatter_m290_3d.py` renders it in 3D
+(`docs/media/openlpbf_spatter_chamber_3d.mp4`).
+
 ## Melt pool with a moving free surface (recoil-driven)
 
 `melt_pool_free_flow` (tier `detailed/dynamic-free-surface-flow`, compiled C core, needs a C compiler) is the first

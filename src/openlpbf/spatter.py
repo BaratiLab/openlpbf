@@ -49,6 +49,28 @@ class SpatterModel:
     source: str = "assumed orders of magnitude; not calibrated to imaging data"
     temperature_mean: float | None = None    # K at ejection; None leaves particles without a temperature
     temperature_std: float = 150.0
+    speed_bounds: tuple | None = None        # rows of (diameter m, min m/s, max m/s): speed uniform between bounds interpolated in diameter
+    isotropic: bool = False                  # azimuth uniform over 360 degrees and elevation uniform over 0 to 90 degrees
+    agglomerate_diameter: float = 100e-6     # m: particles above this size get ``agglomerate_drag`` times the sphere drag
+    agglomerate_drag: float = 1.0            # 1 leaves every particle a sphere
+
+    @classmethod
+    def measured_m290(cls, pool, efficiency: float = 0.2, **changes) -> "SpatterModel":
+        """Distributions taken from two EOS M290 studies instead of this package's assumed ones.
+
+        Sizes: log-normal by number with median 21.7 um and log-standard deviation 0.604, which reproduces five numbers
+        reported for 292,167 captured nickel-alloy particles (O'Brien, Weaver, Singh and Beuth, Additive Manufacturing 127,
+        2026, 105303): area-weighted D10, D50 and D90 of 22.3, 45.0 and 103 um, 3.9 % of particles above 63 um and 35
+        particles above 200 um. Speed and direction: the joint diameter-speed bounds and the uniform angles used for the
+        CFD-DPM data of O'Brien, Singh and Beuth (Additive Manufacturing 113, 2025, 105013, Fig. 3 and Table 1), which rest
+        on X-ray imaging by Young et al. The amount still comes from the symbolic-regression volume times ``efficiency``.
+        """
+        changes = dict(dict(diameter_median=21.7e-6, diameter_sigma=0.604, diameter_range=(3e-6, 330e-6), isotropic=True,
+                            speed_bounds=OBRIEN_2025_SPEED_BOUNDS), **changes)
+        model = cls.from_symbolic_regression(pool, efficiency, **changes)
+        return cls(**{**model.__dict__, "source": model.source.replace(
+            "size, speed and angle distributions assumed",
+            "sizes fitted to O'Brien et al. 2026 (captured particles), speeds and angles from O'Brien et al. 2025")})
 
     @classmethod
     def from_symbolic_regression(cls, pool, efficiency: float = 0.2, **changes) -> "SpatterModel":
@@ -78,6 +100,11 @@ class SpatterModel:
         return self.elevation_conduction_deg + w * (self.elevation_keyhole_deg - self.elevation_conduction_deg)
 
 
+# (diameter m, lowest speed, highest speed) read from Fig. 3 of O'Brien, Singh and Beuth (2025); below 63 um the upper bound is
+# held at its 63 um value, above 114 um both bounds are flat as in the paper
+OBRIEN_2025_SPEED_BOUNDS = ((0.0, 0.36, 2.21), (63e-6, 0.32, 2.21), (114e-6, 0.32, 1.26), (1.0, 0.32, 1.26))
+
+
 def spatter_volume_sr(length: float, width: float, depth: float) -> float:
     """Volume of melt flagged as spatter (m^3) from melt-pool length, width and depth (m).
 
@@ -101,6 +128,7 @@ class Ejecta:
     velocity: np.ndarray     # (n, 3) m/s
     diameter: np.ndarray     # (n,) m
     temperature: np.ndarray | None = None    # (n,) K at ejection
+    drag_factor: np.ndarray | None = None    # (n,) multiplier on the sphere drag (non-spherical agglomerates), default 1
 
     def __len__(self):
         return len(self.diameter)
@@ -116,15 +144,24 @@ def eject(model: SpatterModel, starts, ends, keyhole_number: float, rng: np.rand
     n = which.size
     along = rng.random(n)
     xy = starts[which] + along[:, None] * seg[which]
-    heading = np.arctan2(seg[which, 1], seg[which, 0])
-    azimuth = heading + math.pi + np.radians(rng.normal(0.0, model.azimuth_std_deg, n))
-    elevation = np.radians(np.clip(rng.normal(model.elevation(keyhole_number), model.elevation_std_deg, n), 5.0, 90.0))
-    speed = np.minimum(model.speed_median * np.exp(model.speed_sigma * rng.standard_normal(n)), model.speed_max)
     d = np.clip(model.diameter_median * np.exp(model.diameter_sigma * rng.standard_normal(n)), *model.diameter_range)
+    heading = np.arctan2(seg[which, 1], seg[which, 0])
+    if model.isotropic:
+        azimuth, elevation = rng.uniform(0.0, 2.0 * math.pi, n), np.radians(rng.uniform(0.0, 90.0, n))
+    else:
+        azimuth = heading + math.pi + np.radians(rng.normal(0.0, model.azimuth_std_deg, n))
+        elevation = np.radians(np.clip(rng.normal(model.elevation(keyhole_number), model.elevation_std_deg, n), 5.0, 90.0))
+    if model.speed_bounds is not None:
+        b = np.asarray(model.speed_bounds, float)
+        lo, hi = np.interp(d, b[:, 0], b[:, 1]), np.interp(d, b[:, 0], b[:, 2])
+        speed = lo + (hi - lo) * rng.random(n)
+    else:
+        speed = np.minimum(model.speed_median * np.exp(model.speed_sigma * rng.standard_normal(n)), model.speed_max)
     vel = np.column_stack([speed * np.cos(elevation) * np.cos(azimuth), speed * np.cos(elevation) * np.sin(azimuth),
                            speed * np.sin(elevation)])
     temp = None if model.temperature_mean is None else np.maximum(rng.normal(model.temperature_mean, model.temperature_std, n), 400.0)
-    return Ejecta(np.column_stack([xy, np.zeros(n)]), vel, d, temp)
+    drag = None if model.agglomerate_drag == 1.0 else np.where(d > model.agglomerate_diameter, model.agglomerate_drag, 1.0)
+    return Ejecta(np.column_stack([xy, np.zeros(n)]), vel, d, temp, drag)
 
 
 def drag_coefficient(reynolds: np.ndarray) -> np.ndarray:
@@ -206,6 +243,8 @@ def transport(ejecta: Ejecta, flow, particle_density: float, gas: Gas | None = N
         rel_speed = np.linalg.norm(rel, axis=1)
         re = gas.density * rel_speed * d[i] / gas.viscosity
         tau = 4.0 * particle_density * d[i] / (3.0 * gas.density * drag_coefficient(re) * np.maximum(rel_speed, 1e-12))
+        if ejecta.drag_factor is not None:
+            tau = tau / ejecta.drag_factor[i]
         if thermal:
             hc = (2.0 + 0.6 * np.sqrt(re) * prandtl ** (1.0 / 3.0)) * gas.conductivity / d[i]
             Ti = T[i]

@@ -8,8 +8,8 @@ from .keyhole import KeyholeResult, keyhole_track
 from .freesurface import FreeSurfaceResult, melt_pool_free_surface
 from .freeflow import FreeFlowResult, melt_pool_free_flow
 from .raytrace import AbsorptionResult, absorb_in_cavity, absorb_in_powder, fresnel_absorptivity
-from .gasflow import SolvedGasFlow, solve_channel, solve_chamber
+from .gasflow import SolvedGasFlow, WallJetFlow, solve_channel, solve_chamber
 
 __all__ = ["AbsorptionResult", "absorb_in_cavity", "absorb_in_powder", "fresnel_absorptivity",
-           "SolvedGasFlow", "solve_chamber", "solve_channel", "MeltFlowResult", "melt_pool_flow", "KeyholeResult", "keyhole_track", "FreeSurfaceResult", "melt_pool_free_surface",
+           "SolvedGasFlow", "WallJetFlow", "solve_chamber", "solve_channel", "MeltFlowResult", "melt_pool_flow", "KeyholeResult", "keyhole_track", "FreeSurfaceResult", "melt_pool_free_surface",
            "FreeFlowResult", "melt_pool_free_flow"]
