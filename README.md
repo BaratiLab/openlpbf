@@ -992,6 +992,10 @@ is the least reliable of the three. Within this small part the map is uniform to
 layer-start temperature varies by less than 3 K; the model has no edge, overhang or turnaround effects. Given the
 CT comparison above, read the regime boundaries as pessimistic on both sides and the percentages as relative only.
 
+`scripts/film/whole_process.py` puts the whole chain into one film in the layout of the OpenWAAM film, as seven
+numbered steps: machine, slicing, the build, the finished part, laser parameters against defects, three alloys, and
+the checks against published measurements (`docs/media/openlpbf_whole_process.mp4`).
+
 ## Full build record
 
 `build.full_record()` runs every fast tier and returns one dictionary with the
