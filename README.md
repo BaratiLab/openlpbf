@@ -454,6 +454,30 @@ temperature 3880 K, 6.5 W of 48 W absorbed lost to evaporation.
   coefficient depends strongly on sulphur and oxygen content.
 - No buoyancy, powder, multiple reflections or vapour plume.
 
+### Compiled core and grid refinement
+
+The time loop also exists in C (`backend="c"`, the default when a C compiler is present; built on first use and
+cached). It reproduces the numpy implementation to the printed digits and makes fine grids affordable: 3.4 million
+cells in about 25 minutes on one core. Refinement at 316L, 300 W, 1.0 m/s, absorptivity 0.30:
+
+| Cell (um) | Cells | Depth (um) | Width (um) | Peak T (K) | Max speed (m/s) | Region >= 2800 K, length / width (um) |
+|---|---|---|---|---|---|---|
+| 8 | 0.10 M | 28.5 | 136 | 4530 | 2.0 | 96 / 112 |
+| 5 | 0.42 M | 26.7 | 144 | 4490 | 3.0 | 100 / 110 |
+| 4 | 0.82 M | 25.8 | 146 | 4480 | 3.4 | 108 / 112 |
+| 3 | 1.93 M | 25.1 | 146 | 4460 | 4.1 | 105 / 114 |
+| 2.5 | 3.35 M | 24.3 | 147 | 4450 | 4.5 | 105 / 115 |
+| 4, flow off | 0.82 M | 31.7 | 120 | 4710 | 0 | 116 / 88 |
+| Measured | | 78.9 | 161 | | | at most 220 / 170 (video) |
+
+- Width, peak temperature and hot-region size are grid-converged to a few per cent from 5 um down. Depth is still
+  falling by about 3 % per step, and the surface speed is not converged (the thermocapillary boundary layer is
+  thinner than the cells).
+- Resolving the flow does not close the gap to the measurement. Surface-tension-driven flow spreads heat sideways:
+  it widens the pool (120 -> 147 um, measured 161) and makes it shallower (32 -> 24 um, measured 79).
+- So no flat-surface model can give the measured depth at this condition. The missing depth has to come from the
+  surface being pushed in by recoil pressure. Results: `docs/validation/flow_grid_refinement.json`.
+
 ## Melt pool with a vapour cavity
 
 ```python

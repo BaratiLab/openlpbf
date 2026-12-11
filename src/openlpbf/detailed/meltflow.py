@@ -28,7 +28,14 @@ micrometres) is not resolved on the default grid, so velocities are approximate.
 """
 from __future__ import annotations
 from dataclasses import dataclass
+import ctypes
+import hashlib
 import math
+import os
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
 import numpy as np
 from scipy import sparse
 from scipy.sparse.linalg import cg
@@ -69,6 +76,49 @@ class MeltFlowResult:
     tier: str = TIER
 
 
+_D, _I, _P = ctypes.c_double, ctypes.c_int, ctypes.POINTER(ctypes.c_double)
+
+
+class _Params(ctypes.Structure):
+    _fields_ = ([(_n, _I) for _n in ("nx", "ny", "nz", "src_i")]
+                + [(_n, _D) for _n in ("dx", "dt_diff", "nu", "rho", "dg", "Tm", "q0", "sigma", "shift_every", "H_pre", "c_surf",
+                                       "lv_m_r", "evap_coeff")]
+                + [("evaporation", _I), ("nH", _I), ("H0", _D), ("dH", _D), ("T_of_H", _P),
+                   ("nT", _I), ("T0", _D), ("dT", _D), ("k_of_T", _P), ("psat_of_T", _P), ("qev_of_T", _P)])
+
+
+_KERNEL: list = []
+
+
+def _kernel():
+    """The compiled time loop, built once per machine with the system C compiler; None if that is not possible."""
+    if _KERNEL:
+        return _KERNEL[0]
+    lib = None
+    try:
+        src = Path(__file__).with_name("_meltflow_kernel.c")
+        cc = os.environ.get("CC") or shutil.which("gcc") or shutil.which("cc") or shutil.which("clang")
+        if cc and src.exists():
+            tag = hashlib.sha1(src.read_bytes() + cc.encode()).hexdigest()[:12]
+            cache = Path(os.environ.get("OPENLPBF_CACHE") or Path(tempfile.gettempdir()) / f"openlpbf-{os.getuid()}")
+            cache.mkdir(parents=True, exist_ok=True)
+            so = cache / f"meltflow_{tag}.so"
+            if not so.exists():
+                tmp = cache / f"meltflow_{tag}_{os.getpid()}.so"
+                base = [cc, "-O3", "-march=native", "-shared", "-fPIC", str(src), "-o", str(tmp), "-lm"]
+                if subprocess.run(base[:3] + ["-fopenmp"] + base[3:], capture_output=True).returncode != 0:
+                    subprocess.run(base, capture_output=True, check=True)
+                os.replace(tmp, so)
+            lib = ctypes.CDLL(str(so))
+            dp = ctypes.POINTER(ctypes.c_double)
+            lib.meltflow_advance.argtypes = [ctypes.POINTER(_Params)] + [dp] * 7 + [ctypes.c_double, dp]
+            lib.meltflow_advance.restype = ctypes.c_int
+    except (OSError, subprocess.CalledProcessError):
+        lib = None
+    _KERNEL.append(lib)
+    return lib
+
+
 def _lap(f, dx):
     g = np.pad(f, 1, mode="edge")
     return (g[2:, 1:-1, 1:-1] + g[:-2, 1:-1, 1:-1] + g[1:-1, 2:, 1:-1] + g[1:-1, :-2, 1:-1]
@@ -87,7 +137,8 @@ def melt_pool_flow(material: Material, power: float, speed: float, beam_diameter
                    absorptivity: float | None = None, preheat: float = 293.0, dx: float | None = None,
                    marangoni: bool = True, evaporation: bool = True, dgamma_dT: float | None = None,
                    evaporation_coefficient: float = 1.0,
-                   max_cells: int = 150_000, max_travel: float | None = None, verbose: bool = False) -> MeltFlowResult:
+                   max_cells: int = 150_000, max_travel: float | None = None, verbose: bool = False,
+                   backend: str = "auto") -> MeltFlowResult:
     """Quasi-steady single-track melt pool with Marangoni-driven flow on a flat surface.
 
     ``dgamma_dT`` overrides the material's surface-tension temperature
@@ -96,6 +147,10 @@ def melt_pool_flow(material: Material, power: float, speed: float, beam_diameter
     ``evaporation_coefficient`` scales the evaporative heat loss; 1 is the
     Hertz-Knudsen rate with 18 % recondensation, and 1.22 is its upper limit
     (no recondensation), so larger values are not physical.
+    ``backend``: "c" runs the time loop in compiled C (built on first use with
+    the system compiler), "python" the numpy implementation of the same
+    scheme, "auto" C when it can be built. The two agree to within the lookup
+    tables' interpolation error.
     """
     _positive(power=power, speed=speed, beam_diameter=beam_diameter)
     for name in ("viscosity", "surface_tension", "dgamma_dT", "latent_heat_vapor", "molar_mass", "latent_heat"):
@@ -154,7 +209,44 @@ def melt_pool_flow(material: Material, power: float, speed: float, beam_diameter
         return (extent(T.max(axis=(0, 1)), zc), 2.0 * extent(T.max(axis=(0, 2)), y),
                 (line[-1] - line[0] + 1) * dx if line.size else 0.0)
 
-    while True:
+    if backend not in ("auto", "c", "python"):
+        raise ValueError(f"backend must be 'auto', 'c' or 'python', got {backend!r}")
+    lib = _kernel() if backend != "python" else None
+    if backend == "c" and lib is None:
+        raise RuntimeError("the C kernel could not be built (no C compiler found); use backend='python'")
+    if lib is not None:
+        Hg = np.linspace(H_tab[0], float(np.interp(30000.0, T_tab, H_tab)), 1 << 20)
+        Tg = np.arange(T_tab[0], 30000.5, 1.0)
+        Th = np.maximum(Tg, Tm)
+        if alloy_vapor:
+            ps_g, qe_g = np.asarray(vapor.vapor_pressure(material.name, Th), float), np.asarray(vapor.evaporation(material.name, Th)[1], float)
+        else:
+            ps_g = P_ATM * np.exp(np.minimum(lv_m_r * (1.0 / material.boiling_point - 1.0 / Th), 50.0))
+            qe_g = 0.82 * ps_g * np.sqrt(material.molar_mass / (2.0 * math.pi * R_GAS * Th)) * material.latent_heat_vapor
+        tabs = [np.ascontiguousarray(a, float) for a in (np.interp(Hg, H_tab, T_tab), np.interp(Tg, T_tab, k_tab), ps_g, qe_g)]
+        ptr = lambda a: a.ctypes.data_as(ctypes.POINTER(ctypes.c_double))
+        par = _Params(nx, ny, nz, src_i, dx, dt_diff, nu, rho, dg, Tm, q0, sigma, shift_every, H_pre, c_surf, lv_m_r,
+                      evaporation_coefficient, int(evaporation), Hg.size, Hg[0], Hg[1] - Hg[0], ptr(tabs[0]),
+                      Tg.size, Tg[0], 1.0, ptr(tabs[1]), ptr(tabs[2]), ptr(tabs[3]))
+        Tw, state, out = np.empty_like(H), np.zeros(3), np.zeros(4)
+        while True:
+            if lib.meltflow_advance(ctypes.byref(par), ptr(H), ptr(Tw), ptr(u), ptr(v), ptr(w), ptr(phi), ptr(state), next_check, ptr(out)):
+                raise FloatingPointError("the flow solver's velocities diverged")
+            t, steps = float(state[0]), int(state[2])
+            vmax, evap_power, p_recoil_max = float(out[0]), float(out[1]), float(out[2])
+            next_check += 0.25 * len_e / speed
+            history.append(measure(np.interp(H, H_tab, T_tab)))
+            if verbose:
+                print(f"t={t * 1e3:.3f} ms steps={steps} d/w/l={[round(h * 1e6, 1) for h in history[-1]]} vmax={vmax:.2f}",
+                      flush=True)
+            if speed * t > travel_needed and len(history) >= 3:
+                (d0, w0, _), (d1, w1, _) = history[-2], history[-1]
+                if abs(d1 - d0) <= 0.01 * max(d1, dx) and abs(w1 - w0) <= 0.01 * max(w1, dx):
+                    converged = True
+                    break
+            if speed * t > max_travel:
+                break
+    while lib is None:
         T = np.interp(H, H_tab, T_tab)
         liquid = T > Tm
         n_liq = int(liquid.sum())

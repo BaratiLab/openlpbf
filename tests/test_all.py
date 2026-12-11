@@ -799,3 +799,19 @@ def test_free_surface_solver_depression_grows_with_power():
     assert (high.depression >= 0).all() and high.empty[:, :, 0].sum() > 0
     with pytest.raises(ValueError):
         melt_pool_free_surface(dataclasses.replace(m, name="unknown alloy"), 100.0, 1.0, 100e-6)
+
+
+def test_flow_solver_c_backend_matches_numpy():
+    from openlpbf.detailed import meltflow
+    if meltflow._kernel() is None:
+        pytest.skip("no C compiler")
+    m = ol.get_material("316L")
+    a = meltflow.melt_pool_flow(m, 150.0, 1.0, 100e-6, 0.3, max_cells=12_000, backend="python")
+    b = meltflow.melt_pool_flow(m, 150.0, 1.0, 100e-6, 0.3, max_cells=12_000, backend="c")
+    assert a.steps == b.steps and a.converged == b.converged
+    assert b.pool.depth == pytest.approx(a.pool.depth, rel=1e-3)
+    assert b.pool.width == pytest.approx(a.pool.width, rel=1e-3)
+    assert b.peak_temperature == pytest.approx(a.peak_temperature, rel=1e-3)
+    assert b.max_speed == pytest.approx(a.max_speed, rel=1e-2)
+    with pytest.raises(ValueError):
+        meltflow.melt_pool_flow(m, 150.0, 1.0, 100e-6, 0.3, backend="fortran")

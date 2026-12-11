@@ -1,0 +1,145 @@
+{
+ "case": "316L, 300 W, 1.0 m/s, 100 um beam, 299 K, absorptivity 0.30, flat-surface flow solver (C backend, one thread)",
+ "measured": {
+  "depth_um": 78.9,
+  "width_um": 161,
+  "video_hot_region_2800K_length_width_um": [
+   220,
+   170
+  ]
+ },
+ "runs": [
+  {
+   "dx": 8.0,
+   "cells": 102362,
+   "steps": 1230,
+   "depth": 28.52,
+   "width": 136.0,
+   "length": 376.0,
+   "peak": 4532.0,
+   "vmax": 1.98,
+   "evap": 25.62,
+   "hot2800": [
+    96.0,
+    112.0
+   ],
+   "hot2050": [
+    184.0,
+    128.0
+   ],
+   "conv": true,
+   "sec": 22.43,
+   "marangoni": "1"
+  },
+  {
+   "dx": 5.0,
+   "cells": 424200,
+   "steps": 3143,
+   "depth": 26.73,
+   "width": 144.2,
+   "length": 355.0,
+   "peak": 4492.3,
+   "vmax": 2.95,
+   "evap": 28.94,
+   "hot2800": [
+    99.99999999999999,
+    109.99999999999999
+   ],
+   "hot2050": [
+    165.0,
+    140.0
+   ],
+   "conv": true,
+   "sec": 40.36,
+   "marangoni": "1"
+  },
+  {
+   "dx": 4.0,
+   "cells": 815672,
+   "steps": 4911,
+   "depth": 25.82,
+   "width": 146.25,
+   "length": 340.0,
+   "peak": 4477.79,
+   "vmax": 3.43,
+   "evap": 30.41,
+   "hot2800": [
+    108.0,
+    112.0
+   ],
+   "hot2050": [
+    164.0,
+    136.0
+   ],
+   "conv": true,
+   "sec": 121.51,
+   "marangoni": "1"
+  },
+  {
+   "dx": 3.0,
+   "cells": 1929999,
+   "steps": 8731,
+   "depth": 25.12,
+   "width": 146.19,
+   "length": 333.0,
+   "peak": 4460.45,
+   "vmax": 4.06,
+   "evap": 31.98,
+   "hot2800": [
+    105.0,
+    114.0
+   ],
+   "hot2050": [
+    162.0,
+    138.0
+   ],
+   "conv": true,
+   "sec": 562.48,
+   "marangoni": "1"
+  },
+  {
+   "dx": 2.5,
+   "cells": 3353200,
+   "steps": 12572,
+   "depth": 24.31,
+   "width": 146.52,
+   "length": 330.0,
+   "peak": 4451.63,
+   "vmax": 4.46,
+   "evap": 32.82,
+   "hot2800": [
+    104.99999999999999,
+    114.99999999999999
+   ],
+   "hot2050": [
+    162.5,
+    140.0
+   ],
+   "conv": true,
+   "sec": 1506.73,
+   "marangoni": "1"
+  },
+  {
+   "dx": 4.0,
+   "cells": 815672,
+   "steps": 4911,
+   "depth": 31.75,
+   "width": 119.83,
+   "length": 348.0,
+   "peak": 4712.82,
+   "vmax": 0.0,
+   "evap": 37.26,
+   "hot2800": [
+    116.0,
+    88.0
+   ],
+   "hot2050": [
+    176.0,
+    112.0
+   ],
+   "conv": true,
+   "sec": 77.06,
+   "marangoni": "0"
+  }
+ ]
+}

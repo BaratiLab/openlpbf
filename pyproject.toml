@@ -20,5 +20,8 @@ dev = ["pytest>=7", "pandas>=2.0", "matplotlib>=3.7", "scikit-image>=0.21"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+openlpbf = ["detailed/*.c"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
