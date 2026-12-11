@@ -81,6 +81,7 @@ class FreeFlowResult:
     x: np.ndarray                  # cell centres along the scan, relative to the beam, m
     z: np.ndarray                  # cell centres below the plate surface, m
     tier: str = TIER
+    frames: list | None = None     # snapshots when frame_interval was given
 
 
 def melt_pool_free_flow(material: Material, power: float, speed: float, beam_diameter: float,
@@ -88,14 +89,16 @@ def melt_pool_free_flow(material: Material, power: float, speed: float, beam_dia
                         marangoni: bool = True, evaporation_coefficient: float = 1.0, recoil_coefficient: float = 1.0,
                         dx: float = 5e-6, travel: float | None = None, depth_guess: float | None = None,
                         surface_diffusivity: float = 3e-6,
-                        n_rays: int = 48, max_bounces: int = 8, verbose: bool = False) -> FreeFlowResult:
+                        n_rays: int = 48, max_bounces: int = 8, verbose: bool = False,
+                        frame_interval: float | None = None) -> FreeFlowResult:
     """Single track with a recoil-driven moving free surface; results are averages over the last half of the travel.
 
     ``absorptivity`` is the fraction absorbed at each hit; with ``fresnel`` set, that coefficient gives an
     angle-dependent fraction instead (0.2 corresponds to 0.33 at normal incidence). ``evaporation_coefficient`` scales
     the evaporative heat loss and ``recoil_coefficient`` the recoil pressure. ``depth_guess`` sizes the grid; by default
     it is twice the fast-tier depth. ``surface_diffusivity`` is the numerical surface smoothing described in the module
-    docstring (fitted, not physical).
+    docstring (fitted, not physical). With ``frame_interval`` (m of travel) the result's ``frames`` holds snapshots
+    for animation: travel, surface height, surface temperature, and the centre-plane temperature and cell type.
     """
     _positive(power=power, speed=speed, beam_diameter=beam_diameter, dx=dx)
     if material.name not in vapor.COMPOSITION:
@@ -147,7 +150,8 @@ def melt_pool_free_flow(material: Material, power: float, speed: float, beam_dia
     ct = np.zeros((nx, ny, nz), np.int8); ct[:, :, :na] = 2
     state, out = np.array([0.0, 0.0, 0.0, -1.0, 0.0]), np.zeros(8)
     travel = travel or (back + 6.0 * half_e)
-    n_checks = max(int(round(travel / (4.0 * dx))), 40)
+    n_checks = max(int(round(travel / (frame_interval or 4.0 * dx))), 40)
+    frames = []
     ever = np.zeros((ny, nz), bool)
     rows, zc = [], (np.arange(nz) - na + 0.5) * dx
     for c in range(1, n_checks + 1):
@@ -163,6 +167,11 @@ def melt_pool_free_flow(material: Material, power: float, speed: float, beam_dia
         kz = np.where(liquid.any(axis=(0, 1)))[0]
         rows.append((speed * state[0], out[6], (kz[-1] - na + 1) * dx if kz.size else 0.0, out[4] / power, out[5], out[0],
                      out[1], out[2], float(liquid.any(axis=(1, 2)).sum()) * dx))
+        if frame_interval:
+            top_ = np.argmax(ct != 2, axis=2)
+            frames.append(dict(travel=speed * state[0], surface=h.astype(np.float32),
+                               surface_temperature=np.take_along_axis(T, top_[:, :, None], axis=2)[:, :, 0].astype(np.float32),
+                               T_mid=T[:, 0, :].astype(np.float32), type_mid=ct[:, 0, :].copy()))
         if verbose and c % 10 == 0:
             r = rows[-1]
             print(f"travel {r[0] * 1e6:7.0f} um  depression {r[1] * 1e6:6.1f}  melt depth {r[2] * 1e6:6.1f}  A {r[3]:.2f}  "
@@ -183,4 +192,4 @@ def melt_pool_free_flow(material: Material, power: float, speed: float, beam_dia
                           float(late[:, 1].max()), max(bead, 0.0), float(late[:, 3].mean()), float(late[:, 4].mean()),
                           float(late[:, 5].mean()), float(late[:, 6].mean()), float(late[:, 3].mean()) * power,
                           float(late[:, 7].mean()), float(hist[-1, 0]), float(hist[-1, 0] - late[0, 0]), int(state[2]), dx,
-                          h, Ts, T, ct, ever, hist[:, :6], (np.arange(nx) - src_i) * dx, zc)
+                          h, Ts, T, ct, ever, hist[:, :6], (np.arange(nx) - src_i) * dx, zc, frames=frames or None)
