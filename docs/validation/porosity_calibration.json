@@ -1,0 +1,168 @@
+{
+ "data": "35 XCT porosity values, Ti-6Al-4V, doi:10.1016/j.dib.2023.108911; beam diameter assumed 80 um",
+ "floor_pct": 0.01,
+ "fixed_split": {
+  "train_sets": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   10,
+   11,
+   12,
+   20,
+   21,
+   28,
+   29,
+   34,
+   36,
+   38,
+   41,
+   42
+  ],
+  "test_sets": [
+   6,
+   8,
+   9,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   30,
+   31,
+   32,
+   33,
+   35,
+   37,
+   39,
+   40
+  ],
+  "fitted": {
+   "absorptivity_factor": 1.15,
+   "lof_fill": 0.073,
+   "keyhole_law_a_b_c": [
+    -3.64,
+    3.035,
+    -3.929
+   ]
+  },
+  "train": {
+   "rms_log10": 0.34,
+   "within_factor_2": 0.44
+  },
+  "test": {
+   "rms_log10": 0.57,
+   "within_factor_2": 0.53,
+   "within_factor_3": 0.76,
+   "spearman": 0.47
+  },
+  "test_before_the_fixes": {
+   "rms_log10": 0.83,
+   "within_factor_2": 0.35,
+   "within_factor_3": 0.53,
+   "spearman": -0.13
+  },
+  "test_constant_baseline_rms_log10": 0.51
+ },
+ "200_random_splits_test": {
+  "rms_log10_quartiles": [
+   0.47,
+   0.58,
+   0.63
+  ],
+  "before_the_fixes": [
+   0.74,
+   0.83,
+   0.89
+  ],
+  "constant_baseline": [
+   0.56,
+   0.63,
+   0.69
+  ],
+  "within_factor_2_quartiles": [
+   0.47,
+   0.53,
+   0.59
+  ],
+  "share_of_splits_better_than_constant": 0.75,
+  "absorptivity_factor_chosen": {
+   "1.0": 29,
+   "1.15": 52,
+   "1.3": 84,
+   "1.45": 23,
+   "1.6": 8,
+   "1.8": 4
+  }
+ },
+ "fit_on_all_35": {
+  "absorptivity_factor": 1.3,
+  "lof_fill": 0.068,
+  "keyhole_law_a_b_c": [
+   -2.618,
+   2.008,
+   -3.224
+  ],
+  "rms_log10": 0.44
+ },
+ "transfer_to_316L_CT (not fitted)": {
+  "rms_log10": 0.58,
+  "before": 1.63,
+  "within_factor_3": 0.46,
+  "spearman": 0.54,
+  "model_pct": [
+   11.74,
+   5.51,
+   3.16,
+   2.02,
+   1.4,
+   1.01,
+   0.77,
+   0.6,
+   0.48,
+   0.39,
+   0.33,
+   0.28,
+   0.23
+  ],
+  "measured_pct": [
+   5.29,
+   1.2,
+   7.43,
+   9.64,
+   8.83,
+   3.39,
+   2.19,
+   0.12,
+   0.25,
+   0.37,
+   0.62,
+   1.59,
+   1.94
+  ]
+ },
+ "vendor_sets_100um_beam (should be dense; not fitted)": {
+  "Ti-6Al-4V": {
+   "lack_of_fusion_pct": 0.08,
+   "keyhole_pct": 0.061,
+   "pool_width_um": 149,
+   "pool_depth_um": 106
+  },
+  "IN718": {
+   "lack_of_fusion_pct": 0.014,
+   "keyhole_pct": 0.135,
+   "pool_width_um": 127,
+   "pool_depth_um": 111
+  },
+  "316L": {
+   "lack_of_fusion_pct": 0.0,
+   "keyhole_pct": 0.067,
+   "pool_width_um": 129,
+   "pool_depth_um": 91
+  }
+ }
+}

@@ -940,6 +940,29 @@ does (-0.60). An empirical fit, porosity ~ P^1.25 v^-4.7, predicts held-out Ti-6
 reported in the JSON and is not used by the package. The spot size of that machine is assumed (80 um). No tabulated CT
 data was found for IN718.
 
+### Pore model refitted on half the CT data (`scripts/calibrate_porosity.py`)
+
+![Calibration of the pore model](docs/validation/porosity_calibration.png)
+
+Three corrections, held in `openlpbf.pores.PoreCalibration` and off by default: a powder-bed absorptivity factor,
+a fill factor on the geometric lack-of-fusion fraction, and a keyhole law 10^a Ke^b v^c in place of the assumed
+slope. Fitted on 18 of the 35 Ti-6Al-4V CT values and tested on the other 17:
+
+| Held-out 17 | Before | After | Constant (no model) |
+| --- | --- | --- | --- |
+| RMS error of log10 porosity | 0.83 | 0.57 | 0.51 |
+| Within a factor of 2 / 3 | 35 % / 53 % | 53 % / 76 % | |
+| Rank correlation | -0.13 | 0.47 | |
+
+Over 200 random splits the median held-out error is 0.58 (before 0.83, constant 0.63), better than the constant in
+75 % of splits. One sample decides much of this: 475 W at 1.6 m/s measured 4.7 % and the model gives 0.07 %, probably
+a humping or balling regime the model does not have; without it the held-out error of the fixed split is 0.37.
+Applied unchanged to data it never saw, the fit on all 35 (`TI64_LUO2023`: factor 1.3, fill 0.07, keyhole law
+-2.62, 2.01, -3.22) brings the 316L CT error from 1.63 to 0.58 and makes all three vendor sets dense (below 0.15 %).
+A fill of 0.07 means the geometric lack-of-fusion term carries little information as it stands. This is an
+improvement, not a validation: it barely beats a constant on RMS, rests on one machine with an assumed spot size,
+and has no keyhole data outside Ti-6Al-4V.
+
 ### Distortion: AM-Bench 2018-01 bridge (`scripts/validate_ambench_bridge.py`)
 
 ![AM-Bench bridge](docs/validation/ambench_bridge.png)

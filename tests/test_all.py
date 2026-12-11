@@ -951,3 +951,17 @@ def test_distortion_reports_stress_in_equilibrium():
     sx = np.array([r.stress[r.elements[:, 2] == k, 0].mean() for k in range(6)])
     assert sx[-1] > 0 and sx[-1] < 0.002 * 208e9 / (1 - 0.28) * 1.05          # tensile at the top, bounded by the fully constrained value
     assert sx[0] > sx[-1] * 0.2 and np.isfinite(r.stress).all()
+
+
+def test_pore_calibration_changes_only_what_it_says():
+    from openlpbf.pores import PoreCalibration, TI64_LUO2023
+    m = ol.get_material("Ti-6Al-4V")
+    base = PoreCalibration().porosity(m, 150.0, 1.6, 100e-6, 100e-6, 40e-6)
+    half = PoreCalibration(lof_fill=0.5).porosity(m, 150.0, 1.6, 100e-6, 100e-6, 40e-6)
+    assert base[0] > 0.05 and half[0] == pytest.approx(0.5 * base[0]) and half[1] == base[1]
+    hot = PoreCalibration(absorptivity_factor=1.3).porosity(m, 150.0, 1.6, 100e-6, 100e-6, 40e-6)
+    assert hot[2].width > base[2].width and hot[0] < base[0]
+    slow, fast = (TI64_LUO2023.porosity(m, 275.0, v, 80e-6, 82e-6, 60e-6)[1] for v in (0.6, 1.2))
+    assert slow > 5 * fast > 0                                      # the fitted keyhole law falls steeply with speed
+    nominal = TI64_LUO2023.porosity(m, 280.0, 1.2, 100e-6, 140e-6, 30e-6)
+    assert nominal[0] + nominal[1] < 0.005                         # the vendor set comes out dense

@@ -46,6 +46,42 @@ def unmelted_fraction(width: float, depth: float, hatch_spacing: float, layer_th
     return float(1.0 - covered.mean())
 
 
+@dataclass(frozen=True)
+class PoreCalibration:
+    """Three corrections to the pore model, fitted to CT data (``scripts/calibrate_porosity.py``).
+
+    * ``absorptivity_factor`` multiplies the bare-plate absorptivity (powder absorbs more);
+    * ``lof_fill`` scales the geometric unmelted fraction (gaps are partly filled by powder and melt);
+    * ``keyhole_law`` (a, b, c): keyhole porosity fraction = 10^a * Ke^b * (speed in m/s)^c / 100,
+      replacing the assumed slope above a threshold.
+    """
+    absorptivity_factor: float = 1.0
+    lof_fill: float = 1.0
+    keyhole_law: tuple | None = None
+    source: str = "uncalibrated"
+
+    def porosity(self, material, power, speed, beam_diameter, hatch_spacing, layer_thickness, absorptivity=None,
+                 preheat=293.0, pool_variability=0.08, model="keyhole"):
+        """(lack-of-fusion fraction, keyhole fraction, pool) for one parameter set"""
+        from .meltpool.keyhole import GAN_UNSTABLE, melt_pool
+        a = (material.near_melting().absorptivity if absorptivity is None else absorptivity) * self.absorptivity_factor
+        pool = melt_pool(material, power, speed, beam_diameter, min(a, 0.95), preheat, model=model)
+        q = np.array([-1.6, -0.8, 0.0, 0.8, 1.6]); w = np.exp(-0.5 * q ** 2); w /= w.sum()
+        lof = self.lof_fill * sum(wi * unmelted_fraction(pool.width * (1 + pool_variability * qi), pool.depth * (1 + pool_variability * qi),
+                                                         hatch_spacing, layer_thickness) for qi, wi in zip(q, w))
+        if self.keyhole_law is None:
+            key = 0.01 * max(pool.keyhole_number / GAN_UNSTABLE - 1.0, 0.0)
+        else:
+            a_, b_, c_ = self.keyhole_law; key = min(10.0 ** a_ * pool.keyhole_number ** b_ * speed ** c_ / 100.0, 0.5)
+        return float(lof), float(key), pool
+
+
+# Fitted to all 35 values; on held-out halves it beats the uncalibrated model clearly and a constant only modestly
+# (docs/validation/porosity_calibration.json). Not the default.
+TI64_LUO2023 = PoreCalibration(1.3, 0.068, (-2.618, 2.008, -3.224),
+                               "fitted to 35 Ti-6Al-4V CT values (Data in Brief 2023, doi:10.1016/j.dib.2023.108911)")
+
+
 @dataclass
 class PoreMap:
     grid: np.ndarray               # bool (nx, ny, nz): voxels of the part
@@ -80,7 +116,7 @@ class PoreMap:
 
 def pore_map(build, pitch: float = 1e-3, thermal=None, spatter=None, pool_variability: float = 0.08,
              keyhole_slope: float = 0.01, lof_pore_diameter: float | None = None, keyhole_pore_diameter: float = 30e-6,
-             max_pores: int = 200_000, seed: int = 0) -> PoreMap:
+             max_pores: int = 200_000, seed: int = 0, calibration: PoreCalibration | None = None) -> PoreMap:
     """Expected porosity per voxel of a build, and one random draw of pores.
 
     ``thermal`` (a ``ThermalResult`` at the same pitch) supplies local preheat;
@@ -107,6 +143,9 @@ def pore_map(build, pitch: float = 1e-3, thermal=None, spatter=None, pool_variab
         lof_k.append(sum(w * unmelted_fraction(pool.width * s, pool.depth * s, p.hatch_spacing, p.layer_thickness)
                          for s, w in zip(scales, weights)))
         key_k.append(keyhole_slope * max(pool.keyhole_number / GAN_UNSTABLE - 1.0, 0.0))
+        if calibration is not None:
+            lof_k[-1], key_k[-1], _ = calibration.porosity(build.material, p.power, p.speed, build.machine.beam_diameter, p.hatch_spacing,
+                                                           p.layer_thickness, build.absorptivity, float(T0), pool_variability, build.meltpool_model)
     lof = np.where(grid, np.interp(preheat, knots, lof_k), 0.0)
     key = np.where(grid, np.interp(preheat, knots, key_k), 0.0)
     # one random draw of discrete pores
@@ -130,7 +169,7 @@ def pore_map(build, pitch: float = 1e-3, thermal=None, spatter=None, pool_variab
         out.append(np.column_stack([s[:, 0], s[:, 1], z, s[:, 2], np.full(len(s), 2)]))
     pores = np.vstack(out) if out else np.empty((0, 5))
     return PoreMap(grid, pitch, np.asarray(origin, float), lof, key, pores, (lo, hi),
-                   {"lack_of_fusion": "geometric model of Tang et al. (2017); pool variability assumed",
-                    "keyhole": "assumed slope above an unvalidated keyhole boundary",
+                   {"lack_of_fusion": "geometric model of Tang et al. (2017); pool variability assumed" + (f"; {calibration.source}" if calibration else ""),
+                    "keyhole": calibration.source if calibration and calibration.keyhole_law else "assumed slope above an unvalidated keyhole boundary",
                     "spatter": "fast-tier spatter sites" if spatter is not None else "not included",
                     "preheat": getattr(thermal, "tier", "plate temperature everywhere")})
