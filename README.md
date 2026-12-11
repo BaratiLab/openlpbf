@@ -883,6 +883,42 @@ field, optionally displaced), `isosurface` (a melt pool or cavity) and
 page to `docs/models/` (melt pool with cavity, melt pool with flow, interlayer
 temperature, pore map, distortion); on the website at `models/index.html`.
 
+## A whole part with every model
+
+`examples/full_part.py` builds the demonstration bracket (24 x 10 x 12 mm, 300 layers of 40 um, 316L, 300 W,
+1.0 m/s, 100 um hatch) and passes each model's output to the next. It takes about six minutes on two cores.
+
+![Finished part: heat build-up, distortion and flaws](docs/demo/full_part.png)
+
+| Step | Tier | Result |
+| --- | --- | --- |
+| Slicing and scan paths | fast | 300 layers, 326 m of track, 0.92 h |
+| Powder layer | patch (DEM) | packing 0.14, coverage 0.48, mean height 42 um |
+| Melt pool | detailed (moving free surface) | 831 x 160 x 88 um; 2.2 layers deep, 1.6 hatches wide |
+| Spatter amount | symbolic regression | 16,800 particles per metre, 5.5 million in the build |
+| Spatter flight and cooling | fast, in the wall-jet gas flow | 38 % on the plate, 2.4 % on the next layer; 97 % solid at landing |
+| Spatter flaw sites | fast | 56,400 particles wider than the pool depth, 2,285 land on the part |
+| Heat build-up | fast (layer-lumped) | hottest layer start 356 K on a 353 K plate |
+| Distortion | fast (inherent strain) | 41 um on the plate, 76 um after release |
+| Pore map | fast | relative density 99.73 %, no lack of fusion |
+
+The spatter census flies every tenth layer at one particle in eight; particles wider than the pool depth are drawn
+for every layer (`eject(..., min_diameter=...)` samples only that tail), and those that land on the part become
+flaw sites in the pore map. Three layers (20, 110, 250) keep full flight records for the film,
+`scripts/film/full_part.py` -> `docs/media/openlpbf_full_part.mp4`. The record is in
+`docs/demo/record_full_part_316L.json`.
+
+Read these numbers with their limits:
+
+- Nothing at part scale has been compared with a built part, a CT scan or a distortion measurement.
+- The two melt-pool tiers disagree here. The fast tier gives 118 um depth and labels the track "keyhole"; the
+  free-surface solver, which was fitted to measured tracks at this power and speed, gives 88 um. The pore map's
+  0.27 % porosity comes entirely from the fast tier's keyhole label and an assumed pore rate, so it is not a prediction.
+- The DEM packing of 0.14 is far below measured powder beds (about 0.5), a known weakness of the patch model.
+- Spatter sizes, speeds, efficiency and the 3 m/s gas layer are carried over from a nickel-alloy experiment.
+- "Too large to remelt" is a size threshold (wider than the pool depth), not a simulation of the remelting.
+- Distortion uses an assumed inherent strain of -0.3 %, and heat build-up is small because the part is small.
+
 ## Full build record
 
 `build.full_record()` runs every fast tier and returns one dictionary with the

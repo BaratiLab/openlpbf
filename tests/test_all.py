@@ -905,3 +905,18 @@ def test_spatter_measured_m290_distributions_and_wall_jet():
     assert np.allclose(jet.velocity(p[2:]), flow.velocity(p[2:]))                 # untouched above the jet
     with pytest.raises(ValueError):
         WallJetFlow(flow, -1.0)
+
+
+def test_spatter_eject_min_diameter_samples_only_the_tail():
+    from openlpbf import spatter as sp
+    from openlpbf.meltpool.keyhole import melt_pool
+    pool = melt_pool(ol.get_material("316L"), 300.0, 1.0, 80e-6)
+    model = sp.SpatterModel.measured_m290(pool, efficiency=0.05)
+    s, e = np.array([[0.0, 0.0], [0.0, 1e-4]]), np.array([[20.0, 0.0], [20.0, 1e-4]])
+    full = sp.eject(model, s, e, 0.0, np.random.default_rng(1))
+    tail = sp.eject(model, s, e, 0.0, np.random.default_rng(2), min_diameter=88e-6)
+    n_full = int((full.diameter > 88e-6).sum())
+    assert tail.diameter.min() >= 88e-6 and len(tail) < 0.05 * len(full)
+    assert len(tail) == pytest.approx(n_full, abs=5 * n_full ** 0.5)                 # same expected count as the full draw
+    assert np.median(tail.diameter) == pytest.approx(np.median(full.diameter[full.diameter > 88e-6]), rel=0.05)
+    assert set(np.unique(tail.vector_index)) <= {0, 1} and (tail.along >= 0).all() and (tail.along <= 1).all()

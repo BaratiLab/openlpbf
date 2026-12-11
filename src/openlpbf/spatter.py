@@ -129,22 +129,34 @@ class Ejecta:
     diameter: np.ndarray     # (n,) m
     temperature: np.ndarray | None = None    # (n,) K at ejection
     drag_factor: np.ndarray | None = None    # (n,) multiplier on the sphere drag (non-spherical agglomerates), default 1
+    vector_index: np.ndarray | None = None   # (n,) index of the scan vector each particle left from
+    along: np.ndarray | None = None          # (n,) fraction of that vector already scanned at ejection
 
     def __len__(self):
         return len(self.diameter)
 
 
-def eject(model: SpatterModel, starts, ends, keyhole_number: float, rng: np.random.Generator) -> Ejecta:
-    """Sample spatter launched along scan vectors given as (n, 2) start and end points."""
+def eject(model: SpatterModel, starts, ends, keyhole_number: float, rng: np.random.Generator,
+          min_diameter: float | None = None) -> Ejecta:
+    """Sample spatter launched along scan vectors given as (n, 2) start and end points.
+
+    With ``min_diameter`` only the particles larger than that are sampled: their number is reduced to the share the size
+    distribution puts above it, and their sizes follow the distribution's upper tail. Use it to follow the rare large
+    particles of a whole build without simulating the many small ones. ``vector_index`` and ``along`` of the result say
+    where on which vector each particle started.
+    """
+    from scipy.special import ndtr, ndtri
+    tail = 1.0 if min_diameter is None else float(1.0 - ndtr(math.log(min_diameter / model.diameter_median) / model.diameter_sigma))
     starts, ends = np.atleast_2d(np.asarray(starts, float)), np.atleast_2d(np.asarray(ends, float))
     seg = ends - starts
     length = np.linalg.norm(seg, axis=1)
-    counts = rng.poisson(model.rate(keyhole_number) * length)
+    counts = rng.poisson(model.rate(keyhole_number) * length * tail)
     which = np.repeat(np.arange(len(length)), counts)
     n = which.size
     along = rng.random(n)
     xy = starts[which] + along[:, None] * seg[which]
-    d = np.clip(model.diameter_median * np.exp(model.diameter_sigma * rng.standard_normal(n)), *model.diameter_range)
+    normal = rng.standard_normal(n) if min_diameter is None else ndtri(1.0 - tail * rng.random(n))
+    d = np.clip(model.diameter_median * np.exp(model.diameter_sigma * normal), *model.diameter_range)
     heading = np.arctan2(seg[which, 1], seg[which, 0])
     if model.isotropic:
         azimuth, elevation = rng.uniform(0.0, 2.0 * math.pi, n), np.radians(rng.uniform(0.0, 90.0, n))
@@ -161,7 +173,7 @@ def eject(model: SpatterModel, starts, ends, keyhole_number: float, rng: np.rand
                            speed * np.sin(elevation)])
     temp = None if model.temperature_mean is None else np.maximum(rng.normal(model.temperature_mean, model.temperature_std, n), 400.0)
     drag = None if model.agglomerate_drag == 1.0 else np.where(d > model.agglomerate_diameter, model.agglomerate_drag, 1.0)
-    return Ejecta(np.column_stack([xy, np.zeros(n)]), vel, d, temp, drag)
+    return Ejecta(np.column_stack([xy, np.zeros(n)]), vel, d, temp, drag, which, along)
 
 
 def drag_coefficient(reynolds: np.ndarray) -> np.ndarray:

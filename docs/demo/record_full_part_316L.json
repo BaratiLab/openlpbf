@@ -1,0 +1,188 @@
+{
+ "machine": "eos_m290",
+ "material": "316L",
+ "params": {
+  "power": 300.0,
+  "speed": 1.0,
+  "hatch_spacing": 0.0001,
+  "layer_thickness": 4e-05,
+  "rotation_deg": 67.0,
+  "contours": 1,
+  "beam_compensation": null,
+  "strategy": "meander",
+  "stripe_width": 0.005,
+  "island_size": 0.005
+ },
+ "n_layers": 300,
+ "height": 0.012,
+ "scan_length": 326.11404081489866,
+ "scan_time": 327.3611651089709,
+ "recoat_time": 3000.0,
+ "build_time": 3327.361165108971,
+ "melt_pool": {
+  "depth": 0.00011840438209642184,
+  "width": 0.0001417004553516622,
+  "length": 0.0005864740558734603,
+  "peak_temperature": 18501.89076116929,
+  "tier": "fast/eagar-tsai+keyhole-scaling",
+  "keyhole_number": 7.320219104821091,
+  "mode": "unstable_keyhole"
+ },
+ "defects": {
+  "regime": "keyhole",
+  "lof_index": 0.6121582548231979,
+  "normalized_enthalpy": 6.04958865593923,
+  "length_to_width": 4.138829719481072,
+  "keyhole_number": 7.320219104821091,
+  "tier": "fast/criteria"
+ },
+ "absorptivity": 0.44,
+ "calibration_source": "fit of steady Eagar-Tsai depth and width to 66 conduction-mode MeltpoolNet rows, 2026-12-07 (scripts/validate_meltpoolnet.py)",
+ "tiers": {
+  "melt_pool": "fast/eagar-tsai+keyhole-scaling",
+  "defects": "fast/criteria",
+  "thresholds": "literature defaults (Tang 2017; Gan 2021); keyhole label not validated",
+  "thermal": "fast/layer-lumped-conduction",
+  "distortion": "fast/inherent-strain",
+  "spatter": "fast/empirical-ejection+ballistic",
+  "melt_pool_detailed": "detailed/dynamic-free-surface-flow",
+  "powder": "patch/dem-3d-soft-sphere",
+  "pores": "fast/geometric-lof+assumed-keyhole",
+  "gas_flow": "detailed/2d-laminar-flow-solve+prescribed-wall-jet"
+ },
+ "layers": [
+  {
+   "index": 0,
+   "z": 4e-05,
+   "hatch_angle_deg": 0.0,
+   "n_vectors": 103,
+   "scan_length": 2.4337
+  },
+  {
+   "index": 1,
+   "z": 8e-05,
+   "hatch_angle_deg": 67.0,
+   "n_vectors": 263,
+   "scan_length": 2.4337000582812798
+  },
+  {
+   "index": 2,
+   "z": 0.00012000000000000002,
+   "hatch_angle_deg": 134.0,
+   "n_vectors": 245,
+   "scan_length": 2.433696437932317
+  },
+  {
+   "note": "297 more layers omitted here; examples/full_part.py writes them all"
+  }
+ ],
+ "part": {
+  "voxel_pitch": 0.0005,
+  "solid_volume": 1.28e-06
+ },
+ "thermal": {
+  "max_interlayer_temperature": 356.21285759701857,
+  "overheat_threshold": 600.0,
+  "overheated_volume_fraction": 0.0,
+  "absorbed_energy": 43047.05338756662
+ },
+ "distortion": {
+  "max_on_plate": 4.0799724549602783e-05,
+  "max_after_release": 7.602307958563954e-05,
+  "inherent_strain": {
+   "xx": -0.003,
+   "yy": -0.003,
+   "zz": 0.0,
+   "source": "assumed order of magnitude; not calibrated"
+  },
+  "recoater_clearance": 4e-05,
+  "voxel_layers_at_recoater_risk": 0
+ },
+ "spatter": {
+  "spatter_volume": 5.445991445000003e-13,
+  "particles_per_metre": 16841.755770107913,
+  "particles_in_build": 5492333.028607527,
+  "ejection_temperature": 2236.637451171875,
+  "fraction_on_plate": 0.38304080704995674,
+  "fraction_on_next_layer": 0.024311206909192216,
+  "particles_on_part": 132640.0,
+  "state_at_landing": {
+   "solid": 0.9719497353333627,
+   "partly_solid": 0.013006055807269901,
+   "molten": 0.01504420885936744
+  },
+  "on_part_not_solid": 64720.0,
+  "median_travel": 0.1713331340824613,
+  "peak_height": {
+   "median": 0.002896459244459121,
+   "p95": 0.020324641789705947,
+   "highest": 0.0633131907978568
+  },
+  "landing_temperature_median": 303.42790928860063,
+  "biot_max": 0.0006474178003522416,
+  "layers_simulated": 30,
+  "model": "rate from symbolic regression (arXiv:2501.08922, Table 5) with assumed efficiency 0.71; sizes fitted to O'Brien et al. 2026 (captured particles), speeds and angles from O'Brien et al. 2025",
+  "gas_flow": "detailed/2d-laminar-flow-solve+prescribed-wall-jet",
+  "tier": "fast/empirical-ejection+ballistic",
+  "oversize_diameter": 8.8e-05,
+  "oversize_ejected": 56376,
+  "flaw_sites": 2285,
+  "flaw_sites_not_solid": 2037
+ },
+ "validation_status": {
+  "melt_pool": "absorptivity fitted on MeltpoolNet conduction-mode rows (median depth error 12-20 %); keyhole depth not validated",
+  "defects": "lack-of-fusion criterion from the literature; keyhole boundary not validated",
+  "thermal": "checked against exact solutions; not compared with measurements; voxel-size dependent",
+  "distortion": "checked against exact solutions; inherent strain is an assumed default, not calibrated",
+  "spatter": "amount, sizes and transport calibrated to one nickel-alloy experiment (O'Brien et al. 2026); carried over to 316L without validation",
+  "melt_pool_detailed": "one numerical parameter fitted to four measured 316L tracks (Myers et al. 2023), two held out; this is one of the fitted conditions",
+  "powder": "packing compared with one published DEM benchmark; layer height unresolved",
+  "pores": "not compared with CT or density measurements"
+ },
+ "powder": {
+  "packing_fraction": 0.140729347061651,
+  "coverage": 0.4774193548387097,
+  "mean_height": 4.222358977911588e-05,
+  "roughness": 1.476075008838795e-05,
+  "gap": 9e-05,
+  "recoater_speed": 0.1,
+  "tier": "patch/dem-3d-soft-sphere"
+ },
+ "melt_pool_detailed": {
+  "depth": 8.8e-05,
+  "width": 0.00015999999999999999,
+  "length": 0.000831,
+  "depression": 7.32791801292784e-05,
+  "absorptivity": 0.47608424053383175,
+  "peak_temperature": 3690.564195322554,
+  "liquid_surface_temperature": 2236.637451171875,
+  "unmelted_fraction": 0.0,
+  "overlap_depth_ratio": 2.1999999999999997,
+  "overlap_width_ratio": 1.5999999999999999,
+  "tier": "detailed/dynamic-free-surface-flow"
+ },
+ "pores": {
+  "relative_density": 0.9972504579450956,
+  "lack_of_fusion_porosity": 0.0,
+  "keyhole_porosity": 0.002749542054904451,
+  "worst_voxel_porosity": 0.0027794600245631493,
+  "pores_drawn": {
+   "lack_of_fusion": 0,
+   "keyhole": 121622,
+   "spatter": 2285
+  },
+  "preheat_range_K": [
+   352.7787729704585,
+   356.2137282029786
+  ],
+  "tier": "fast/geometric-lof+assumed-keyhole",
+  "sources": {
+   "lack_of_fusion": "geometric model of Tang et al. (2017); pool variability assumed",
+   "keyhole": "assumed slope above an unvalidated keyhole boundary",
+   "spatter": "fast-tier spatter sites",
+   "preheat": "fast/layer-lumped-conduction"
+  },
+  "spatter_sites": 2285
+ },
+ "seconds": 360.48292684555054
+}
