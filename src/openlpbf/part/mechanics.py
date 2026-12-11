@@ -131,6 +131,8 @@ class DistortionResult:
     top_rise: np.ndarray              # per voxel layer: largest upward displacement of its top surface when it was laid (m)
     inherent_strain: InherentStrain
     tier: str = TIER
+    elements: np.ndarray | None = None    # (m, 3) voxel indices of the part's elements
+    stress: np.ndarray | None = None      # (m, 6) Pa at element centres, on the plate: xx, yy, zz, xy, yz, zx
 
     def nodes(self) -> np.ndarray:
         """Undeformed node coordinates (m), relative to the grid origin."""
@@ -170,6 +172,8 @@ def simulate_distortion(grid: np.ndarray, pitch: float, material: Material, inhe
     U, R = np.zeros(ndof), np.zeros(ndof)
     top_rise = np.zeros(nz)
     fe = F @ inherent_strain.vector
+    all_elems = np.argwhere(grid); eid = -np.ones(grid.shape, dtype=int); eid[grid] = np.arange(len(all_elems))
+    Bc, eps = _B(0.0, 0.0, 0.0, pitch), np.zeros((len(all_elems), 6))
     for k in range(nz):
         elems = np.argwhere(grid[:, :, :k + 1])
         new = np.argwhere(grid[:, :, k:k + 1]) + np.array([0, 0, k])
@@ -182,6 +186,7 @@ def simulate_distortion(grid: np.ndarray, pitch: float, material: Material, inhe
         idx = np.where(act & ~fixed)[0]
         du = np.zeros(ndof); du[idx] = _solve(A[idx][:, idx], f[idx])
         U += du
+        eps[eid[elems[:, 0], elems[:, 1], elems[:, 2]]] += du[d] @ Bc.T      # strain since each element was laid
         R += A @ du - f                      # force the plate exerts on the part (non-zero only at fixed dofs)
         topn = np.unique(nd.reshape(-1, 8, 3)[:, 4:, 2])
         top_rise[k] = max(float(U[topn].max()), 0.0)
@@ -212,4 +217,6 @@ def simulate_distortion(grid: np.ndarray, pitch: float, material: Material, inhe
         idx = np.where(act & ~hold)[0]
         ur = np.zeros(ndof); ur[idx] = _solve(A[idx][:, idx], load[idx])
         released = (U + ur).reshape(-1, 3)
-    return DistortionResult(pitch, grid.shape, U.reshape(-1, 3), released, act.reshape(-1, 3)[:, 0], top_rise, inherent_strain)
+    stress = (eps - inherent_strain.vector) @ _elasticity(material.youngs_modulus, material.poisson_ratio).T
+    return DistortionResult(pitch, grid.shape, U.reshape(-1, 3), released, act.reshape(-1, 3)[:, 0], top_rise, inherent_strain,
+                            elements=all_elems, stress=stress)

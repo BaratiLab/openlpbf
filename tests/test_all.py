@@ -920,3 +920,34 @@ def test_spatter_eject_min_diameter_samples_only_the_tail():
     assert len(tail) == pytest.approx(n_full, abs=5 * n_full ** 0.5)                 # same expected count as the full draw
     assert np.median(tail.diameter) == pytest.approx(np.median(full.diameter[full.diameter > 88e-6]), rel=0.05)
     assert set(np.unique(tail.vector_index)) <= {0, 1} and (tail.along >= 0).all() and (tail.along <= 1).all()
+
+
+def test_microstructure_solidification_conditions():
+    from openlpbf.microstructure import solidification, SolidificationAlloy
+    s = solidification("IN625", 195.0, 0.8, 100e-6)
+    assert s.tier.startswith("fast/") and len(s.depth) == len(s.gradient) == len(s.rate)
+    assert s.rate.max() == pytest.approx(0.8, rel=0.02) and s.rate.min() < 0.5 * s.rate.max()     # R = V at the tail, small at the bottom
+    assert np.allclose(s.cooling_rate, s.gradient * s.rate)
+    assert 1e5 < s.solid_cooling_rate < 1e7 and 0.5 < s.spacing_kf.min() * 1e6 < s.spacing_kf.max() * 1e6 < 3.0
+    fast = solidification("IN625", 195.0, 1.2, 100e-6)
+    assert fast.solid_cooling_rate > s.solid_cooling_rate and fast.spacing_kf.mean() < s.spacing_kf.mean()
+    # Rosenthal limit on the centre line: dT/dx = 2 pi k (T - T0)^2 / q, so the mean rate between two temperatures is known
+    m = ol.get_material("IN625").near_melting(); q = m.absorptivity * 195.0
+    x = lambda T: q / (2 * np.pi * m.conductivity * (T - 293.0))
+    assert s.solid_cooling_rate == pytest.approx(0.8 * (1563.0 - 1273.0) / (x(1273.0) - x(1563.0)), rel=0.05)
+    ti = solidification("Ti-6Al-4V", 280.0, 1.2, 100e-6)
+    assert ti.martensite is True and ti.spacing_kf is None and ti.spacing_law is None
+    steel = solidification("316L", 300.0, 1.0, 100e-6)
+    assert steel.spacing_law.mean() * 1e6 == pytest.approx(80.0 * steel.cooling_rate.mean() ** -0.33, rel=0.05)
+    with pytest.raises(ValueError):
+        solidification("316L", 5.0, 3.0, 100e-6)
+
+
+def test_distortion_reports_stress_in_equilibrium():
+    from openlpbf.part.mechanics import InherentStrain, simulate_distortion
+    grid = np.ones((12, 4, 6), bool)
+    r = simulate_distortion(grid, 1e-3, ol.get_material("IN625"), InherentStrain(-0.002, -0.002, 0.0), release=None)
+    assert r.stress.shape == (grid.sum(), 6) and len(r.elements) == grid.sum()
+    sx = np.array([r.stress[r.elements[:, 2] == k, 0].mean() for k in range(6)])
+    assert sx[-1] > 0 and sx[-1] < 0.002 * 208e9 / (1 - 0.28) * 1.05          # tensile at the top, bounded by the fully constrained value
+    assert sx[0] > sx[-1] * 0.2 and np.isfinite(r.stress).all()

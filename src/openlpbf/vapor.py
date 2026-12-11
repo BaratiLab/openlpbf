@@ -26,7 +26,8 @@ MOLAR_MASS = {"Fe": 0.05585, "Cr": 0.05200, "Ni": 0.05869, "Mn": 0.05494, "Mo": 
 COMPOSITION = {  # nominal weight fractions; elements without data here (Si, Nb, C, ...) are left out
     "316L": {"Fe": 0.665, "Cr": 0.17, "Ni": 0.12, "Mo": 0.025, "Mn": 0.02},
     "Ti-6Al-4V": {"Ti": 0.90, "Al": 0.06, "V": 0.04},
-    "IN718": {"Ni": 0.555, "Cr": 0.19, "Fe": 0.185, "Mo": 0.03, "Ti": 0.009, "Al": 0.005}}
+    "IN718": {"Ni": 0.555, "Cr": 0.19, "Fe": 0.185, "Mo": 0.03, "Ti": 0.009, "Al": 0.005},
+    "IN625": {"Ni": 0.66, "Cr": 0.25, "Fe": 0.04, "Mo": 0.05}}   # mole fractions rounded from the nominal composition, Nb left out
 
 
 def element_pressure(element: str, T) -> np.ndarray:

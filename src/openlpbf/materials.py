@@ -81,8 +81,15 @@ _MATERIALS = {
     "IN718": Material("IN718", 8190.0, 435.0, 11.2, 1673.0, 3190.0, 0.178, _MPN,
                       youngs_modulus=200e9, poisson_ratio=0.29, latent_heat=2.1e5,
                       viscosity=7.0e-3, surface_tension=1.85, dgamma_dT=-1.1e-4, latent_heat_vapor=6.4e6, molar_mass=0.0578),
+    "IN625": Material("IN625", 8440.0, 560.0, 16.0, 1623.0, 3000.0, 0.43,
+                      "properties and absorptivity listed by Gan et al., Integr. Mater. Manuf. Innov. 8 (2019), Table 1 "
+                      "(absorptivity fitted there to one bare-plate track; melting point is the liquidus)",
+                      table=((298.0, 8440.0, 411.0, 9.4), (1563.0, 8440.0, 720.0, 30.1)),
+                      table_source="linear solid-property fits of Gan et al. (2019), Table 1",
+                      youngs_modulus=208e9, poisson_ratio=0.28, latent_heat=2.9e5,
+                      viscosity=7.0e-3, surface_tension=1.8, dgamma_dT=-2.0e-5, latent_heat_vapor=6.4e6, molar_mass=0.0598),
 }
-_ALIASES = {"ss316l": "316L", "316l": "316L", "ti64": "Ti-6Al-4V", "ti-6al-4v": "Ti-6Al-4V",
+_ALIASES = {"in625": "IN625", "inconel 625": "IN625", "inconel625": "IN625", "ss316l": "316L", "316l": "316L", "ti64": "Ti-6Al-4V", "ti-6al-4v": "Ti-6Al-4V",
             "in718": "IN718", "inconel 718": "IN718", "inconel718": "IN718"}
 
 

@@ -1,0 +1,295 @@
+{
+ "IN625 AM-Bench 2018-02": {
+  "beam_diameter_um": 100.0,
+  "absorptivity": 0.43,
+  "cases": {
+   "A": {
+    "power_W": 150.0,
+    "speed_m_s": 0.4,
+    "pool_length_um": {
+     "measured": 659,
+     "uncertainty": 21,
+     "model": 296,
+     "model_85um_beam": 295
+    },
+    "solid_cooling_rate_K_s": {
+     "measured": 620000.0,
+     "uncertainty": 80000.0,
+     "model": 1470000.0,
+     "model_85um_beam": 1460000.0
+    },
+    "solidification_cooling_rate_K_s_model": [
+     1580000.0,
+     2090000.0
+    ],
+    "spacing_kurz_fisher_um_model": [
+     1.09,
+     1.44
+    ],
+    "spacing_with_prefactor_0.98_um": [
+     0.25,
+     0.33
+    ]
+   },
+   "B": {
+    "power_W": 195.0,
+    "speed_m_s": 0.8,
+    "pool_length_um": {
+     "measured": 782,
+     "uncertainty": 21,
+     "model": 356,
+     "model_85um_beam": 359,
+     "model_free_surface_solver": 413
+    },
+    "solid_cooling_rate_K_s": {
+     "measured": 935000.0,
+     "uncertainty": 143000.0,
+     "model": 2260000.0,
+     "model_85um_beam": 2250000.0
+    },
+    "solidification_cooling_rate_K_s_model": [
+     2350000.0,
+     3210000.0
+    ],
+    "spacing_kurz_fisher_um_model": [
+     0.93,
+     1.38
+    ],
+    "spacing_with_prefactor_0.98_um": [
+     0.21,
+     0.31
+    ],
+    "spacing_um_measured_range": [
+     0.2,
+     1.0
+    ],
+    "free_surface_solver_depth_width_um": [
+     40,
+     128
+    ]
+   },
+   "C": {
+    "power_W": 195.0,
+    "speed_m_s": 1.2,
+    "pool_length_um": {
+     "measured": 754,
+     "uncertainty": 46,
+     "model": 341,
+     "model_85um_beam": 347
+    },
+    "solid_cooling_rate_K_s": {
+     "measured": 1280000.0,
+     "uncertainty": 394000.0,
+     "model": 3390000.0,
+     "model_85um_beam": 3380000.0
+    },
+    "solidification_cooling_rate_K_s_model": [
+     4380000.0,
+     4840000.0
+    ],
+    "spacing_kurz_fisher_um_model": [
+     0.83,
+     1.24
+    ],
+    "spacing_with_prefactor_0.98_um": [
+     0.19,
+     0.28
+    ]
+   }
+  },
+  "cooling_rate_ratio_model_over_measured": [
+   2.37,
+   2.42,
+   2.65
+  ],
+  "mean_abs_error_pct": {
+   "pool_length": 54.8,
+   "solid_cooling_rate": 147.9
+  }
+ },
+ "IN718 cell size (Huynh et al. 2022)": {
+  "speeds_m_s": [
+   0.2,
+   0.5,
+   0.9,
+   1.4,
+   2.2
+  ],
+  "model_min_median_max_um": {
+   "125 W": [
+    [
+     0.51,
+     0.51,
+     0.56
+    ],
+    [
+     0.37,
+     0.38,
+     0.42
+    ],
+    [
+     0.31,
+     0.31,
+     0.34
+    ],
+    [
+     0.27,
+     0.27,
+     0.27
+    ],
+    [
+     0.23,
+     0.23,
+     0.23
+    ]
+   ],
+   "200 W": [
+    [
+     0.59,
+     0.6,
+     0.67
+    ],
+    [
+     0.44,
+     0.44,
+     0.47
+    ],
+    [
+     0.36,
+     0.36,
+     0.38
+    ],
+    [
+     0.31,
+     0.31,
+     0.32
+    ],
+    [
+     0.27,
+     0.27,
+     0.27
+    ]
+   ],
+   "350 W": [
+    [
+     0.71,
+     0.72,
+     0.78
+    ],
+    [
+     0.53,
+     0.53,
+     0.57
+    ],
+    [
+     0.43,
+     0.43,
+     0.44
+    ],
+    [
+     0.38,
+     0.38,
+     0.44
+    ],
+    [
+     0.32,
+     0.32,
+     0.34
+    ]
+   ]
+  },
+  "measured_plot_range_um": [
+   0.3,
+   0.8
+  ],
+  "measured_trend": "cell size decreases with scan speed at every power",
+  "assumed_beam_diameter_um": 80,
+  "note": "per-sample values are only in the paper's figure, so this is a range and trend check"
+ },
+ "nominal_parameters_model_only": {
+  "316L 300 W 1.0 m/s": {
+   "gradient_K_per_m": [
+    2610997.820122739,
+    16679479.594807696
+   ],
+   "rate_m_per_s": [
+    0.14452101923828595,
+    0.9996755838868863
+   ],
+   "cooling_rate_K_per_s": [
+    2410535.391405801,
+    2610150.770358586
+   ],
+   "spacing_kurz_fisher_um": null,
+   "spacing_empirical_um": [
+    0.6103660103028196,
+    0.6266030838943192
+   ],
+   "solid_cooling_rate_K_per_s": 1724631.8633243623,
+   "solid_range_K": [
+    1673.0,
+    1273.0
+   ],
+   "martensite": null,
+   "pool_length_um": 571.8329846199487,
+   "pool_depth_um": 48.026276268129465,
+   "tier": "fast/eagar-tsai-solidification",
+   "source": "spacing law of Katayama and Matsunawa (1984) for austenitic stainless steel; liquidus and solidus approximate handbook values"
+  },
+  "Ti-6Al-4V 280 W 1.2 m/s": {
+   "gradient_K_per_m": [
+    5300886.677797096,
+    26559403.318063926
+   ],
+   "rate_m_per_s": [
+    0.19165281182722244,
+    1.1998372697615045
+   ],
+   "cooling_rate_K_per_s": [
+    5090184.326360213,
+    6360201.3988032
+   ],
+   "spacing_kurz_fisher_um": null,
+   "spacing_empirical_um": null,
+   "solid_cooling_rate_K_per_s": 3686433.5724166445,
+   "solid_range_K": [
+    1878.0,
+    1273.0
+   ],
+   "martensite": true,
+   "pool_length_um": 341.98005031022524,
+   "pool_depth_um": 50.518902431155986,
+   "tier": "fast/eagar-tsai-solidification",
+   "source": "martensite cooling rate of Ahmed and Rack (1998); liquidus and solidus approximate"
+  },
+  "IN718 285 W 0.96 m/s": {
+   "gradient_K_per_m": [
+    2416901.1245345497,
+    18709485.998170137
+   ],
+   "rate_m_per_s": [
+    0.11466665905543073,
+    0.9591514921289821
+   ],
+   "cooling_rate_K_per_s": [
+    2145354.25205453,
+    2318174.319925528
+   ],
+   "spacing_kurz_fisher_um": null,
+   "spacing_empirical_um": [
+    0.3967087635852185,
+    0.4069821195551167
+   ],
+   "solid_cooling_rate_K_per_s": 1624037.6885014826,
+   "solid_range_K": [
+    1533.0,
+    1273.0
+   ],
+   "martensite": null,
+   "pool_length_um": 549.8607462331715,
+   "pool_depth_um": 35.92705002596356,
+   "tier": "fast/eagar-tsai-solidification",
+   "source": "spacing law as used by Huynh et al., Metallogr. Microstruct. Anal. 11 (2022); liquidus and solidus approximate handbook values"
+  }
+ }
+}

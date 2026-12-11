@@ -910,7 +910,7 @@ flaw sites in the pore map. Three layers (20, 110, 250) keep full flight records
 
 Read these numbers with their limits:
 
-- Nothing at part scale has been compared with a built part, a CT scan or a distortion measurement.
+- Compared with published CT, distortion and thermography data in the next section; the fast tiers do not pass.
 - The two melt-pool tiers disagree here. The fast tier gives 118 um depth and labels the track "keyhole"; the
   free-surface solver, which was fitted to measured tracks at this power and speed, gives 88 um. The pore map's
   0.27 % porosity comes entirely from the fast tier's keyhole label and an assumed pore rate, so it is not a prediction.
@@ -918,6 +918,79 @@ Read these numbers with their limits:
 - Spatter sizes, speeds, efficiency and the 3 m/s gas layer are carried over from a nickel-alloy experiment.
 - "Too large to remelt" is a size threshold (wider than the pool depth), not a simulation of the remelting.
 - Distortion uses an assumed inherent strain of -0.3 %, and heat build-up is small because the part is small.
+
+## Part-scale checks against published CT, distortion and microstructure data
+
+No measurements from this lab were used; everything here is from open publications, tabulated in
+`docs/validation/data` or quoted in the scripts. Summary: the fast tiers do **not** pass.
+
+### Porosity against X-ray CT (`scripts/validate_porosity.py`)
+
+![Model against CT porosity](docs/validation/porosity_validation.png)
+
+| Data | Result |
+| --- | --- |
+| Ti-6Al-4V, 35 CT values (Data in Brief 2023, doi:10.1016/j.dib.2023.108911; ProX DMP 320, hatch 82 um, layer 60 um) | rank correlation 0.09; 49 % within a factor of 3; the model calls none of the 35 samples dense, CT finds below 0.1 % for most at 1.0 to 1.6 m/s |
+| 316L, 13 CT values (Anwar et al., Materials 18, 435, 2025; Concept Laser M2) | rank correlation 0.65; none within a factor of 3; 3 of 7 lack-of-fusion samples and 2 of 2 dense samples labelled correctly |
+| EOS M290 vendor sets for Ti-6Al-4V, IN718, 316L (values as widely quoted; not re-checked against a source) | Ti-6Al-4V and IN718 are called lack of fusion (7.8 % and 2.3 %), 316L dense |
+
+What this shows: the lack-of-fusion boundary is too pessimistic (pools about 5 to 16 % too small where CT says the
+part is dense), and the keyhole number does not order the measured porosity (rank correlation 0.17), while scan speed
+does (-0.60). An empirical fit, porosity ~ P^1.25 v^-4.7, predicts held-out Ti-6Al-4V values to a factor of 2.5; it is
+reported in the JSON and is not used by the package. The spot size of that machine is assumed (80 um). No tabulated CT
+data was found for IN718.
+
+### Distortion: AM-Bench 2018-01 bridge (`scripts/validate_ambench_bridge.py`)
+
+![AM-Bench bridge](docs/validation/ambench_bridge.png)
+
+The IN625 bridge (75 x 5 x 12 mm, twelve legs) deflects 1.276 mm at ridge 1 after the legs are cut. One parameter was
+fitted to that one number: an in-plane inherent strain of -0.0012 (the package default, -0.003, gives 3.2 mm). With
+that strain the stress near the top of the bridge on the plate is 259 MPa (neutron diffraction: about 250 MPa;
+contour method: about 600 MPa) and the elastic strain there is 1.2e-3 (X-ray: 6e-4 to 2e-3). Near the plate the
+model gives +81 MPa where the measurements give 0 to -200 MPa. Leg spacing, the attached end and the deflection
+profile between ridges were not available as numbers, so the geometry is approximate and the profile shape is
+unchecked. `simulate_distortion` now also returns the stress on the plate.
+
+### Microstructure (`openlpbf.microstructure`, `scripts/validate_microstructure.py`)
+
+![Solidification model](docs/validation/microstructure_validation.png)
+
+`solidification()` is new: thermal gradient, solidification rate and cooling rate along the trailing liquidus
+boundary of the conduction field, cell spacing from the Kurz-Fisher relation or a published power law, and a
+martensite flag for Ti-6Al-4V. Against the AM-Bench 2018-02 IN625 tracks (thermography):
+
+| Track | Pool length, measured / model (um) | Cooling rate solidus to 1273 K, measured / model (K/s) |
+| --- | --- | --- |
+| 150 W, 0.4 m/s | 659 / 296 | 6.2e5 / 1.5e6 |
+| 195 W, 0.8 m/s | 782 / 356 (free-surface solver: 413) | 9.4e5 / 2.3e6 |
+| 195 W, 1.2 m/s | 754 / 341 | 1.3e6 / 3.4e6 |
+
+The pool is half the measured length and the solid cools 2.4 to 2.7 times too fast, in both tiers for length. The
+trend with speed is right. Cell spacing for the 195 W, 0.8 m/s track is 0.9 to 1.4 um with the theoretical
+prefactor (measured 0.2 to 1.0 um). For IN718 the predicted cell size, 0.23 to 0.78 um falling with speed, lies in
+the 0.3 to 0.8 um range plotted by Huynh et al. (2022); only the range and trend could be compared. Grain structure,
+texture and phases are not modelled, and nothing was compared for 316L or Ti-6Al-4V microstructure.
+
+## Whole-part defect maps for three alloys
+
+`examples/defect_maps.py` builds the bracket at 42 combinations of power (100 to 400 W) and speed (0.4 to 2.0 m/s)
+for Ti-6Al-4V, IN718 and 316L with the same beam (100 um), hatch (100 um) and layer (40 um), and maps expected
+lack-of-fusion and keyhole porosity through the part (`docs/demo/defect_maps.json`).
+
+![Defect maps](docs/demo/defect_maps.png)
+
+| Alloy | Lack of fusion / desirable / keyhole points | Fastest desirable point | At 250 W, 1.0 m/s |
+| --- | --- | --- | --- |
+| Ti-6Al-4V | 19 / 8 / 15 | 350 W, 2.0 m/s | desirable, 0.009 % |
+| IN718 | 27 / 5 / 10 | 400 W, 1.6 m/s | lack of fusion, 1.5 % |
+| 316L | 17 / 5 / 20 | 300 W, 1.6 m/s | keyhole, 0.06 % |
+
+The ordering follows from the inputs: 316L has the highest fitted absorptivity (0.44) and reaches the keyhole
+threshold first; IN718 uses an uncalibrated absorptivity of 0.18, so its lack-of-fusion region is the largest and
+is the least reliable of the three. Within this small part the map is uniform to four digits, because the
+layer-start temperature varies by less than 3 K; the model has no edge, overhang or turnaround effects. Given the
+CT comparison above, read the regime boundaries as pessimistic on both sides and the percentages as relative only.
 
 ## Full build record
 

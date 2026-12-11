@@ -1,0 +1,17 @@
+# 316L, Concept Laser M2, beam diameter 125 um, hatch 70 um, layer 50 um, constant 100 J/mm3, X-ray CT volume density.
+# Source: Anwar, Merighe, Kancharla, Kombaiah, Kouraytem, Materials 18 (2025) 435, doi:10.3390/ma18020435 (CC BY), Table 1.
+# defect: the authors' description of the dominant flaw.
+sample,power_W,speed_mm_s,density_pct,defect
+a,50,143,94.71,lack_of_fusion
+b,70,200,98.80,lack_of_fusion
+c,90,257,92.57,lack_of_fusion
+d,110,314,90.36,lack_of_fusion
+e,130,371,91.17,lack_of_fusion
+f,150,429,96.61,lack_of_fusion
+g,170,486,97.81,lack_of_fusion
+h,190,543,99.88,dense
+i,210,600,99.75,dense
+j,230,657,99.63,balling
+k,250,714,99.38,balling
+l,270,771,98.41,balling
+m,290,829,98.06,balling

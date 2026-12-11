@@ -17,7 +17,8 @@ For every voxel of the part:
   ``Build.spatter``) is added as individual sites.
 
 The map is an expectation; ``pores`` is one random draw of discrete pores from
-it. None of this is validated against CT or density measurements.
+it. Compared with two published CT data sets in ``scripts/validate_porosity.py``:
+the lack-of-fusion boundary is too pessimistic and the magnitudes are not predictive.
 """
 from __future__ import annotations
 from dataclasses import dataclass

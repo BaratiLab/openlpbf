@@ -1,0 +1,33 @@
+{
+ "measured": {
+  "deflection_ridge_1_mm": 1.276,
+  "stress_xx_MPa": {
+   "contour_bottom": -200,
+   "contour_top": 600,
+   "neutron_z0.7": 0,
+   "neutron_z11": 250,
+   "contour_uncertainty": 50
+  },
+  "xray_strain_xx_top": [
+   0.0006,
+   0.002
+  ]
+ },
+ "model": {
+  "0.50 mm": {
+   "elements": 25760,
+   "deflection_at_ridge_1_for_strain_-0.003_mm": 3.222,
+   "fitted_inherent_strain": -0.00119,
+   "stress_xx_MPa": {
+    "z=0.25-0.75 mm": 81,
+    "z=11-12 mm": 259,
+    "z=8 mm (bottom of the solid bridge)": 88
+   },
+   "elastic_strain_xx_top": 0.0012
+  }
+ },
+ "fitted_to": "deflection at ridge 1 (one number, one parameter)",
+ "independent_checks": "stress and strain on the plate; shape of the deflection profile is model only",
+ "assumptions": "equal leg gaps, no tapered end, last leg stays attached, isotropic in-plane inherent strain, linear elastic, no plasticity on release",
+ "yield_note": "as-built IN625 yields near 700 MPa; a linear-elastic result above that is not physical"
+}
