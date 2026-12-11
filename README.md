@@ -579,6 +579,35 @@ about 90 um at 300 W). The mismatch is structural, not a matter of
 coefficients: the flat surface lets peak temperature follow the absorbed flux,
 where a real vapour depression holds the surface near boiling.
 
+## Track cross-sections of Myers et al. (2023)
+
+The paper's supplementary Table S4 gives the measured cross-section of each 316L bare-plate track (mean of six
+measurements). `scripts/calibrate_myers2023.py` compares the cavity model with it, using the paper's own score:
+the mean of the absolute errors in cross-sectional area and in width-to-depth ratio.
+
+| Power, speed | Measured depth / width (µm) | Cavity model, defaults | Cavity model, refitted |
+|---|---|---|---|
+| 300 W, 0.4 m/s | 197 / 260 | 255 / 228 | 193 / 255 |
+| 300 W, 0.7 m/s (held out) | 121 / 174 | 155 / 181 | 86 / 170 |
+| 300 W, 1.0 m/s | 78.9 / 161 | 99 / 150 | 70 / 145 |
+| 300 W, 1.6 m/s | 45.2 / 148 | 54 / 122 | 42 / 117 |
+| 150 W, 1.0 m/s | 31.0 / 105 | 33 / 102 | 33 / 102 |
+| 450 W, 1.0 m/s (held out) | 155 / 181 | 232 / 182 | 156 / 188 |
+| Score, four fitted / two held out / all six | | 21.9 / 27.8 / 23.9 % | 12.0 / 19.1 / 14.4 % |
+
+The refit changes one number, the liquid conductivity factor, from 3 to 5 (per-hit absorptivity stays 0.30; chosen
+from a 3 x 2 x 2 grid on four conditions, grid of 30,000 cells). The paper's FLOW-3D model, with two coefficients
+fitted to all six conditions, scored 17.7 % (their Figure S1c).
+
+**The refit is not the package default.** On 39 held-out tracks from the literature compilation the factor of 5
+makes keyhole-labelled depths worse (median error 10 % -> 36 %, bias -36 %, 19 tracks) and the other tracks less
+over-predicted (+115 % -> +71 %, 13 "desirable" tracks). One factor does not serve both data sets; pass
+`liquid_k_factor=5.0` for this machine and beam. Using the alloy boiling point instead of the single-species one
+changed the score by about one point either way and was not adopted. On the same six tracks the fast tier
+over-predicts depth by a median 36 %, plain conduction under-predicts by 31 %, the flat-surface flow solver by
+66 %, and the deforming-surface solver over-predicts depth by 24 % and under-predicts width by 22 %.
+Results: `docs/validation/myers2023_calibration.json`, `myers2023_calibration_crosscheck.csv`.
+
 ## Melt pool with a deforming surface
 
 ```python

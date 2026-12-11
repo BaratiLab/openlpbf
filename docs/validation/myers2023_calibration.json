@@ -1,0 +1,425 @@
+{
+ "grid": [
+  {
+   "liquid_k_factor": 3.0,
+   "absorptivity_per_hit": 0.25,
+   "boiling_point": "element",
+   "score_pct": 17.2,
+   "depth_error_pct": [
+    17,
+    -8,
+    -17,
+    -7
+   ],
+   "width_error_pct": [
+    -14,
+    -14,
+    -27,
+    -10
+   ]
+  },
+  {
+   "liquid_k_factor": 3.0,
+   "absorptivity_per_hit": 0.25,
+   "boiling_point": "alloy",
+   "score_pct": 15.8,
+   "depth_error_pct": [
+    19,
+    3,
+    -8,
+    -7
+   ],
+   "width_error_pct": [
+    -16,
+    -12,
+    -24,
+    -10
+   ]
+  },
+  {
+   "liquid_k_factor": 3.0,
+   "absorptivity_per_hit": 0.3,
+   "boiling_point": "element",
+   "score_pct": 21.9,
+   "depth_error_pct": [
+    29,
+    25,
+    18,
+    7
+   ],
+   "width_error_pct": [
+    -12,
+    -7,
+    -18,
+    -3
+   ]
+  },
+  {
+   "liquid_k_factor": 3.0,
+   "absorptivity_per_hit": 0.3,
+   "boiling_point": "alloy",
+   "score_pct": 28.3,
+   "depth_error_pct": [
+    38,
+    41,
+    38,
+    8
+   ],
+   "width_error_pct": [
+    -14,
+    -5,
+    -15,
+    -3
+   ]
+  },
+  {
+   "liquid_k_factor": 4.0,
+   "absorptivity_per_hit": 0.25,
+   "boiling_point": "element",
+   "score_pct": 13.7,
+   "depth_error_pct": [
+    -9,
+    -28,
+    -17,
+    -6
+   ],
+   "width_error_pct": [
+    -11,
+    -18,
+    -26,
+    -10
+   ]
+  },
+  {
+   "liquid_k_factor": 4.0,
+   "absorptivity_per_hit": 0.25,
+   "boiling_point": "alloy",
+   "score_pct": 14.8,
+   "depth_error_pct": [
+    4,
+    -19,
+    -17,
+    -6
+   ],
+   "width_error_pct": [
+    -9,
+    -15,
+    -26,
+    -10
+   ]
+  },
+  {
+   "liquid_k_factor": 4.0,
+   "absorptivity_per_hit": 0.3,
+   "boiling_point": "element",
+   "score_pct": 13.8,
+   "depth_error_pct": [
+    10,
+    0,
+    12,
+    5
+   ],
+   "width_error_pct": [
+    -6,
+    -8,
+    -17,
+    -3
+   ]
+  },
+  {
+   "liquid_k_factor": 4.0,
+   "absorptivity_per_hit": 0.3,
+   "boiling_point": "alloy",
+   "score_pct": 15.4,
+   "depth_error_pct": [
+    18,
+    6,
+    13,
+    5
+   ],
+   "width_error_pct": [
+    -7,
+    -7,
+    -18,
+    -3
+   ]
+  },
+  {
+   "liquid_k_factor": 5.0,
+   "absorptivity_per_hit": 0.25,
+   "boiling_point": "element",
+   "score_pct": 21.6,
+   "depth_error_pct": [
+    -32,
+    -35,
+    -16,
+    -6
+   ],
+   "width_error_pct": [
+    -14,
+    -20,
+    -23,
+    -10
+   ]
+  },
+  {
+   "liquid_k_factor": 5.0,
+   "absorptivity_per_hit": 0.25,
+   "boiling_point": "alloy",
+   "score_pct": 18.3,
+   "depth_error_pct": [
+    -22,
+    -35,
+    -16,
+    -6
+   ],
+   "width_error_pct": [
+    -9,
+    -20,
+    -23,
+    -10
+   ]
+  },
+  {
+   "liquid_k_factor": 5.0,
+   "absorptivity_per_hit": 0.3,
+   "boiling_point": "element",
+   "score_pct": 12.0,
+   "depth_error_pct": [
+    -2,
+    -11,
+    -7,
+    6
+   ],
+   "width_error_pct": [
+    -2,
+    -10,
+    -21,
+    -3
+   ]
+  },
+  {
+   "liquid_k_factor": 5.0,
+   "absorptivity_per_hit": 0.3,
+   "boiling_point": "alloy",
+   "score_pct": 12.6,
+   "depth_error_pct": [
+    0,
+    -16,
+    -6,
+    6
+   ],
+   "width_error_pct": [
+    -4,
+    -10,
+    -21,
+    -3
+   ]
+  }
+ ],
+ "best": {
+  "liquid_k_factor": 5.0,
+  "absorptivity_per_hit": 0.3,
+  "boiling_point": "element",
+  "score_pct": 12.0,
+  "depth_error_pct": [
+   -2,
+   -11,
+   -7,
+   6
+  ],
+  "width_error_pct": [
+   -2,
+   -10,
+   -21,
+   -3
+  ]
+ },
+ "recalibrated": {
+  "fit_score_pct": 12.0,
+  "held_out_score_pct": 19.1,
+  "all_six_score_pct": 14.4,
+  "fit": [
+   {
+    "power": 300.0,
+    "speed": 0.4,
+    "depth_um": 193,
+    "width_um": 255,
+    "area_um2": 38620.0,
+    "measured": {
+     "area_um2": 31500.0,
+     "width_um": 260.0,
+     "depth_um": 197.0
+    },
+    "depth_error_pct": -2,
+    "width_error_pct": -2
+   },
+   {
+    "power": 300.0,
+    "speed": 1.0,
+    "depth_um": 70,
+    "width_um": 145,
+    "area_um2": 7740.0,
+    "measured": {
+     "area_um2": 9350.0,
+     "width_um": 161.0,
+     "depth_um": 78.9
+    },
+    "depth_error_pct": -11,
+    "width_error_pct": -10
+   },
+   {
+    "power": 300.0,
+    "speed": 1.6,
+    "depth_um": 42,
+    "width_um": 117,
+    "area_um2": 3880.0,
+    "measured": {
+     "area_um2": 4550.0,
+     "width_um": 148.0,
+     "depth_um": 45.2
+    },
+    "depth_error_pct": -7,
+    "width_error_pct": -21
+   },
+   {
+    "power": 150.0,
+    "speed": 1.0,
+    "depth_um": 33,
+    "width_um": 102,
+    "area_um2": 2690.0,
+    "measured": {
+     "area_um2": 2310.0,
+     "width_um": 105.0,
+     "depth_um": 31.0
+    },
+    "depth_error_pct": 6,
+    "width_error_pct": -3
+   }
+  ],
+  "held_out": [
+   {
+    "power": 300.0,
+    "speed": 0.7,
+    "depth_um": 86,
+    "width_um": 170,
+    "area_um2": 11880.0,
+    "measured": {
+     "area_um2": 15700.0,
+     "width_um": 174.0,
+     "depth_um": 121.0
+    },
+    "depth_error_pct": -29,
+    "width_error_pct": -2
+   },
+   {
+    "power": 450.0,
+    "speed": 1.0,
+    "depth_um": 156,
+    "width_um": 188,
+    "area_um2": 22870.0,
+    "measured": {
+     "area_um2": 20500.0,
+     "width_um": 181.0,
+     "depth_um": 155.0
+    },
+    "depth_error_pct": 0,
+    "width_error_pct": 4
+   }
+  ]
+ },
+ "before": {
+  "fit_score_pct": 21.9,
+  "held_out_score_pct": 27.8,
+  "all_six_score_pct": 23.9,
+  "fit": [
+   {
+    "power": 300.0,
+    "speed": 0.4,
+    "depth_um": 255,
+    "width_um": 228,
+    "area_um2": 40710.0,
+    "measured": {
+     "area_um2": 31500.0,
+     "width_um": 260.0,
+     "depth_um": 197.0
+    },
+    "depth_error_pct": 29,
+    "width_error_pct": -12
+   },
+   {
+    "power": 300.0,
+    "speed": 1.0,
+    "depth_um": 99,
+    "width_um": 150,
+    "area_um2": 10770.0,
+    "measured": {
+     "area_um2": 9350.0,
+     "width_um": 161.0,
+     "depth_um": 78.9
+    },
+    "depth_error_pct": 25,
+    "width_error_pct": -7
+   },
+   {
+    "power": 300.0,
+    "speed": 1.6,
+    "depth_um": 54,
+    "width_um": 122,
+    "area_um2": 4980.0,
+    "measured": {
+     "area_um2": 4550.0,
+     "width_um": 148.0,
+     "depth_um": 45.2
+    },
+    "depth_error_pct": 18,
+    "width_error_pct": -18
+   },
+   {
+    "power": 150.0,
+    "speed": 1.0,
+    "depth_um": 33,
+    "width_um": 102,
+    "area_um2": 2860.0,
+    "measured": {
+     "area_um2": 2310.0,
+     "width_um": 105.0,
+     "depth_um": 31.0
+    },
+    "depth_error_pct": 7,
+    "width_error_pct": -3
+   }
+  ],
+  "held_out": [
+   {
+    "power": 300.0,
+    "speed": 0.7,
+    "depth_um": 155,
+    "width_um": 181,
+    "area_um2": 19800.0,
+    "measured": {
+     "area_um2": 15700.0,
+     "width_um": 174.0,
+     "depth_um": 121.0
+    },
+    "depth_error_pct": 28,
+    "width_error_pct": 4
+   },
+   {
+    "power": 450.0,
+    "speed": 1.0,
+    "depth_um": 232,
+    "width_um": 182,
+    "area_um2": 27330.0,
+    "measured": {
+     "area_um2": 20500.0,
+     "width_um": 181.0,
+     "depth_um": 155.0
+    },
+    "depth_error_pct": 50,
+    "width_error_pct": 0
+   }
+  ]
+ },
+ "flow3d_best_all_six_score_pct": 17.7
+}
