@@ -710,6 +710,51 @@ improve agreement with measurements**:
   absorption, beam rays that follow the walls, and a rim for displaced liquid.
 - Single-valued surface: no necking, collapse, pores or spatter.
 
+## Melt pool with a moving free surface (recoil-driven)
+
+`melt_pool_free_flow` (tier `detailed/dynamic-free-surface-flow`, compiled C core, needs a C compiler) is the first
+model here in which recoil pressure drives the liquid: the pressure on the free surface is recoil plus surface
+tension, the surface is a height function that moves with the liquid and conserves its volume, the beam is ray
+traced onto the current surface, and evaporation cools every exposed face.
+
+```python
+from openlpbf.detailed import melt_pool_free_flow
+r = melt_pool_free_flow(ol.get_material("316L"), 300, 1.0, 100e-6, preheat=299.0, dx=8e-6)
+r.pool.depth, r.pool.width, r.depression_depth, r.absorptivity, r.peak_temperature
+```
+
+**It has one fitted numerical parameter.** Left alone, the scheme grows grid-scale liquid jets and drills without
+limit (300 W, 1.0 m/s ran to 370 um deep). A volume-conserving smoothing of the surface between liquid columns
+(`surface_diffusivity`) stops that, and the answer depends on it strongly: at 300 W, 1.0 m/s the depth is 104, 80,
+72 and 56 um for 2, 3, 5 and 10 x 10^-6 m^2/s. `scripts/calibrate_free_flow.py` fitted it to four of the six
+measured tracks of Myers et al. (2023) and held two out; everything else is at its default (per-hit absorptivity
+0.30, evaporation and recoil coefficients 1).
+
+| Power, speed | Measured depth / width / area (um, um, um^2) | Model (3 x 10^-6 m^2/s, 8 um cells) | Absorbed | Peak T (K) |
+|---|---|---|---|---|
+| 150 W, 1.0 m/s | 31 / 105 / 2310 | 32 / 112 / 2690 | 0.30 | 3100 |
+| 300 W, 1.6 m/s | 45 / 148 / 4550 | 56 / 144 / 5120 | 0.43 | 3770 |
+| 300 W, 1.0 m/s | 79 / 161 / 9350 | 80 / 160 / 8580 | 0.48 | 3750 |
+| 300 W, 0.4 m/s | 197 / 260 / 31500 | 216 / 288 / 32770 | 0.68 | 3760 |
+| 300 W, 0.7 m/s (held out) | 121 / 174 / 15700 | 128 / 208 / 15490 | 0.57 | 3670 |
+| 450 W, 1.0 m/s (held out) | 155 / 181 / 20500 | 136 / 224 / 16900 | 0.60 | 3960 |
+
+- Score (the paper's: mean error in area and in width-to-depth ratio): 8.6 % on the four fitted tracks, 18.2 % on the
+  two held out, 11.8 % on all six. The paper's FLOW-3D fit, with two coefficients fitted to all six, scored 17.7 %.
+- Peak temperature was not fitted. It is 3100 K at 150 W and 3670 to 3960 K from 300 to 450 W, against a measured
+  3300 to 3700 K, and no longer climbs with power as it does in the flat-surface models (3710 to 5330 K).
+- The surface stays above 2050 K for 240 to 1100 um behind the beam at 300 W and above (the paper shows roughly
+  450 to 600 um; the flat-surface solver gave 140 um).
+- Grid check at 5 um cells: 150 W, 1.0 m/s gives 30 / 110 / 2600 and 300 W, 1.6 m/s gives 55 / 140 / 4850, within
+  5 % of the 8 um runs. The deeper cases were not rerun at 5 um.
+
+Limits: the surface is single-valued, so the keyhole cannot close on itself and no pores or spatter form; surface
+cells are whole cells; the contact line is pinned at the solid; no plume, gas flow, powder or buoyancy. Widths of
+the two held-out tracks are 20 to 24 % too wide. The solidified bead stands 18 to 32 um above the plate in the
+300 W and 450 W runs, which looks too high and was not compared with a measurement. The fit is to one alloy, one
+machine and one beam size: other alloys, beams and powder are unvalidated. Run times at 8 um cells on one core:
+13 s to 5 min, and 17 min at 0.4 m/s. Results: `docs/validation/free_flow_calibration_8um.json`.
+
 ## Part-level pore map
 
 ```python

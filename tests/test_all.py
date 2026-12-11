@@ -815,3 +815,21 @@ def test_flow_solver_c_backend_matches_numpy():
     assert b.max_speed == pytest.approx(a.max_speed, rel=1e-2)
     with pytest.raises(ValueError):
         meltflow.melt_pool_flow(m, 150.0, 1.0, 100e-6, 0.3, backend="fortran")
+
+
+def test_free_flow_solver_depression_and_temperature():
+    from openlpbf.detailed import freeflow, meltflow
+    if meltflow._compile("_freeflow_kernel.c") is None:
+        pytest.skip("no C compiler")
+    m = ol.get_material("316L")
+    lo = freeflow.melt_pool_free_flow(m, 150.0, 1.0, 100e-6, preheat=299.0, dx=8e-6)
+    hi = freeflow.melt_pool_free_flow(m, 300.0, 1.6, 100e-6, preheat=299.0, dx=8e-6)
+    assert lo.tier == "detailed/dynamic-free-surface-flow"
+    assert 0.0 < lo.depression_depth < hi.depression_depth < hi.pool.depth + 1e-9
+    assert 20e-6 < lo.pool.depth < 45e-6 and 80e-6 < lo.pool.width < 130e-6          # measured 31 and 105 um
+    assert hi.absorptivity > lo.absorptivity >= 0.29
+    assert 2500.0 < lo.peak_temperature < 4500.0 and 2500.0 < hi.peak_temperature < 4500.0
+    assert 0.0 <= hi.evaporated_power < 0.2 * hi.absorbed_power
+    assert (hi.cell_type[:, :, 0] == 2).all() and hi.surface.shape == hi.surface_temperature.shape
+    with pytest.raises(ValueError):
+        freeflow.melt_pool_free_flow(ol.get_material("316L"), 150.0, 1.0, 100e-6, absorptivity=1.5)

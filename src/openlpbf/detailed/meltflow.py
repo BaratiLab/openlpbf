@@ -87,35 +87,43 @@ class _Params(ctypes.Structure):
                    ("nT", _I), ("T0", _D), ("dT", _D), ("k_of_T", _P), ("psat_of_T", _P), ("qev_of_T", _P)])
 
 
-_KERNEL: list = []
+_LIBS: dict = {}
 
 
-def _kernel():
-    """The compiled time loop, built once per machine with the system C compiler; None if that is not possible."""
-    if _KERNEL:
-        return _KERNEL[0]
+def _compile(source: str):
+    """Build (once per machine) and load a C kernel shipped next to this file; None if there is no C compiler."""
+    if source in _LIBS:
+        return _LIBS[source]
     lib = None
     try:
-        src = Path(__file__).with_name("_meltflow_kernel.c")
+        src = Path(__file__).with_name(source)
         cc = os.environ.get("CC") or shutil.which("gcc") or shutil.which("cc") or shutil.which("clang")
         if cc and src.exists():
             tag = hashlib.sha1(src.read_bytes() + cc.encode()).hexdigest()[:12]
             cache = Path(os.environ.get("OPENLPBF_CACHE") or Path(tempfile.gettempdir()) / f"openlpbf-{os.getuid()}")
             cache.mkdir(parents=True, exist_ok=True)
-            so = cache / f"meltflow_{tag}.so"
+            so = cache / f"{src.stem}_{tag}.so"
             if not so.exists():
-                tmp = cache / f"meltflow_{tag}_{os.getpid()}.so"
+                tmp = cache / f"{src.stem}_{tag}_{os.getpid()}.so"
                 base = [cc, "-O3", "-march=native", "-shared", "-fPIC", str(src), "-o", str(tmp), "-lm"]
                 if subprocess.run(base[:3] + ["-fopenmp"] + base[3:], capture_output=True).returncode != 0:
                     subprocess.run(base, capture_output=True, check=True)
                 os.replace(tmp, so)
             lib = ctypes.CDLL(str(so))
-            dp = ctypes.POINTER(ctypes.c_double)
-            lib.meltflow_advance.argtypes = [ctypes.POINTER(_Params)] + [dp] * 7 + [ctypes.c_double, dp]
-            lib.meltflow_advance.restype = ctypes.c_int
     except (OSError, subprocess.CalledProcessError):
         lib = None
-    _KERNEL.append(lib)
+    _LIBS[source] = lib
+    return lib
+
+
+def _kernel():
+    """The compiled time loop of the flat-surface solver; None if it cannot be built."""
+    lib = _compile("_meltflow_kernel.c")
+    if lib is not None and not getattr(lib, "_ready", False):
+        dp = ctypes.POINTER(ctypes.c_double)
+        lib.meltflow_advance.argtypes = [ctypes.POINTER(_Params)] + [dp] * 7 + [ctypes.c_double, dp]
+        lib.meltflow_advance.restype = ctypes.c_int
+        lib._ready = True
     return lib
 
 
