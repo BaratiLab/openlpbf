@@ -579,6 +579,30 @@ about 90 um at 300 W). The mismatch is structural, not a matter of
 coefficients: the flat surface lets peak temperature follow the absorbed flux,
 where a real vapour depression holds the surface near boiling.
 
+### The 6.67 us thermal video
+
+`scripts/digitize_myers2023_video.py` reads the paper's supplementary video (316L, 300 W, four speeds; 964 usable
+frames) back into numbers through its own colour bar and axis ticks. The video is not in this repository; the
+measurements are in `docs/validation/myers2023_video_6p67us.json`.
+
+| Speed (m/s) | Video, region >= 2800 K, length / width (um) | Flat-surface flow solver | Blank (saturated) core, length / width | Measured track width |
+|---|---|---|---|---|
+| 0.4 | 194 / 178 | 114 / 126 | 123 / 103 | 260 |
+| 0.7 | 240 / 172 | 102 / 112 | 167 / 91 | 174 |
+| 1.0 | 220 / 170 | 105 / 86 | 123 / 90 | 161 |
+| 1.6 | 197 / 172 | 97 / 79 | 106 / 84 | 148 |
+
+![Thermal video against the model](docs/validation/myers2023_video_6p67us.png)
+
+- The model's hot region is about half as long and half to two-thirds as wide as the video's.
+- At this exposure the core is blank in over 90 % of frames, so the video gives no peak temperature.
+- The video's hot width stays near 175 um at every speed while the track width falls from 260 to 148 um, and at
+  1.6 m/s it is wider than the track. A region above 2800 K cannot be wider than what melted, so the mapped area
+  is broadened by something other than the melt surface (blur, glare from the saturated core, or the plume).
+  The video's sizes are an upper bound for the model, not a target.
+- Limits of the reading: temperatures come from a compressed video's colours (roughly +/-100 K), and the
+  deforming-surface solver was not compared because its saved surface fields were not kept in a usable form.
+
 ### Evaporation coefficient 0.05
 
 The paper's FLOW-3D fit used an accommodation coefficient of 0.05, outside the 0.5 to 1.22 scanned above. At 0.05
