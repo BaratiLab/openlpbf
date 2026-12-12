@@ -62,6 +62,15 @@ def part_with_dots(w, h, az, entry=None, colour=(150.0, 142.0, 135.0), ghost=0.3
         fp.draw_part(sub, np.zeros_like(GRID), np.zeros(3), az, scale=scale, centre=(w * 0.47, h * 0.56), dots=(entry["xyz"].astype(float), cols, np.full(len(cols), 1)))
     return sub
 
+LOGO = Image.open(os.path.join(ROOT, "docs/logo/openlpbf_logo_dark.png")).convert("RGBA")
+
+def s_title(seconds=3.5):
+    im = Image.new("RGBA", (W, H), tuple(BG[::-1]) + (255,)); lg = LOGO.resize((760, int(760 * LOGO.size[1] / LOGO.size[0])), Image.LANCZOS)
+    im.alpha_composite(lg, ((W - 760) // 2, 210)); dr = ImageDraw.Draw(im)
+    t = "Laser powder bed fusion, simulated from the machine to the pores"; dr.text(((W - dr.textlength(t, font=FONT(20))) / 2, 450), t, font=FONT(20), fill=GREY)
+    fr = np.array(im.convert("RGB"))[..., ::-1]; n = int(seconds * FPS)
+    for i in range(n): yield (fr * min(1.0, (i + 1) / 12, (n - i) / 10)).astype(np.uint8)
+
 # ---- step 1: the machine ----
 def s_machine():
     cap = cv2.VideoCapture(argv[4])
@@ -180,10 +189,11 @@ def s_end(seconds=10.0):
                            "Nothing here has been compared with a part built in this lab.")):
         dr.text((108, y + 26 + 25 * k), l, font=FONT(14), fill=WHITE)
     dr.text((90, y + 160), "github.com/BaratiLab/openlpbf", font=FONT(18, True), fill=ORANGE)
+    lg = LOGO.resize((330, int(330 * LOGO.size[1] / LOGO.size[0])), Image.LANCZOS); im = im.convert("RGBA"); im.alpha_composite(lg, (W - 330 - 80, 24)); im = im.convert("RGB")
     fr = np.array(im)[..., ::-1]
     for _ in range(int(seconds * FPS)): yield fr
 
-SCENES = (s_machine, s_slice, s_build, s_results, s_params, s_alloys, s_checks, s_end)
+SCENES = (s_title, s_machine, s_slice, s_build, s_results, s_params, s_alloys, s_checks, s_end)
 if __name__ == "__main__":
     if len(argv) > 8:
         want = sorted(float(s_) for s_ in argv[7].split(",")); n = 0; grabbed = 0

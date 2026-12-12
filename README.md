@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/openlpbf_logo_dark.svg">
+    <img src="docs/logo/openlpbf_logo_light.svg" alt="OpenLPBF" width="460">
+  </picture>
+</p>
+
 # OpenLPBF
 
 Open-source simulation of laser powder bed fusion, from part file to build record.
@@ -1027,7 +1034,7 @@ the fitted data. The whole-process film uses these maps.
 numbered steps: machine, slicing, the build, the finished part, laser parameters against defects, three alloys, and
 the checks against published measurements (`docs/media/openlpbf_whole_process.mp4`).
 
-Logo proposals, not yet chosen, are in `docs/logo` (`proposals.png`, `proposals_round2.png`).
+The logo (`docs/logo/openlpbf_logo_dark.svg`, `_light.svg`, `openlpbf_mark.svg`) shows a melt pool in section; the other proposals are kept beside it.
 
 ## Full build record
 
