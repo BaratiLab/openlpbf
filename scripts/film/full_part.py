@@ -336,6 +336,8 @@ NODE_U = np.zeros((NXg + 1, NYg + 1, NZg + 1)); NODE_U.reshape(-1)[:] = UMAG
 VOX_U = NODE_U[:-1, :-1, :-1]
 PORES = Z["pores"]; KEYP = PORES[PORES[:, 4] == 1]; KEYP = KEYP[np.random.default_rng(0).choice(len(KEYP), min(len(KEYP), 1500), replace=False)]
 
+FLAW_NOTE = "keyhole term is an assumed rate; lack of fusion: none"
+
 def results_frame(i, n):
     img = np.zeros((H, W, 3), np.uint8); img[:] = (25, 20, 15); az = -62.0 + 50.0 * i / n; PW_ = 400
     def panel(x0, colour, **kw):
@@ -354,7 +356,7 @@ def results_frame(i, n):
     P = REC["pores"]; D = REC["distortion"]; S_ = REC["spatter"]
     for x0, title, lines in ((20, "Heat build-up", [f"temperature of each layer when the next one starts", f"352.8 to {np.nanmax(Z['interlayer']):.1f} K: almost no build-up (plate at 353 K)", "tier: layer-lumped conduction"]),
                              (440, "Distortion after release", [f"largest movement {D['max_after_release'] * 1e6:.0f} µm, drawn 40× larger", f"{D['max_on_plate'] * 1e6:.0f} µm while on the plate; no recoater contact predicted", "tier: inherent strain, strain value assumed"]),
-                             (860, "Flaws", [f"red: {len(SITES):,} spatter particles too large to remelt", f"blue: keyhole pores, relative density {P['relative_density']:.2%}", "keyhole term is an assumed rate; lack of fusion: none"])):
+                             (860, "Flaws", [f"red: {len(SITES):,} spatter particles too large to remelt", f"blue: keyhole pores, relative density {P['relative_density']:.2%}", FLAW_NOTE])):
         dr.text((x0 + 8, 122), title, font=FONT(16, True), fill=(232, 234, 237))
         for r_, l in enumerate(lines): dr.text((x0 + 8, 540 + 24 * r_), l, font=FONT(13), fill=(200, 205, 210) if r_ < 2 else (154, 164, 175))
     for x0, lo, hi in ((20, "352.5 K", "356.5 K"), (440, "0", f"{UMAG.max():.0f} µm")):

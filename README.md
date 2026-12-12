@@ -1015,9 +1015,19 @@ is the least reliable of the three. Within this small part the map is uniform to
 layer-start temperature varies by less than 3 K; the model has no edge, overhang or turnaround effects. Given the
 CT comparison above, read the regime boundaries as pessimistic on both sides and the percentages as relative only.
 
+With `--calibrated` the same example uses the pore model fitted to the Ti-6Al-4V CT data for all three alloys and
+calls a point dense below 0.2 % (`docs/demo/defect_maps_calibrated.json`). A dense band now runs through each map:
+18, 15 and 18 dense points of 42 for Ti-6Al-4V, IN718 and 316L, against 8, 5 and 5 before. For IN718 and 316L this
+is a transfer from Ti-6Al-4V, and the slow, high-power corner (for example 350 W at 0.4 m/s, 9 to 16 %) lies outside
+the fitted data. The whole-process film uses these maps.
+
+![Defect maps with the CT-fitted pore model](docs/demo/defect_maps_calibrated.png)
+
 `scripts/film/whole_process.py` puts the whole chain into one film in the layout of the OpenWAAM film, as seven
 numbered steps: machine, slicing, the build, the finished part, laser parameters against defects, three alloys, and
 the checks against published measurements (`docs/media/openlpbf_whole_process.mp4`).
+
+Logo proposals, not yet chosen, are in `docs/logo` (`proposals.png`, `proposals_round2.png`).
 
 ## Full build record
 

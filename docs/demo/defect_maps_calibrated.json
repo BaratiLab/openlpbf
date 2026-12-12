@@ -1,0 +1,2945 @@
+{
+ "Ti-6Al-4V": {
+  "absorptivity": 0.38,
+  "absorptivity_source": "fit of steady Eagar-Tsai depth and width to 63 conduction-mode MeltpoolNet rows, 2026-12-07 (scripts/validate_meltpoolnet.py)",
+  "grid": [
+   {
+    "power_W": 100.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 3.18,
+    "lof_index": 1.472,
+    "pool_depth_um": 44.9,
+    "pool_width_um": 121.4,
+    "porosity_pct": 0.8926,
+    "lack_of_fusion_pct": 0.0286,
+    "keyhole_pct": 0.864,
+    "porosity_pct_min_max_in_part": [
+     0.8923,
+     0.8928
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 1553,
+     "keyhole": 199158,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 100.0,
+    "speed_m_s": 0.7,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 2.41,
+    "lof_index": 2.298,
+    "pool_depth_um": 34.1,
+    "pool_width_um": 104.2,
+    "porosity_pct": 0.7159,
+    "lack_of_fusion_pct": 0.6349,
+    "keyhole_pct": 0.0811,
+    "porosity_pct_min_max_in_part": [
+     0.7157,
+     0.7165
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 34843,
+     "keyhole": 35877,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 100.0,
+    "speed_m_s": 1.0,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 2.01,
+    "lof_index": 3.197,
+    "pool_depth_um": 27.8,
+    "pool_width_um": 94.3,
+    "porosity_pct": 1.7525,
+    "lack_of_fusion_pct": 1.7345,
+    "keyhole_pct": 0.0179,
+    "porosity_pct_min_max_in_part": [
+     1.7523,
+     1.7534
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 95238,
+     "keyhole": 7871,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 100.0,
+    "speed_m_s": 1.3,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 1.77,
+    "lof_index": 4.199,
+    "pool_depth_um": 23.5,
+    "pool_width_um": 87.5,
+    "porosity_pct": 2.6737,
+    "lack_of_fusion_pct": 2.6678,
+    "keyhole_pct": 0.0059,
+    "porosity_pct_min_max_in_part": [
+     2.6737,
+     2.6737
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 146571,
+     "keyhole": 2574,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 100.0,
+    "speed_m_s": 1.6,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 1.59,
+    "lof_index": 5.331,
+    "pool_depth_um": 20.4,
+    "pool_width_um": 82.4,
+    "porosity_pct": 3.3447,
+    "lack_of_fusion_pct": 3.3422,
+    "keyhole_pct": 0.0025,
+    "porosity_pct_min_max_in_part": [
+     3.3446,
+     3.3454
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 183683,
+     "keyhole": 1044,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 100.0,
+    "speed_m_s": 2.0,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 1.42,
+    "lof_index": 7.082,
+    "pool_depth_um": 17.2,
+    "pool_width_um": 77.1,
+    "porosity_pct": 3.9869,
+    "lack_of_fusion_pct": 3.9859,
+    "keyhole_pct": 0.001,
+    "porosity_pct_min_max_in_part": [
+     3.9865,
+     3.9882
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 199592,
+     "keyhole": 445,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 4.78,
+    "lof_index": 0.806,
+    "pool_depth_um": 67.5,
+    "pool_width_um": 148.1,
+    "porosity_pct": 1.9503,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 1.9503,
+    "porosity_pct_min_max_in_part": [
+     1.9497,
+     1.9506
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199583,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 0.7,
+    "regime": "desirable",
+    "keyhole_number": 3.61,
+    "lof_index": 1.348,
+    "pool_depth_um": 47.7,
+    "pool_width_um": 124.4,
+    "porosity_pct": 0.1858,
+    "lack_of_fusion_pct": 0.0028,
+    "keyhole_pct": 0.183,
+    "porosity_pct_min_max_in_part": [
+     0.1857,
+     0.1858
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 153,
+     "keyhole": 80530,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 1.0,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 3.02,
+    "lof_index": 1.823,
+    "pool_depth_um": 39.5,
+    "pool_width_um": 112.1,
+    "porosity_pct": 0.2041,
+    "lack_of_fusion_pct": 0.1636,
+    "keyhole_pct": 0.0405,
+    "porosity_pct_min_max_in_part": [
+     0.2039,
+     0.2042
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 9096,
+     "keyhole": 17697,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 1.3,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 2.65,
+    "lof_index": 2.309,
+    "pool_depth_um": 33.9,
+    "pool_width_um": 104.3,
+    "porosity_pct": 0.7413,
+    "lack_of_fusion_pct": 0.7279,
+    "keyhole_pct": 0.0134,
+    "porosity_pct_min_max_in_part": [
+     0.7412,
+     0.742
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 40005,
+     "keyhole": 5970,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 1.6,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 2.39,
+    "lof_index": 2.819,
+    "pool_depth_um": 29.9,
+    "pool_width_um": 98.7,
+    "porosity_pct": 1.4919,
+    "lack_of_fusion_pct": 1.4863,
+    "keyhole_pct": 0.0056,
+    "porosity_pct_min_max_in_part": [
+     1.4909,
+     1.4939
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 81621,
+     "keyhole": 2467,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 2.0,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 2.14,
+    "lof_index": 3.55,
+    "pool_depth_um": 25.8,
+    "pool_width_um": 93.1,
+    "porosity_pct": 2.3067,
+    "lack_of_fusion_pct": 2.3045,
+    "keyhole_pct": 0.0022,
+    "porosity_pct_min_max_in_part": [
+     2.3064,
+     2.307
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 126685,
+     "keyhole": 944,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 6.37,
+    "lof_index": 0.502,
+    "pool_depth_um": 99.4,
+    "pool_width_um": 171.6,
+    "porosity_pct": 3.4752,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 3.4752,
+    "porosity_pct_min_max_in_part": [
+     3.4742,
+     3.4758
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199583,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 0.7,
+    "regime": "keyhole",
+    "keyhole_number": 4.81,
+    "lof_index": 0.849,
+    "pool_depth_um": 68.3,
+    "pool_width_um": 140.5,
+    "porosity_pct": 0.3261,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.3261,
+    "porosity_pct_min_max_in_part": [
+     0.326,
+     0.3262
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 143530,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 1.0,
+    "regime": "desirable",
+    "keyhole_number": 4.03,
+    "lof_index": 1.219,
+    "pool_depth_um": 52.6,
+    "pool_width_um": 125.1,
+    "porosity_pct": 0.0722,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0722,
+    "porosity_pct_min_max_in_part": [
+     0.0722,
+     0.0722
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 31753,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 1.3,
+    "regime": "desirable",
+    "keyhole_number": 3.53,
+    "lof_index": 1.625,
+    "pool_depth_um": 42.7,
+    "pool_width_um": 115.8,
+    "porosity_pct": 0.0485,
+    "lack_of_fusion_pct": 0.0247,
+    "keyhole_pct": 0.0238,
+    "porosity_pct_min_max_in_part": [
+     0.0485,
+     0.0485
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 1354,
+     "keyhole": 10325,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 1.6,
+    "regime": "desirable",
+    "keyhole_number": 3.18,
+    "lof_index": 1.983,
+    "pool_depth_um": 37.3,
+    "pool_width_um": 109.5,
+    "porosity_pct": 0.1526,
+    "lack_of_fusion_pct": 0.1427,
+    "keyhole_pct": 0.0099,
+    "porosity_pct_min_max_in_part": [
+     0.152,
+     0.1536
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 7879,
+     "keyhole": 4439,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 2.0,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 2.85,
+    "lof_index": 2.442,
+    "pool_depth_um": 32.6,
+    "pool_width_um": 103.4,
+    "porosity_pct": 0.4868,
+    "lack_of_fusion_pct": 0.483,
+    "keyhole_pct": 0.0039,
+    "porosity_pct_min_max_in_part": [
+     0.4867,
+     0.4873
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 26525,
+     "keyhole": 1660,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 7.96,
+    "lof_index": 0.361,
+    "pool_depth_um": 131.2,
+    "pool_width_um": 193.1,
+    "porosity_pct": 5.4397,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 5.4397,
+    "porosity_pct_min_max_in_part": [
+     5.4382,
+     5.4406
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199582,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 0.7,
+    "regime": "keyhole",
+    "keyhole_number": 6.02,
+    "lof_index": 0.601,
+    "pool_depth_um": 92.4,
+    "pool_width_um": 155.5,
+    "porosity_pct": 0.5105,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.5105,
+    "porosity_pct_min_max_in_part": [
+     0.5104,
+     0.5106
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199582,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 1.0,
+    "regime": "desirable",
+    "keyhole_number": 5.04,
+    "lof_index": 0.841,
+    "pool_depth_um": 72.7,
+    "pool_width_um": 136.2,
+    "porosity_pct": 0.113,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.113,
+    "porosity_pct_min_max_in_part": [
+     0.113,
+     0.113
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 49639,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 1.3,
+    "regime": "desirable",
+    "keyhole_number": 4.42,
+    "lof_index": 1.08,
+    "pool_depth_um": 60.3,
+    "pool_width_um": 125.0,
+    "porosity_pct": 0.0373,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0373,
+    "porosity_pct_min_max_in_part": [
+     0.0373,
+     0.0373
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 16288,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 1.6,
+    "regime": "desirable",
+    "keyhole_number": 3.98,
+    "lof_index": 1.322,
+    "pool_depth_um": 51.6,
+    "pool_width_um": 117.7,
+    "porosity_pct": 0.0195,
+    "lack_of_fusion_pct": 0.004,
+    "keyhole_pct": 0.0155,
+    "porosity_pct_min_max_in_part": [
+     0.0195,
+     0.0195
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 215,
+     "keyhole": 6916,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 2.0,
+    "regime": "desirable",
+    "keyhole_number": 3.56,
+    "lof_index": 1.666,
+    "pool_depth_um": 43.2,
+    "pool_width_um": 111.1,
+    "porosity_pct": 0.0574,
+    "lack_of_fusion_pct": 0.0514,
+    "keyhole_pct": 0.006,
+    "porosity_pct_min_max_in_part": [
+     0.0574,
+     0.0574
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 2819,
+     "keyhole": 2627,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 9.55,
+    "lof_index": 0.281,
+    "pool_depth_um": 163.1,
+    "pool_width_um": 212.7,
+    "porosity_pct": 7.8447,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 7.8447,
+    "porosity_pct_min_max_in_part": [
+     7.8425,
+     7.8459
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199574,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 0.7,
+    "regime": "keyhole",
+    "keyhole_number": 7.22,
+    "lof_index": 0.466,
+    "pool_depth_um": 116.4,
+    "pool_width_um": 169.6,
+    "porosity_pct": 0.7362,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.7362,
+    "porosity_pct_min_max_in_part": [
+     0.736,
+     0.7363
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199573,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 1.0,
+    "regime": "desirable",
+    "keyhole_number": 6.04,
+    "lof_index": 0.647,
+    "pool_depth_um": 92.8,
+    "pool_width_um": 147.2,
+    "porosity_pct": 0.163,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.163,
+    "porosity_pct_min_max_in_part": [
+     0.1629,
+     0.163
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 71714,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 1.3,
+    "regime": "desirable",
+    "keyhole_number": 5.3,
+    "lof_index": 0.825,
+    "pool_depth_um": 78.0,
+    "pool_width_um": 133.5,
+    "porosity_pct": 0.0537,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0537,
+    "porosity_pct_min_max_in_part": [
+     0.0537,
+     0.0538
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 23576,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 1.6,
+    "regime": "desirable",
+    "keyhole_number": 4.78,
+    "lof_index": 0.994,
+    "pool_depth_um": 67.5,
+    "pool_width_um": 124.7,
+    "porosity_pct": 0.0223,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0223,
+    "porosity_pct_min_max_in_part": [
+     0.0223,
+     0.0223
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 9971,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 2.0,
+    "regime": "desirable",
+    "keyhole_number": 4.27,
+    "lof_index": 1.211,
+    "pool_depth_um": 57.4,
+    "pool_width_um": 117.3,
+    "porosity_pct": 0.0105,
+    "lack_of_fusion_pct": 0.0018,
+    "keyhole_pct": 0.0087,
+    "porosity_pct_min_max_in_part": [
+     0.0105,
+     0.0105
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 113,
+     "keyhole": 3823,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 11.15,
+    "lof_index": 0.23,
+    "pool_depth_um": 194.9,
+    "pool_width_um": 231.0,
+    "porosity_pct": 10.6907,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 10.6907,
+    "porosity_pct_min_max_in_part": [
+     10.6878,
+     10.6924
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199575,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 0.7,
+    "regime": "keyhole",
+    "keyhole_number": 8.43,
+    "lof_index": 0.38,
+    "pool_depth_um": 140.5,
+    "pool_width_um": 182.8,
+    "porosity_pct": 1.0033,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 1.0033,
+    "porosity_pct_min_max_in_part": [
+     1.003,
+     1.0035
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199574,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 1.0,
+    "regime": "keyhole",
+    "keyhole_number": 7.05,
+    "lof_index": 0.527,
+    "pool_depth_um": 113.0,
+    "pool_width_um": 157.8,
+    "porosity_pct": 0.2221,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.2221,
+    "porosity_pct_min_max_in_part": [
+     0.222,
+     0.2221
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 97643,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 1.3,
+    "regime": "desirable",
+    "keyhole_number": 6.18,
+    "lof_index": 0.67,
+    "pool_depth_um": 95.7,
+    "pool_width_um": 142.1,
+    "porosity_pct": 0.0732,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0732,
+    "porosity_pct_min_max_in_part": [
+     0.0732,
+     0.0733
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 32127,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 1.6,
+    "regime": "desirable",
+    "keyhole_number": 5.57,
+    "lof_index": 0.808,
+    "pool_depth_um": 83.5,
+    "pool_width_um": 131.5,
+    "porosity_pct": 0.0304,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0304,
+    "porosity_pct_min_max_in_part": [
+     0.0304,
+     0.0304
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 13277,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 2.0,
+    "regime": "desirable",
+    "keyhole_number": 4.98,
+    "lof_index": 0.976,
+    "pool_depth_um": 71.7,
+    "pool_width_um": 122.6,
+    "porosity_pct": 0.0119,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0119,
+    "porosity_pct_min_max_in_part": [
+     0.0118,
+     0.0119
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 5237,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 12.74,
+    "lof_index": 0.194,
+    "pool_depth_um": 226.8,
+    "pool_width_um": 247.9,
+    "porosity_pct": 13.9784,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 13.9784,
+    "porosity_pct_min_max_in_part": [
+     13.9747,
+     13.982
+    ],
+    "hottest_layer_start_K": 353.1,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199575,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 0.7,
+    "regime": "keyhole",
+    "keyhole_number": 9.63,
+    "lof_index": 0.321,
+    "pool_depth_um": 164.6,
+    "pool_width_um": 195.2,
+    "porosity_pct": 1.3119,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 1.3119,
+    "porosity_pct_min_max_in_part": [
+     1.3115,
+     1.3121
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199575,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 1.0,
+    "regime": "keyhole",
+    "keyhole_number": 8.06,
+    "lof_index": 0.446,
+    "pool_depth_um": 133.1,
+    "pool_width_um": 167.8,
+    "porosity_pct": 0.2904,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.2904,
+    "porosity_pct_min_max_in_part": [
+     0.2903,
+     0.2904
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 127730,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 1.3,
+    "regime": "desirable",
+    "keyhole_number": 7.07,
+    "lof_index": 0.566,
+    "pool_depth_um": 113.3,
+    "pool_width_um": 150.5,
+    "porosity_pct": 0.0958,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0958,
+    "porosity_pct_min_max_in_part": [
+     0.0957,
+     0.0958
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 42055,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 1.6,
+    "regime": "desirable",
+    "keyhole_number": 6.37,
+    "lof_index": 0.682,
+    "pool_depth_um": 99.4,
+    "pool_width_um": 138.7,
+    "porosity_pct": 0.0398,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0398,
+    "porosity_pct_min_max_in_part": [
+     0.0398,
+     0.0398
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 17416,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 2.0,
+    "regime": "desirable",
+    "keyhole_number": 5.7,
+    "lof_index": 0.83,
+    "pool_depth_um": 85.9,
+    "pool_width_um": 127.7,
+    "porosity_pct": 0.0155,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0155,
+    "porosity_pct_min_max_in_part": [
+     0.0155,
+     0.0155
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 6894,
+     "spatter": 0
+    }
+   }
+  ],
+  "desirable_points": 18,
+  "fastest_desirable": {
+   "power_W": 250.0,
+   "speed_m_s": 2.0,
+   "build_rate_cm3_h": 28.8
+  }
+ },
+ "IN718": {
+  "absorptivity": 0.178,
+  "absorptivity_source": "uncalibrated material default (MeltpoolNet (Akbari et al., Addit. Manuf. 55, 102817, 2022))",
+  "grid": [
+   {
+    "power_W": 100.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 2.91,
+    "lof_index": 2.061,
+    "pool_depth_um": 36.5,
+    "pool_width_um": 108.0,
+    "porosity_pct": 1.0192,
+    "lack_of_fusion_pct": 0.2899,
+    "keyhole_pct": 0.7293,
+    "porosity_pct_min_max_in_part": [
+     1.0188,
+     1.0194
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 15909,
+     "keyhole": 199497,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 100.0,
+    "speed_m_s": 0.7,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 2.2,
+    "lof_index": 3.582,
+    "pool_depth_um": 25.6,
+    "pool_width_um": 93.5,
+    "porosity_pct": 2.4112,
+    "lack_of_fusion_pct": 2.3428,
+    "keyhole_pct": 0.0684,
+    "porosity_pct_min_max_in_part": [
+     2.4109,
+     2.412
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 128775,
+     "keyhole": 29992,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 100.0,
+    "speed_m_s": 1.0,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 1.84,
+    "lof_index": 5.419,
+    "pool_depth_um": 19.9,
+    "pool_width_um": 85.5,
+    "porosity_pct": 3.5069,
+    "lack_of_fusion_pct": 3.4917,
+    "keyhole_pct": 0.0151,
+    "porosity_pct_min_max_in_part": [
+     3.5068,
+     3.5074
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 191990,
+     "keyhole": 6673,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 100.0,
+    "speed_m_s": 1.3,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 1.61,
+    "lof_index": 7.671,
+    "pool_depth_um": 16.2,
+    "pool_width_um": 80.1,
+    "porosity_pct": 4.2066,
+    "lack_of_fusion_pct": 4.2016,
+    "keyhole_pct": 0.005,
+    "porosity_pct_min_max_in_part": [
+     4.2065,
+     4.2073
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 199613,
+     "keyhole": 2315,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 100.0,
+    "speed_m_s": 1.6,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 1.45,
+    "lof_index": 10.412,
+    "pool_depth_um": 13.6,
+    "pool_width_um": 75.8,
+    "porosity_pct": 4.6807,
+    "lack_of_fusion_pct": 4.6786,
+    "keyhole_pct": 0.0021,
+    "porosity_pct_min_max_in_part": [
+     4.6796,
+     4.6821
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 199650,
+     "keyhole": 947,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 100.0,
+    "speed_m_s": 2.0,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 1.3,
+    "lof_index": 14.978,
+    "pool_depth_um": 11.1,
+    "pool_width_um": 71.2,
+    "porosity_pct": 5.1128,
+    "lack_of_fusion_pct": 5.112,
+    "keyhole_pct": 0.0008,
+    "porosity_pct_min_max_in_part": [
+     5.1127,
+     5.1135
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 199613,
+     "keyhole": 383,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 4.36,
+    "lof_index": 1.103,
+    "pool_depth_um": 59.2,
+    "pool_width_um": 124.4,
+    "porosity_pct": 1.6462,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 1.6462,
+    "porosity_pct_min_max_in_part": [
+     1.6453,
+     1.6478
+    ],
+    "hottest_layer_start_K": 353.4,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199612,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 0.7,
+    "regime": "keyhole",
+    "keyhole_number": 3.3,
+    "lof_index": 1.981,
+    "pool_depth_um": 37.9,
+    "pool_width_um": 107.3,
+    "porosity_pct": 0.2926,
+    "lack_of_fusion_pct": 0.1381,
+    "keyhole_pct": 0.1545,
+    "porosity_pct_min_max_in_part": [
+     0.2918,
+     0.2937
+    ],
+    "hottest_layer_start_K": 353.1,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 7643,
+     "keyhole": 67992,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 1.0,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 2.76,
+    "lof_index": 3.085,
+    "pool_depth_um": 27.8,
+    "pool_width_um": 99.1,
+    "porosity_pct": 0.746,
+    "lack_of_fusion_pct": 0.7118,
+    "keyhole_pct": 0.0342,
+    "porosity_pct_min_max_in_part": [
+     0.7441,
+     0.7486
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 39146,
+     "keyhole": 15099,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 1.3,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 2.42,
+    "lof_index": 4.11,
+    "pool_depth_um": 23.2,
+    "pool_width_um": 93.7,
+    "porosity_pct": 1.699,
+    "lack_of_fusion_pct": 1.6877,
+    "keyhole_pct": 0.0113,
+    "porosity_pct_min_max_in_part": [
+     1.6976,
+     1.7017
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 92675,
+     "keyhole": 4951,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 1.6,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 2.18,
+    "lof_index": 5.273,
+    "pool_depth_um": 19.9,
+    "pool_width_um": 89.7,
+    "porosity_pct": 2.6879,
+    "lack_of_fusion_pct": 2.6832,
+    "keyhole_pct": 0.0047,
+    "porosity_pct_min_max_in_part": [
+     2.6858,
+     2.6907
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 147306,
+     "keyhole": 1997,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 2.0,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 1.95,
+    "lof_index": 7.064,
+    "pool_depth_um": 16.8,
+    "pool_width_um": 85.5,
+    "porosity_pct": 3.6278,
+    "lack_of_fusion_pct": 3.6259,
+    "keyhole_pct": 0.0018,
+    "porosity_pct_min_max_in_part": [
+     3.6254,
+     3.6314
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 199311,
+     "keyhole": 858,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 5.81,
+    "lof_index": 0.727,
+    "pool_depth_um": 88.3,
+    "pool_width_um": 138.4,
+    "porosity_pct": 2.9335,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 2.9335,
+    "porosity_pct_min_max_in_part": [
+     2.9319,
+     2.9383
+    ],
+    "hottest_layer_start_K": 353.9,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199634,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 0.7,
+    "regime": "keyhole",
+    "keyhole_number": 4.39,
+    "lof_index": 1.181,
+    "pool_depth_um": 59.9,
+    "pool_width_um": 116.6,
+    "porosity_pct": 0.2768,
+    "lack_of_fusion_pct": 0.0015,
+    "keyhole_pct": 0.2753,
+    "porosity_pct_min_max_in_part": [
+     0.2767,
+     0.2771
+    ],
+    "hottest_layer_start_K": 353.4,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 92,
+     "keyhole": 120889,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 1.0,
+    "regime": "desirable",
+    "keyhole_number": 3.68,
+    "lof_index": 1.632,
+    "pool_depth_um": 45.5,
+    "pool_width_um": 107.8,
+    "porosity_pct": 0.1293,
+    "lack_of_fusion_pct": 0.0684,
+    "keyhole_pct": 0.0609,
+    "porosity_pct_min_max_in_part": [
+     0.1291,
+     0.1297
+    ],
+    "hottest_layer_start_K": 353.1,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 3689,
+     "keyhole": 26947,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 1.3,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 3.22,
+    "lof_index": 2.156,
+    "pool_depth_um": 36.5,
+    "pool_width_um": 102.4,
+    "porosity_pct": 0.2928,
+    "lack_of_fusion_pct": 0.2727,
+    "keyhole_pct": 0.0201,
+    "porosity_pct_min_max_in_part": [
+     0.2928,
+     0.2928
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 14911,
+     "keyhole": 8963,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 1.6,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 2.91,
+    "lof_index": 2.794,
+    "pool_depth_um": 30.1,
+    "pool_width_um": 98.4,
+    "porosity_pct": 0.5972,
+    "lack_of_fusion_pct": 0.5888,
+    "keyhole_pct": 0.0084,
+    "porosity_pct_min_max_in_part": [
+     0.5956,
+     0.5978
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 32297,
+     "keyhole": 3592,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 2.0,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 2.6,
+    "lof_index": 3.902,
+    "pool_depth_um": 24.0,
+    "pool_width_um": 94.3,
+    "porosity_pct": 1.1785,
+    "lack_of_fusion_pct": 1.1753,
+    "keyhole_pct": 0.0033,
+    "porosity_pct_min_max_in_part": [
+     1.1773,
+     1.1798
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 64666,
+     "keyhole": 1415,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 7.27,
+    "lof_index": 0.547,
+    "pool_depth_um": 117.3,
+    "pool_width_um": 152.3,
+    "porosity_pct": 4.5921,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 4.5921,
+    "porosity_pct_min_max_in_part": [
+     4.5895,
+     4.6028
+    ],
+    "hottest_layer_start_K": 354.4,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199634,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 0.7,
+    "regime": "keyhole",
+    "keyhole_number": 5.49,
+    "lof_index": 0.89,
+    "pool_depth_um": 81.9,
+    "pool_width_um": 123.9,
+    "porosity_pct": 0.4309,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.4309,
+    "porosity_pct_min_max_in_part": [
+     0.4307,
+     0.4316
+    ],
+    "hottest_layer_start_K": 353.8,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 189537,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 1.0,
+    "regime": "desirable",
+    "keyhole_number": 4.6,
+    "lof_index": 1.156,
+    "pool_depth_um": 63.9,
+    "pool_width_um": 114.3,
+    "porosity_pct": 0.0991,
+    "lack_of_fusion_pct": 0.0037,
+    "keyhole_pct": 0.0954,
+    "porosity_pct_min_max_in_part": [
+     0.099,
+     0.0992
+    ],
+    "hottest_layer_start_K": 353.4,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 205,
+     "keyhole": 41838,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 1.3,
+    "regime": "desirable",
+    "keyhole_number": 4.03,
+    "lof_index": 1.424,
+    "pool_depth_um": 52.6,
+    "pool_width_um": 108.7,
+    "porosity_pct": 0.0692,
+    "lack_of_fusion_pct": 0.0377,
+    "keyhole_pct": 0.0315,
+    "porosity_pct_min_max_in_part": [
+     0.0682,
+     0.0693
+    ],
+    "hottest_layer_start_K": 353.2,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 2032,
+     "keyhole": 13862,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 1.6,
+    "regime": "desirable",
+    "keyhole_number": 3.63,
+    "lof_index": 1.714,
+    "pool_depth_um": 44.7,
+    "pool_width_um": 104.7,
+    "porosity_pct": 0.1364,
+    "lack_of_fusion_pct": 0.1234,
+    "keyhole_pct": 0.0131,
+    "porosity_pct_min_max_in_part": [
+     0.1364,
+     0.1367
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 6856,
+     "keyhole": 5852,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 2.0,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 3.25,
+    "lof_index": 2.155,
+    "pool_depth_um": 37.0,
+    "pool_width_um": 100.7,
+    "porosity_pct": 0.3151,
+    "lack_of_fusion_pct": 0.31,
+    "keyhole_pct": 0.0051,
+    "porosity_pct_min_max_in_part": [
+     0.3148,
+     0.3152
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 16917,
+     "keyhole": 2193,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 8.72,
+    "lof_index": 0.44,
+    "pool_depth_um": 146.4,
+    "pool_width_um": 165.3,
+    "porosity_pct": 6.6226,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 6.6226,
+    "porosity_pct_min_max_in_part": [
+     6.6186,
+     6.6426
+    ],
+    "hottest_layer_start_K": 354.9,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199635,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 0.7,
+    "regime": "keyhole",
+    "keyhole_number": 6.59,
+    "lof_index": 0.724,
+    "pool_depth_um": 103.8,
+    "pool_width_um": 131.8,
+    "porosity_pct": 0.6215,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.6215,
+    "porosity_pct_min_max_in_part": [
+     0.6212,
+     0.6228
+    ],
+    "hottest_layer_start_K": 354.2,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199633,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 1.0,
+    "regime": "desirable",
+    "keyhole_number": 5.52,
+    "lof_index": 0.936,
+    "pool_depth_um": 82.3,
+    "pool_width_um": 119.5,
+    "porosity_pct": 0.1376,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.1376,
+    "porosity_pct_min_max_in_part": [
+     0.1375,
+     0.1378
+    ],
+    "hottest_layer_start_K": 353.7,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 60489,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 1.3,
+    "regime": "desirable",
+    "keyhole_number": 4.84,
+    "lof_index": 1.112,
+    "pool_depth_um": 68.7,
+    "pool_width_um": 113.7,
+    "porosity_pct": 0.0484,
+    "lack_of_fusion_pct": 0.0031,
+    "keyhole_pct": 0.0454,
+    "porosity_pct_min_max_in_part": [
+     0.0484,
+     0.0485
+    ],
+    "hottest_layer_start_K": 353.4,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 167,
+     "keyhole": 20037,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 1.6,
+    "regime": "desirable",
+    "keyhole_number": 4.36,
+    "lof_index": 1.289,
+    "pool_depth_um": 59.2,
+    "pool_width_um": 109.6,
+    "porosity_pct": 0.0399,
+    "lack_of_fusion_pct": 0.021,
+    "keyhole_pct": 0.0189,
+    "porosity_pct_min_max_in_part": [
+     0.0399,
+     0.0399
+    ],
+    "hottest_layer_start_K": 353.2,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 1142,
+     "keyhole": 8210,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 2.0,
+    "regime": "desirable",
+    "keyhole_number": 3.9,
+    "lof_index": 1.536,
+    "pool_depth_um": 50.0,
+    "pool_width_um": 105.7,
+    "porosity_pct": 0.0832,
+    "lack_of_fusion_pct": 0.0759,
+    "keyhole_pct": 0.0073,
+    "porosity_pct_min_max_in_part": [
+     0.083,
+     0.0833
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 4100,
+     "keyhole": 3282,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 10.17,
+    "lof_index": 0.369,
+    "pool_depth_um": 175.5,
+    "pool_width_um": 177.5,
+    "porosity_pct": 9.0257,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 9.0257,
+    "porosity_pct_min_max_in_part": [
+     9.02,
+     9.0592
+    ],
+    "hottest_layer_start_K": 355.3,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199697,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 0.7,
+    "regime": "keyhole",
+    "keyhole_number": 7.69,
+    "lof_index": 0.61,
+    "pool_depth_um": 125.8,
+    "pool_width_um": 140.2,
+    "porosity_pct": 0.847,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.847,
+    "porosity_pct_min_max_in_part": [
+     0.8465,
+     0.8492
+    ],
+    "hottest_layer_start_K": 354.5,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199636,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 1.0,
+    "regime": "desirable",
+    "keyhole_number": 6.43,
+    "lof_index": 0.81,
+    "pool_depth_um": 100.7,
+    "pool_width_um": 123.8,
+    "porosity_pct": 0.1875,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.1875,
+    "porosity_pct_min_max_in_part": [
+     0.1874,
+     0.1878
+    ],
+    "hottest_layer_start_K": 354.0,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 82452,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 1.3,
+    "regime": "desirable",
+    "keyhole_number": 5.64,
+    "lof_index": 0.943,
+    "pool_depth_um": 84.9,
+    "pool_width_um": 117.8,
+    "porosity_pct": 0.0618,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0618,
+    "porosity_pct_min_max_in_part": [
+     0.0618,
+     0.0619
+    ],
+    "hottest_layer_start_K": 353.7,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 27168,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 1.6,
+    "regime": "desirable",
+    "keyhole_number": 5.09,
+    "lof_index": 1.069,
+    "pool_depth_um": 73.7,
+    "pool_width_um": 113.6,
+    "porosity_pct": 0.0281,
+    "lack_of_fusion_pct": 0.0024,
+    "keyhole_pct": 0.0257,
+    "porosity_pct_min_max_in_part": [
+     0.0279,
+     0.0282
+    ],
+    "hottest_layer_start_K": 353.4,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 135,
+     "keyhole": 11222,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 2.0,
+    "regime": "desirable",
+    "keyhole_number": 4.55,
+    "lof_index": 1.234,
+    "pool_depth_um": 63.0,
+    "pool_width_um": 109.7,
+    "porosity_pct": 0.0261,
+    "lack_of_fusion_pct": 0.0161,
+    "keyhole_pct": 0.01,
+    "porosity_pct_min_max_in_part": [
+     0.0261,
+     0.0262
+    ],
+    "hottest_layer_start_K": 353.2,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 882,
+     "keyhole": 4482,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 11.63,
+    "lof_index": 0.318,
+    "pool_depth_um": 204.5,
+    "pool_width_um": 189.0,
+    "porosity_pct": 11.8019,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 11.8019,
+    "porosity_pct_min_max_in_part": [
+     11.7941,
+     11.8538
+    ],
+    "hottest_layer_start_K": 355.8,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199666,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 0.7,
+    "regime": "keyhole",
+    "keyhole_number": 8.79,
+    "lof_index": 0.528,
+    "pool_depth_um": 147.8,
+    "pool_width_um": 148.3,
+    "porosity_pct": 1.1075,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 1.1075,
+    "porosity_pct_min_max_in_part": [
+     1.1069,
+     1.1109
+    ],
+    "hottest_layer_start_K": 354.9,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199649,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 1.0,
+    "regime": "keyhole",
+    "keyhole_number": 7.35,
+    "lof_index": 0.715,
+    "pool_depth_um": 119.1,
+    "pool_width_um": 128.9,
+    "porosity_pct": 0.2451,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.2451,
+    "porosity_pct_min_max_in_part": [
+     0.245,
+     0.2457
+    ],
+    "hottest_layer_start_K": 354.3,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 107848,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 1.3,
+    "regime": "desirable",
+    "keyhole_number": 6.45,
+    "lof_index": 0.837,
+    "pool_depth_um": 101.0,
+    "pool_width_um": 121.3,
+    "porosity_pct": 0.0808,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0808,
+    "porosity_pct_min_max_in_part": [
+     0.0808,
+     0.081
+    ],
+    "hottest_layer_start_K": 353.9,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 35525,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 1.6,
+    "regime": "desirable",
+    "keyhole_number": 5.81,
+    "lof_index": 0.936,
+    "pool_depth_um": 88.3,
+    "pool_width_um": 117.0,
+    "porosity_pct": 0.0336,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0336,
+    "porosity_pct_min_max_in_part": [
+     0.0336,
+     0.0336
+    ],
+    "hottest_layer_start_K": 353.6,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 14743,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 2.0,
+    "regime": "desirable",
+    "keyhole_number": 5.2,
+    "lof_index": 1.059,
+    "pool_depth_um": 76.0,
+    "pool_width_um": 113.1,
+    "porosity_pct": 0.0158,
+    "lack_of_fusion_pct": 0.0028,
+    "keyhole_pct": 0.0131,
+    "porosity_pct_min_max_in_part": [
+     0.0158,
+     0.0159
+    ],
+    "hottest_layer_start_K": 353.4,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 153,
+     "keyhole": 5822,
+     "spatter": 0
+    }
+   }
+  ],
+  "desirable_points": 15,
+  "fastest_desirable": {
+   "power_W": 300.0,
+   "speed_m_s": 2.0,
+   "build_rate_cm3_h": 28.8
+  }
+ },
+ "316L": {
+  "absorptivity": 0.44,
+  "absorptivity_source": "fit of steady Eagar-Tsai depth and width to 66 conduction-mode MeltpoolNet rows, 2026-12-07 (scripts/validate_meltpoolnet.py)",
+  "grid": [
+   {
+    "power_W": 100.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 3.86,
+    "lof_index": 1.28,
+    "pool_depth_um": 49.4,
+    "pool_width_um": 126.6,
+    "porosity_pct": 1.2866,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 1.2866,
+    "porosity_pct_min_max_in_part": [
+     1.2862,
+     1.2868
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199573,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 100.0,
+    "speed_m_s": 0.7,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 2.92,
+    "lof_index": 2.08,
+    "pool_depth_um": 36.3,
+    "pool_width_um": 107.7,
+    "porosity_pct": 0.4121,
+    "lack_of_fusion_pct": 0.2913,
+    "keyhole_pct": 0.1207,
+    "porosity_pct_min_max_in_part": [
+     0.412,
+     0.4121
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 15950,
+     "keyhole": 53113,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 100.0,
+    "speed_m_s": 1.0,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 2.44,
+    "lof_index": 2.927,
+    "pool_depth_um": 29.1,
+    "pool_width_um": 98.2,
+    "porosity_pct": 1.4582,
+    "lack_of_fusion_pct": 1.4315,
+    "keyhole_pct": 0.0267,
+    "porosity_pct_min_max_in_part": [
+     1.457,
+     1.46
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 78682,
+     "keyhole": 11813,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 100.0,
+    "speed_m_s": 1.3,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 2.14,
+    "lof_index": 3.865,
+    "pool_depth_um": 24.4,
+    "pool_width_um": 92.0,
+    "porosity_pct": 2.5956,
+    "lack_of_fusion_pct": 2.5868,
+    "keyhole_pct": 0.0088,
+    "porosity_pct_min_max_in_part": [
+     2.5956,
+     2.5956
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 142169,
+     "keyhole": 3855,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 100.0,
+    "speed_m_s": 1.6,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 1.93,
+    "lof_index": 4.918,
+    "pool_depth_um": 21.1,
+    "pool_width_um": 87.4,
+    "porosity_pct": 3.2699,
+    "lack_of_fusion_pct": 3.2662,
+    "keyhole_pct": 0.0037,
+    "porosity_pct_min_max_in_part": [
+     3.2699,
+     3.2699
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 179491,
+     "keyhole": 1661,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 100.0,
+    "speed_m_s": 2.0,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 1.73,
+    "lof_index": 6.527,
+    "pool_depth_um": 17.8,
+    "pool_width_um": 82.7,
+    "porosity_pct": 3.8985,
+    "lack_of_fusion_pct": 3.8971,
+    "keyhole_pct": 0.0014,
+    "porosity_pct_min_max_in_part": [
+     3.8982,
+     3.8993
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 199589,
+     "keyhole": 654,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 5.79,
+    "lof_index": 0.65,
+    "pool_depth_um": 87.7,
+    "pool_width_um": 150.4,
+    "porosity_pct": 2.9043,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 2.9043,
+    "porosity_pct_min_max_in_part": [
+     2.9034,
+     2.9061
+    ],
+    "hottest_layer_start_K": 353.3,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199575,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 0.7,
+    "regime": "keyhole",
+    "keyhole_number": 4.37,
+    "lof_index": 1.104,
+    "pool_depth_um": 59.5,
+    "pool_width_um": 123.9,
+    "porosity_pct": 0.2726,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.2726,
+    "porosity_pct_min_max_in_part": [
+     0.2725,
+     0.2727
+    ],
+    "hottest_layer_start_K": 353.1,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 119700,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 1.0,
+    "regime": "desirable",
+    "keyhole_number": 3.66,
+    "lof_index": 1.574,
+    "pool_depth_um": 45.2,
+    "pool_width_um": 112.4,
+    "porosity_pct": 0.0914,
+    "lack_of_fusion_pct": 0.0311,
+    "keyhole_pct": 0.0603,
+    "porosity_pct_min_max_in_part": [
+     0.0908,
+     0.0916
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 1661,
+     "keyhole": 26669,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 1.3,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 3.21,
+    "lof_index": 2.117,
+    "pool_depth_um": 36.2,
+    "pool_width_um": 105.6,
+    "porosity_pct": 0.2177,
+    "lack_of_fusion_pct": 0.1978,
+    "keyhole_pct": 0.0199,
+    "porosity_pct_min_max_in_part": [
+     0.2175,
+     0.2186
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 10931,
+     "keyhole": 8823,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 1.6,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 2.89,
+    "lof_index": 2.776,
+    "pool_depth_um": 29.9,
+    "pool_width_um": 100.9,
+    "porosity_pct": 0.518,
+    "lack_of_fusion_pct": 0.5097,
+    "keyhole_pct": 0.0083,
+    "porosity_pct_min_max_in_part": [
+     0.5174,
+     0.5182
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 28012,
+     "keyhole": 3702,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 150.0,
+    "speed_m_s": 2.0,
+    "regime": "lack_of_fusion",
+    "keyhole_number": 2.59,
+    "lof_index": 3.61,
+    "pool_depth_um": 25.2,
+    "pool_width_um": 96.2,
+    "porosity_pct": 1.1248,
+    "lack_of_fusion_pct": 1.1216,
+    "keyhole_pct": 0.0032,
+    "porosity_pct_min_max_in_part": [
+     1.1246,
+     1.126
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 61548,
+     "keyhole": 1439,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 7.72,
+    "lof_index": 0.438,
+    "pool_depth_um": 126.3,
+    "pool_width_um": 172.1,
+    "porosity_pct": 5.1753,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 5.1753,
+    "porosity_pct_min_max_in_part": [
+     5.1737,
+     5.1806
+    ],
+    "hottest_layer_start_K": 353.6,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199613,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 0.7,
+    "regime": "keyhole",
+    "keyhole_number": 5.83,
+    "lof_index": 0.731,
+    "pool_depth_um": 88.7,
+    "pool_width_um": 137.7,
+    "porosity_pct": 0.4857,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.4857,
+    "porosity_pct_min_max_in_part": [
+     0.4855,
+     0.486
+    ],
+    "hottest_layer_start_K": 353.4,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199575,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 1.0,
+    "regime": "desirable",
+    "keyhole_number": 4.88,
+    "lof_index": 0.998,
+    "pool_depth_um": 69.6,
+    "pool_width_um": 122.4,
+    "porosity_pct": 0.1075,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.1075,
+    "porosity_pct_min_max_in_part": [
+     0.1075,
+     0.1076
+    ],
+    "hottest_layer_start_K": 353.2,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 47276,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 1.3,
+    "regime": "desirable",
+    "keyhole_number": 4.28,
+    "lof_index": 1.243,
+    "pool_depth_um": 57.6,
+    "pool_width_um": 114.7,
+    "porosity_pct": 0.041,
+    "lack_of_fusion_pct": 0.0055,
+    "keyhole_pct": 0.0355,
+    "porosity_pct_min_max_in_part": [
+     0.041,
+     0.041
+    ],
+    "hottest_layer_start_K": 353.1,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 313,
+     "keyhole": 15671,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 1.6,
+    "regime": "desirable",
+    "keyhole_number": 3.86,
+    "lof_index": 1.494,
+    "pool_depth_um": 49.2,
+    "pool_width_um": 109.6,
+    "porosity_pct": 0.0532,
+    "lack_of_fusion_pct": 0.0385,
+    "keyhole_pct": 0.0147,
+    "porosity_pct_min_max_in_part": [
+     0.0527,
+     0.0533
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 2089,
+     "keyhole": 6320,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 200.0,
+    "speed_m_s": 2.0,
+    "regime": "desirable",
+    "keyhole_number": 3.45,
+    "lof_index": 1.861,
+    "pool_depth_um": 41.0,
+    "pool_width_um": 104.8,
+    "porosity_pct": 0.1566,
+    "lack_of_fusion_pct": 0.1509,
+    "keyhole_pct": 0.0057,
+    "porosity_pct_min_max_in_part": [
+     0.1566,
+     0.1566
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 8404,
+     "keyhole": 2578,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 9.65,
+    "lof_index": 0.331,
+    "pool_depth_um": 164.9,
+    "pool_width_um": 191.7,
+    "porosity_pct": 8.101,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 8.101,
+    "porosity_pct_min_max_in_part": [
+     8.0984,
+     8.1127
+    ],
+    "hottest_layer_start_K": 353.9,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199642,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 0.7,
+    "regime": "keyhole",
+    "keyhole_number": 7.29,
+    "lof_index": 0.552,
+    "pool_depth_um": 117.8,
+    "pool_width_um": 151.4,
+    "porosity_pct": 0.7603,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.7603,
+    "porosity_pct_min_max_in_part": [
+     0.76,
+     0.7611
+    ],
+    "hottest_layer_start_K": 353.6,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199613,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 1.0,
+    "regime": "desirable",
+    "keyhole_number": 6.1,
+    "lof_index": 0.758,
+    "pool_depth_um": 94.0,
+    "pool_width_um": 131.7,
+    "porosity_pct": 0.1683,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.1683,
+    "porosity_pct_min_max_in_part": [
+     0.1682,
+     0.1684
+    ],
+    "hottest_layer_start_K": 353.4,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 74048,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 1.3,
+    "regime": "desirable",
+    "keyhole_number": 5.35,
+    "lof_index": 0.932,
+    "pool_depth_um": 79.0,
+    "pool_width_um": 121.6,
+    "porosity_pct": 0.0555,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0555,
+    "porosity_pct_min_max_in_part": [
+     0.0555,
+     0.0555
+    ],
+    "hottest_layer_start_K": 353.3,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 24397,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 1.6,
+    "regime": "desirable",
+    "keyhole_number": 4.82,
+    "lof_index": 1.082,
+    "pool_depth_um": 68.5,
+    "pool_width_um": 116.2,
+    "porosity_pct": 0.0237,
+    "lack_of_fusion_pct": 0.0006,
+    "keyhole_pct": 0.0231,
+    "porosity_pct_min_max_in_part": [
+     0.0237,
+     0.0237
+    ],
+    "hottest_layer_start_K": 353.2,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 32,
+     "keyhole": 10144,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 250.0,
+    "speed_m_s": 2.0,
+    "regime": "desirable",
+    "keyhole_number": 4.31,
+    "lof_index": 1.28,
+    "pool_depth_um": 58.3,
+    "pool_width_um": 111.2,
+    "porosity_pct": 0.023,
+    "lack_of_fusion_pct": 0.014,
+    "keyhole_pct": 0.009,
+    "porosity_pct_min_max_in_part": [
+     0.023,
+     0.023
+    ],
+    "hottest_layer_start_K": 353.0,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 760,
+     "keyhole": 4073,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 11.57,
+    "lof_index": 0.266,
+    "pool_depth_um": 203.5,
+    "pool_width_um": 209.7,
+    "porosity_pct": 11.6829,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 11.6829,
+    "porosity_pct_min_max_in_part": [
+     11.6789,
+     11.7045
+    ],
+    "hottest_layer_start_K": 354.2,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199626,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 0.7,
+    "regime": "keyhole",
+    "keyhole_number": 8.75,
+    "lof_index": 0.445,
+    "pool_depth_um": 147.0,
+    "pool_width_um": 164.2,
+    "porosity_pct": 1.0964,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 1.0964,
+    "porosity_pct_min_max_in_part": [
+     1.0961,
+     1.0979
+    ],
+    "hottest_layer_start_K": 353.8,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199642,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 1.0,
+    "regime": "keyhole",
+    "keyhole_number": 7.32,
+    "lof_index": 0.612,
+    "pool_depth_um": 118.4,
+    "pool_width_um": 141.7,
+    "porosity_pct": 0.2427,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.2427,
+    "porosity_pct_min_max_in_part": [
+     0.2426,
+     0.2429
+    ],
+    "hottest_layer_start_K": 353.6,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 106654,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 1.3,
+    "regime": "desirable",
+    "keyhole_number": 6.42,
+    "lof_index": 0.767,
+    "pool_depth_um": 100.4,
+    "pool_width_um": 128.2,
+    "porosity_pct": 0.08,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.08,
+    "porosity_pct_min_max_in_part": [
+     0.08,
+     0.0801
+    ],
+    "hottest_layer_start_K": 353.4,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 35118,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 1.6,
+    "regime": "desirable",
+    "keyhole_number": 5.79,
+    "lof_index": 0.886,
+    "pool_depth_um": 87.7,
+    "pool_width_um": 121.4,
+    "porosity_pct": 0.0333,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0333,
+    "porosity_pct_min_max_in_part": [
+     0.0333,
+     0.0333
+    ],
+    "hottest_layer_start_K": 353.3,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 14577,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 300.0,
+    "speed_m_s": 2.0,
+    "regime": "desirable",
+    "keyhole_number": 5.18,
+    "lof_index": 1.021,
+    "pool_depth_um": 75.5,
+    "pool_width_um": 116.2,
+    "porosity_pct": 0.0129,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0129,
+    "porosity_pct_min_max_in_part": [
+     0.0129,
+     0.013
+    ],
+    "hottest_layer_start_K": 353.2,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 5752,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 13.5,
+    "lof_index": 0.223,
+    "pool_depth_um": 242.1,
+    "pool_width_um": 226.2,
+    "porosity_pct": 15.9218,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 15.9218,
+    "porosity_pct_min_max_in_part": [
+     15.916,
+     15.9578
+    ],
+    "hottest_layer_start_K": 354.5,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199634,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 0.7,
+    "regime": "keyhole",
+    "keyhole_number": 10.21,
+    "lof_index": 0.373,
+    "pool_depth_um": 176.2,
+    "pool_width_um": 176.3,
+    "porosity_pct": 1.4942,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 1.4942,
+    "porosity_pct_min_max_in_part": [
+     1.4937,
+     1.4968
+    ],
+    "hottest_layer_start_K": 354.1,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199631,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 1.0,
+    "regime": "keyhole",
+    "keyhole_number": 8.54,
+    "lof_index": 0.515,
+    "pool_depth_um": 142.8,
+    "pool_width_um": 151.3,
+    "porosity_pct": 0.3307,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.3307,
+    "porosity_pct_min_max_in_part": [
+     0.3306,
+     0.3312
+    ],
+    "hottest_layer_start_K": 353.8,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 145438,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 1.3,
+    "regime": "desirable",
+    "keyhole_number": 7.49,
+    "lof_index": 0.648,
+    "pool_depth_um": 121.8,
+    "pool_width_um": 136.1,
+    "porosity_pct": 0.1091,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.1091,
+    "porosity_pct_min_max_in_part": [
+     0.109,
+     0.1092
+    ],
+    "hottest_layer_start_K": 353.6,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 47982,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 1.6,
+    "regime": "desirable",
+    "keyhole_number": 6.75,
+    "lof_index": 0.77,
+    "pool_depth_um": 107.0,
+    "pool_width_um": 126.0,
+    "porosity_pct": 0.0453,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0453,
+    "porosity_pct_min_max_in_part": [
+     0.0453,
+     0.0454
+    ],
+    "hottest_layer_start_K": 353.5,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 19832,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 350.0,
+    "speed_m_s": 2.0,
+    "regime": "desirable",
+    "keyhole_number": 6.04,
+    "lof_index": 0.877,
+    "pool_depth_um": 92.8,
+    "pool_width_um": 120.3,
+    "porosity_pct": 0.0176,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0176,
+    "porosity_pct_min_max_in_part": [
+     0.0176,
+     0.0177
+    ],
+    "hottest_layer_start_K": 353.3,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 7829,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 0.4,
+    "regime": "keyhole",
+    "keyhole_number": 15.43,
+    "lof_index": 0.192,
+    "pool_depth_um": 280.6,
+    "pool_width_um": 241.7,
+    "porosity_pct": 20.8187,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 20.8187,
+    "porosity_pct_min_max_in_part": [
+     20.8107,
+     20.8744
+    ],
+    "hottest_layer_start_K": 354.8,
+    "build_rate_cm3_h": 5.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199619,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 0.7,
+    "regime": "keyhole",
+    "keyhole_number": 11.67,
+    "lof_index": 0.322,
+    "pool_depth_um": 205.3,
+    "pool_width_um": 187.6,
+    "porosity_pct": 1.9538,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 1.9538,
+    "porosity_pct_min_max_in_part": [
+     1.9531,
+     1.9578
+    ],
+    "hottest_layer_start_K": 354.3,
+    "build_rate_cm3_h": 10.1,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 199636,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 1.0,
+    "regime": "keyhole",
+    "keyhole_number": 9.76,
+    "lof_index": 0.446,
+    "pool_depth_um": 167.2,
+    "pool_width_um": 160.5,
+    "porosity_pct": 0.4324,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.4324,
+    "porosity_pct_min_max_in_part": [
+     0.4323,
+     0.4331
+    ],
+    "hottest_layer_start_K": 354.0,
+    "build_rate_cm3_h": 14.4,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 190137,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 1.3,
+    "regime": "desirable",
+    "keyhole_number": 8.56,
+    "lof_index": 0.562,
+    "pool_depth_um": 143.2,
+    "pool_width_um": 143.7,
+    "porosity_pct": 0.1426,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.1426,
+    "porosity_pct_min_max_in_part": [
+     0.1426,
+     0.1428
+    ],
+    "hottest_layer_start_K": 353.8,
+    "build_rate_cm3_h": 18.7,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 62622,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 1.6,
+    "regime": "desirable",
+    "keyhole_number": 7.72,
+    "lof_index": 0.67,
+    "pool_depth_um": 126.3,
+    "pool_width_um": 132.4,
+    "porosity_pct": 0.0593,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0593,
+    "porosity_pct_min_max_in_part": [
+     0.0593,
+     0.0593
+    ],
+    "hottest_layer_start_K": 353.6,
+    "build_rate_cm3_h": 23.0,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 25997,
+     "spatter": 0
+    }
+   },
+   {
+    "power_W": 400.0,
+    "speed_m_s": 2.0,
+    "regime": "desirable",
+    "keyhole_number": 6.9,
+    "lof_index": 0.784,
+    "pool_depth_um": 110.0,
+    "pool_width_um": 123.8,
+    "porosity_pct": 0.0231,
+    "lack_of_fusion_pct": 0.0,
+    "keyhole_pct": 0.0231,
+    "porosity_pct_min_max_in_part": [
+     0.0231,
+     0.0231
+    ],
+    "hottest_layer_start_K": 353.4,
+    "build_rate_cm3_h": 28.8,
+    "pores_drawn": {
+     "lack_of_fusion": 0,
+     "keyhole": 10220,
+     "spatter": 0
+    }
+   }
+  ],
+  "desirable_points": 18,
+  "fastest_desirable": {
+   "power_W": 200.0,
+   "speed_m_s": 2.0,
+   "build_rate_cm3_h": 28.8
+  }
+ },
+ "settings": {
+  "machine": "eos_m290 (100 um beam)",
+  "hatch_um": 100.0,
+  "layer_um": 40.0,
+  "part": "24 x 10 x 12 mm bracket",
+  "voxel_mm": 1.0,
+  "tiers": "fast/eagar-tsai+keyhole-scaling, fast/layer-lumped-conduction, fast/geometric-lof+assumed-keyhole",
+  "pore_model": "fitted to 35 Ti-6Al-4V CT values (Data in Brief 2023, doi:10.1016/j.dib.2023.108911); applied to all three alloys; dense means below 0.2 %"
+ }
+}

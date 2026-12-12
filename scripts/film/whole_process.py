@@ -15,7 +15,17 @@ sys.argv = [argv[0]] + argv[1:5] + [out]
 spec = importlib.util.spec_from_file_location("full_part_film", os.path.join(HERE, "full_part.py")); fp = importlib.util.module_from_spec(spec); spec.loader.exec_module(fp)
 W, H, FPS, FONT = fp.W, fp.H, fp.FPS, fp.FONT
 CH = 640; BG = (30, 24, 18)                                           # content height; background (BGR)
-SHOWN = pickle.load(open(shown_path, "rb")); DM = json.load(open(os.path.join(ROOT, "docs/demo/defect_maps.json")))
+CAL_JSON = os.path.join(ROOT, "docs/demo/defect_maps_calibrated.json"); CALIBRATED = os.path.exists(CAL_JSON)
+SHOWN = pickle.load(open(shown_path, "rb")); DM = json.load(open(CAL_JSON if CALIBRATED else os.path.join(ROOT, "docs/demo/defect_maps.json")))
+NAME = {"lack_of_fusion": "lack of fusion", "desirable": "dense (below 0.2 %)" if CALIBRATED else "desirable", "keyhole": "keyhole"}
+if CALIBRATED:                                                        # the finished part's flaws from the CT-fitted pore model
+    import trimesh, openlpbf as ol
+    from openlpbf.pores import TI64_LUO2023
+    _f = trimesh.creation.box(extents=(24, 10, 4)); _f.apply_translation((12, 5, 2)); _u = trimesh.creation.box(extents=(4, 10, 8)); _u.apply_translation((2, 5, 8))
+    _b = ol.Build("eos_m290", "316L", ol.ProcessParams(power=300.0, speed=1.0, hatch_spacing=100e-6, layer_thickness=40e-6)).from_mesh(trimesh.util.concatenate([_f, _u]))
+    _pm = _b.pore_map(pitch=1e-3, seed=1, calibration=TI64_LUO2023); _k = _pm.pores[_pm.pores[:, 4] == 1]
+    fp.KEYP = _k[np.random.default_rng(0).choice(len(_k), min(len(_k), 1500), replace=False)]; fp.KEYP[:, :3] -= np.asarray(_pm.origin)
+    fp.REC["pores"]["relative_density"] = float(_pm.relative_density); fp.FLAW_NOTE = "pore model fitted to Ti-6Al-4V CT data, applied to 316L"
 REC, GRID = fp.REC, fp.GRID
 WHITE, GREY, ORANGE = (232, 234, 237), (154, 164, 175), (255, 140, 66)
 REG_RGB = {"lack_of_fusion": (76, 120, 168), "desirable": (89, 161, 79), "keyhole": (225, 87, 89)}
@@ -84,7 +94,7 @@ def s_build():
 # ---- step 4: the finished part ----
 def s_results(n=9 * FPS):
     for i in range(n):
-        yield compose(fp.results_frame(i, n), "Step 4. The finished part: heat build-up, distortion, flaws", "Part-scale models on the voxel grid. Distortion uses an assumed inherent strain; the keyhole pores an assumed rate.", fit=True)
+        yield compose(fp.results_frame(i, n), "Step 4. The finished part: heat build-up, distortion, flaws", "Part-scale models on the voxel grid. Distortion uses an assumed inherent strain; pores come from the CT-fitted model." if CALIBRATED else "Part-scale models on the voxel grid.", fit=True)
 
 # ---- step 5: laser parameters against defects ----
 PW = sorted({r["power_W"] for r in DM["316L"]["grid"]}); SP = sorted({r["speed_m_s"] for r in DM["316L"]["grid"]})
@@ -108,7 +118,7 @@ def process_map(img, alloy, x0, y0, cw, chh, reveal=1.0, marks=(), xlabel=True):
 
 def legend(img, x, y):
     im = Image.fromarray(img[..., ::-1]); dr = ImageDraw.Draw(im)
-    for k, lab in (("lack_of_fusion", "lack of fusion"), ("desirable", "desirable"), ("keyhole", "keyhole")):
+    for k, lab in NAME.items():
         dr.rectangle([x, y + 2, x + 10, y + 12], fill=REG_RGB[k], outline=(255, 255, 255)); dr.text((x + 16, y), lab, font=FONT(12), fill=WHITE); x += 30 + int(dr.textlength(lab, font=FONT(12)))
     for q in range(160): dr.line([(x + 20 + q, y + 2), (x + 20 + q, y + 12)], fill=tuple(int(v) for v in MAGMA[int(255 * (1 - q / 159))][::-1]))
     dr.text((x + 20, y + 16), "0.001 %", font=FONT(10), fill=GREY); dr.text((x + 150, y + 16), "50 %", font=FONT(10), fill=GREY); dr.text((x + 20, y - 17), "part porosity (model)", font=FONT(12), fill=WHITE)
@@ -122,10 +132,10 @@ def s_params(n=10 * FPS):
         for j, (name, P, v) in enumerate(SETS):
             e = SHOWN[("316L", P, v)]; y = 20 + 205 * j
             if u > 0.3 + 0.08 * j:
-                img[y:y + 200, 540:960] = part_with_dots(420, 200, -62 + 40 * u, e, ghost=0.5, scale=0.030 * 235 * 80.0)
-                items += [((975, y + 50), f"{name}: {P:.0f} W, {v} m/s", 15, True, WHITE), ((975, y + 76), e["regime"].replace("_", " "), 13, False, tuple(REG_RGB[e["regime"]])),
-                          ((975, y + 98), f"model porosity {e['porosity']:.2g} %", 12, False, GREY)]
-        yield compose(text(img, items), "Step 5. Laser parameters against defects", "The same part at 42 combinations of power and speed. Too little energy leaves unmelted gaps; too much opens a keyhole. Dots in proportion to porosity.", "blue: lack of fusion   red: keyhole")
+                img[y:y + 200, 590:1010] = part_with_dots(420, 200, -62 + 40 * u, e, ghost=0.5, scale=0.030 * 235 * 80.0)
+                items += [((1020, y + 50), f"{name}: {P:.0f} W, {v} m/s", 15, True, WHITE), ((1020, y + 76), NAME[e["regime"]], 13, False, tuple(REG_RGB[e["regime"]])),
+                          ((1020, y + 98), f"model porosity {e['porosity']:.2g} %", 12, False, GREY)]
+        yield compose(text(img, items), "Step 5. Laser parameters against porosity", "The same part at 42 combinations of power and speed, with the pore model refitted on CT data. Dots in proportion to porosity.", "blue: lack of fusion   red: keyhole")
 
 # ---- step 6: other alloys ----
 def s_alloys(n=10 * FPS):
@@ -137,15 +147,16 @@ def s_alloys(n=10 * FPS):
             img[345:625, x:x + 400] = part_with_dots(400, 280, -62 + 40 * u, e, ghost=0.5, scale=0.030 * 290 * 80.0)
             cnt = {k: sum(r["regime"] == k for r in DM[alloy]["grid"]) for k in REG_RGB}
             items += [((x + 60, 12), alloy, 17, True, WHITE), ((x + 172, 17), f"{cnt['lack_of_fusion']} lack of fusion", 11, False, REG_RGB["lack_of_fusion"]),
-                      ((x + 268, 17), f"{cnt['desirable']} desirable", 11, False, REG_RGB["desirable"]), ((x + 338, 17), f"{cnt['keyhole']} keyhole", 11, False, REG_RGB["keyhole"]),
-                      ((x + 40, 352), f"250 W, 1.0 m/s: {e['regime'].replace('_', ' ')}, {e['porosity']:.2g} %", 13, True, tuple(REG_RGB[e["regime"]]))]
-        yield compose(text(img, items), "Step 6. Same part, same settings, another alloy", "Power (W) against scan speed (m/s); same beam, 100 µm hatch, 40 µm layers. IN718 uses an uncalibrated absorptivity: least reliable.", "fast-tier model")
+                      ((x + 268, 17), f"{cnt['desirable']} dense", 11, False, REG_RGB["desirable"]), ((x + 338, 17), f"{cnt['keyhole']} keyhole", 11, False, REG_RGB["keyhole"]),
+                      ((x + 40, 352), f"250 W, 1.0 m/s: {NAME[e['regime']].split(' (')[0]}, {e['porosity']:.2g} %", 13, True, tuple(REG_RGB[e["regime"]]))]
+        yield compose(text(img, items), "Step 6. Same part, same settings, another alloy", "Power (W) against scan speed (m/s); same beam, 100 µm hatch, 40 µm layers. The pore model was fitted on Ti-6Al-4V only; the other two are a transfer.", "IN718 least reliable")
 
 # ---- step 7: against measurements ----
-CHECKS = (("docs/validation/porosity_validation.png", "Porosity against X-ray CT: Ti-6Al-4V (35 values) and 316L (13 values). Rank correlation 0.09 and 0.65; the model's dense window is too narrow.", "does not pass"),
+CHECKS = (("docs/validation/porosity_validation.png", "Porosity against X-ray CT, first attempt: Ti-6Al-4V (35 values) and 316L (13 values). Rank correlation 0.09 and 0.65; dense window too narrow.", "did not pass"),
+          ("docs/validation/porosity_calibration.png", "Three fixes, fitted on 18 CT values and tested on the other 17: error 0.83 to 0.57 in log10 porosity, rank correlation -0.13 to 0.47. A constant gives 0.51.", "improved, not yet validated"),
           ("docs/validation/ambench_bridge.png", "AM-Bench IN625 bridge: inherent strain fitted to the measured 1.276 mm deflection; stress near the top 259 MPa against 250 (neutron) and 600 (contour).", "one number fitted"),
           ("docs/validation/microstructure_validation.png", "AM-Bench IN625 tracks: melt pool half the measured length, solid cooling 2.4 to 2.7 times too fast. IN718 cell size inside the published range.", "does not pass"))
-def s_checks(seconds=4.3):
+def s_checks(seconds=4.2):
     for path, sub, note in CHECKS:
         pic = cv2.imread(os.path.join(ROOT, path)); s = min((W - 80) / pic.shape[1], (CH - 80) / pic.shape[0]); pic = cv2.resize(pic, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
         img = blank(); y0, x0 = (CH - pic.shape[0]) // 2, (W - pic.shape[1]) // 2
@@ -160,10 +171,10 @@ def s_end(seconds=10.0):
                      ("melt pool, 316L at 300 W and 1.0 m/s", f"{fp.pool['length'] * 1e6:.0f} × {fp.pool['width'] * 1e6:.0f} × {fp.pool['depth'] * 1e6:.0f} µm (measured depth 79, width 161 µm)"),
                      ("spatter", f"{S_['particles_in_build'] / 1e6:.1f} million particles, {S_['fraction_on_plate']:.0%} land on the plate, {S_['flaw_sites']:,} large ones on the part"),
                      ("part scale", f"hottest layer start {REC['thermal']['max_interlayer_temperature']:.0f} K, distortion {D['max_after_release'] * 1e6:.0f} µm after release"),
-                     ("three alloys, 42 parameter sets each", "desirable points: Ti-6Al-4V 8, IN718 5, 316L 5")):
+                     ("three alloys, 42 parameter sets each", ("dense points: " if CALIBRATED else "desirable points: ") + ", ".join(f"{a} {sum(r['regime'] == 'desirable' for r in DM[a]['grid'])}" for a in ("Ti-6Al-4V", "IN718", "316L")))):
         dr.text((92, y), lab, font=FONT(13), fill=GREY); dr.text((92, y + 19), val, font=FONT(18, True), fill=WHITE); y += 62
     dr.rectangle([90, y + 14, W - 90, y + 132], outline=ORANGE, width=2)
-    for k, l in enumerate(("Against published CT data the pore model does not pass: boundaries too pessimistic, magnitudes not predictive.",
+    for k, l in enumerate(("Pore model refitted on CT data: held-out error down from 0.83 to 0.57 (log10), but a constant gives 0.51. Not yet validated.",
                            "Melt-pool length and cooling rate are off by a factor of two or more against thermography.",
                            "Distortion matches one benchmark after fitting one number. Spatter is calibrated on a nickel alloy only.",
                            "Nothing here has been compared with a part built in this lab.")):
